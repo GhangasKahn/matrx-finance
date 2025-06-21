@@ -1,3 +1,5 @@
 fastapi
 uvicorn
 httpx==0.24.1
+sqlmodel
+python-multipart
