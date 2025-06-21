@@ -1,0 +1,6 @@
+body { background: black; color: #00ff9d; font-family: monospace; }
+.matrix-container { padding: 2rem; text-align: center; }
+.glitch { font-size: 4rem; position: relative; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top:0; left:0; }
+@keyframes rain {0%{transform:Y(-100%)}100%{transform:Y(100%)}}
+@keyframes glitch {0%{text-shadow:2px0#ff004d,-2px0#0ff;}100%{text-shadow:2px0#ff004d,-2px0#0ff;}}
