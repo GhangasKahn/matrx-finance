@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/phase_manifest.schema.json",
+  "title": "PhaseManifest",
+  "type": "object",
+  "required": ["phase", "cycle", "generated_at_utc", "artifacts"],
+  "properties": {
+    "phase": { "type": "integer", "minimum": 0, "maximum": 8 },
+    "cycle": { "type": "integer", "minimum": 0 },
+    "generated_at_utc": { "type": "string", "format": "date-time" },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

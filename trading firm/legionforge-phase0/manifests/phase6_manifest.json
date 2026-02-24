@@ -1,0 +1,16 @@
+{
+  "phase": 6,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase6/tax_summary.json",
+      "sha256": "e375a24836b0e266075d2865fa94e7a0ba0f6d46476f0dbc7ec3e2b49e7f6ef6"
+    },
+    {
+      "path": "artifacts/v63/phase6/tax_update.md",
+      "sha256": "0bef3c1e41897bb12b1738681d57736170ec95c0c000520c46d0606e32bf5170"
+    }
+  ],
+  "total_tax": 2508.0
+}

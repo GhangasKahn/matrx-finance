@@ -1,0 +1,12 @@
+{
+  "phase": 5,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase5/execution.json",
+      "sha256": "421f0c7d6feb84012bcb6001207a00808cb1a53d4b1cdaac078b0490c0442d0c"
+    }
+  ],
+  "receipt_status": "accepted"
+}

@@ -1,30 +1,43 @@
 {
   "phase": 0,
-  "generated_at_utc": "2026-02-24T16:36:27Z",
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
   "artifacts": [
     {
-      "path": "artifacts/phase0/legion_core.json",
-      "sha256": "2437f7e64ed4abdc1a8110f3b17715dddbaea3e2b7ac6d8434d06fa88028ffae"
+      "path": "artifacts/v63/phase0/legion_core.json",
+      "sha256": "a06e0b2114d7a40915eb3de671dd819fe5dd9a742cb2d4eea5fef06d82001e52"
     },
     {
-      "path": "artifacts/phase0/obsidian_daily_report.md",
-      "sha256": "a84f6f7d2f1b32712a3372f689763449e4d1faefc2236fceed1d56360356d0b1"
+      "path": "artifacts/v63/phase0/obsidian_daily_report.md",
+      "sha256": "5bd01b45d7d34b58d6bcfc1562652ed90f060587e3ba84cedeb4cf05973d7b21"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Daily Report.md",
+      "sha256": "5bd01b45d7d34b58d6bcfc1562652ed90f060587e3ba84cedeb4cf05973d7b21"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Knowledge Hub.md",
+      "sha256": "855602b94a05a66030900ece4e3090d43f03b95959baac26acc8569469bd2add"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Market Thesis.md",
+      "sha256": "fdf2c74ada9e75e6d5f7ee7771634529660180cf07207e341ce9d1e0e230244a"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Failure Autopsy.md",
+      "sha256": "794ae91f9a76346926501957cf9065ccbaebfbce511d8cef4ab6be2afe4c886b"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Execution Notes.md",
+      "sha256": "42bc4d5b83cc525560ae6984b09819d59abe36bf8660a1f13591661711a9dd59"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Risk Ledger.md",
+      "sha256": "17cf172698c4e4b96b686446c7435357bac78842006038f3d2d365649074f904"
+    },
+    {
+      "path": "artifacts/v63/obsidian_vault/2026-02-24/Research Queue.md",
+      "sha256": "0655a3c7854379230863cef88444bf5478740a314bcb9b40045a88a0a72c5c48"
     }
-  ],
-  "counts": {
-    "agents": 55,
-    "prompts": 55,
-    "penalty_events": 0
-  },
-  "attestation": {
-    "measurement": "05967ed9889909ea3f08b27d23cc483c2e593e0852af578cc957311c03f0714c",
-    "nonce": "e3c0bd0fd74744ebbf05fbd4007df40d",
-    "timestamp_utc": "2026-02-24T16:36:27Z",
-    "signature": "c7cb204a72e67e7699cf8d4f44838b5ef7f98034f4a22e7593544ed2f9afb268"
-  },
-  "prestige_snapshot": {
-    "cycle": 0,
-    "scores": {},
-    "events": []
-  }
+  ]
 }

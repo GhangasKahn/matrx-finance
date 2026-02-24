@@ -1,0 +1,13 @@
+{
+  "phase": 4,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase4/evolution.json",
+      "sha256": "e80327b8cf76666882ff6a6d8ce99eb71f6e2ab42a78bbe5e7b7f35c9c4691f7"
+    }
+  ],
+  "spawned_agents": 10,
+  "culled_generators": []
+}

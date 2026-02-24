@@ -2,16 +2,39 @@
 name = "Kyle"
 location = "Buffalo, NY"
 access_mode = "read_only"
+internal_access = "zero-trust-sealed"
 
 [security]
 attestation_mode = "signed_telemetry"
 zero_trust = true
+confidential_runtimes = ["gramine", "kata"]
+boot_attestation_required = true
+sealed_secrets = true
 
 [genesis]
 prestige_gate = 4000
-weak_generation_penalty = -500
+weak_generation_penalty = -750
 batch_size = 55
+mandatory_per_cycle = true
 
 [export]
 obsidian_enabled = true
 output_dir = "artifacts/phase0"
+daily_vault_enabled = true
+
+[phase1]
+local_runtimes = ["ollama", "vllm"]
+grok_flagship_roles = [
+  "Forge Lord",
+  "Prestige Council Prime",
+  "Spartan Phalanx Marshal",
+  "Apothecary Prime",
+  "War Room Prime",
+]
+
+[phase5]
+allowed_brokers = ["ibkr", "coinbase"]
+
+[phase8]
+deployment_path = "deploy"
+gpu_target = "RTX 5090"

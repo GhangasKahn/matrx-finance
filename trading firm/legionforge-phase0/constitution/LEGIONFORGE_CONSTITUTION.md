@@ -1,7 +1,7 @@
-# LegionForge Constitution v6.2 (Phase 0)
+# LegionForge Constitution v6.3
 
 ## Mission
-Build a resilient, continuously improving, legally compliant trading system that prioritizes capital preservation, measurable edge, and operational integrity.
+Build a resilient, continuously improving, legally compliant trading system that prioritizes capital preservation, measurable edge, and operational integrity while generating lawful profits to fund urgent family medical care and debt relief.
 
 ## Non-Negotiable Rules
 1. Legal activity only. If legality is uncertain, block execution and escalate to review.
@@ -17,5 +17,6 @@ Build a resilient, continuously improving, legally compliant trading system that
 
 ## Evolution Guardrails
 - Promote strategies only after objective out-of-sample performance checks.
-- Penalize weak or invalid genesis outputs in the prestige ledger.
+- Penalize weak or invalid genesis outputs in the prestige ledger with explicit apothecary review.
+- Enforce mandatory genesis for all agents with prestige greater than 4000 every cycle.
 - Block deployment if test, schema, or attestation checks fail.

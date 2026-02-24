@@ -1,4 +1,4 @@
-"""Attestation envelope helpers used for signed telemetry exports."""
+"""Attestation and zero-trust policy helpers used for signed exports."""
 
 from __future__ import annotations
 
@@ -19,6 +19,31 @@ class AttestationEnvelope:
     signature: str
 
     def to_dict(self) -> dict[str, str]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class ZeroTrustPolicy:
+    """Immutable runtime policy enforced from boot to execution."""
+
+    allowed_confidential_runtimes: tuple[str, ...] = ("gramine", "kata")
+    require_attestation: bool = True
+    operator_access_mode: str = "observer-only"
+
+    def validate_runtime(self, runtime: str) -> bool:
+        return runtime.lower() in {item.lower() for item in self.allowed_confidential_runtimes}
+
+
+@dataclass(frozen=True)
+class BootEvidence:
+    """Minimal claims expected from confidential boot attestation."""
+
+    runtime: str
+    enclave_measurement: str
+    secure_boot: bool
+    secrets_sealed: bool
+
+    def to_payload(self) -> dict[str, object]:
         return asdict(self)
 
 
@@ -49,3 +74,14 @@ def verify_envelope(secret_key: str, envelope: AttestationEnvelope) -> bool:
         timestamp_utc=envelope.timestamp_utc,
     )
     return hmac.compare_digest(expected.signature, envelope.signature)
+
+
+def verify_boot_evidence(policy: ZeroTrustPolicy, evidence: BootEvidence) -> bool:
+    """Validate runtime claims required for zero-trust execution."""
+    if policy.require_attestation and not evidence.enclave_measurement:
+        return False
+    return (
+        policy.validate_runtime(evidence.runtime)
+        and evidence.secure_boot
+        and evidence.secrets_sealed
+    )

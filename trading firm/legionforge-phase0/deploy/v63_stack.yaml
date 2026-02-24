@@ -1,0 +1,32 @@
+apiVersion: legionforge/v63
+kind: DeploymentPlan
+metadata:
+  name: legionforge-v63
+spec:
+  inference:
+    localRuntimes:
+      - ollama
+      - vllm
+    grok:
+      model: grok-4.20
+      flagshipRoles:
+        - Forge Lord
+        - Prestige Council Prime
+        - Spartan Phalanx Marshal
+        - Apothecary Prime
+        - War Room Prime
+  execution:
+    allowedBrokers:
+      - ibkr
+      - coinbase
+  security:
+    confidentialRuntimes:
+      - gramine
+      - kata
+    attestationRequired: true
+    sealedSecrets: true
+    operatorAccess: observer-only
+  transfer:
+    source: macbook
+    target: rtx5090
+    strategy: rsync+ssh

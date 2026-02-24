@@ -1,0 +1,20 @@
+{
+  "phase": 8,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase8/hardening_report.json",
+      "sha256": "2b0bade2424b16b67cf2bb95270d79041053903af6c64e1e25c9e8ffb9beb640"
+    },
+    {
+      "path": "deploy/phase8_macbook_bootstrap.sh",
+      "sha256": "4411ea2b9f083a33447d5433c77decc1888fbcad64e5b74131150b751e918795"
+    },
+    {
+      "path": "deploy/phase8_rtx5090_handoff.sh",
+      "sha256": "2ede0c066f1451a15deecda8c88a4dd646b5ea4238504879924004bfcd1912b0"
+    }
+  ],
+  "pass_rate": 1.0
+}
