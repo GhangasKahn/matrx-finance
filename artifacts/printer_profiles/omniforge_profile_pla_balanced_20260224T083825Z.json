@@ -1,0 +1,51 @@
+{
+  "material": "PLA",
+  "target": "balanced",
+  "quality_score": 66.492,
+  "confidence": 0.66492,
+  "risk_level": "moderate",
+  "print_speed_mm_s": 147.373,
+  "outer_wall_speed_mm_s": 85.476,
+  "inner_wall_speed_mm_s": 123.793,
+  "infill_speed_mm_s": 176.847,
+  "travel_speed_mm_s": 243.165,
+  "print_accel_mm_s2": 1742.357,
+  "wall_accel_mm_s2": 1254.497,
+  "input_shaper_freq_x_hz": 52.0,
+  "input_shaper_freq_y_hz": 38.0,
+  "volumetric_flow_mm3_s": 12.969,
+  "extrusion_factor": 1.0443,
+  "fan_speed_percent": 70,
+  "dynamic_z_offset_mm": -0.046706,
+  "set_input_shaper_cmd": "SET_INPUT_SHAPER SHAPER_TYPE=mzv SHAPER_FREQ_X=52.000 SHAPER_FREQ_Y=38.000",
+  "set_flow_cmd": "M221 S104.43",
+  "set_z_offset_cmd": "SET_GCODE_OFFSET Z_ADJUST=-0.046706 MOVE=1",
+  "notes": [
+    "Flow-limited cap: 171.36mm/s from 15.08mm^3/s",
+    "Resonance-limited cap: 323.00mm/s at min(freq)=38.00Hz",
+    "Humidity-aware material limit engaged at RH=45.0%"
+  ],
+  "command_batch": [
+    "SET_GCODE_VARIABLE MACRO=AETHER_STATE VARIABLE=ambient_rh VALUE=45.00",
+    "SET_GCODE_VARIABLE MACRO=AETHER_STATE VARIABLE=ambient_temp VALUE=25.00",
+    "OMNIFORGE_SHAPER_MASS MASS=0.3500",
+    "SET_VELOCITY_LIMIT VELOCITY=147.373 ACCEL=1742.357",
+    "SET_INPUT_SHAPER SHAPER_TYPE=mzv SHAPER_FREQ_X=52.000 SHAPER_FREQ_Y=38.000",
+    "M221 S104.43",
+    "SET_GCODE_OFFSET Z_ADJUST=-0.046706 MOVE=1",
+    "SET_FAN_SPEED FAN=fan SPEED=0.700",
+    "OMNIFORGE_SHAPER_STATUS",
+    "AETHER_STATUS"
+  ],
+  "quality_gate": {
+    "min_quality_score": 78.0,
+    "applied_limit_scale": 0.58,
+    "passed": false
+  },
+  "source": {
+    "host": "192.168.1.178",
+    "port": 7125,
+    "material": "PLA",
+    "target": "balanced"
+  }
+}
