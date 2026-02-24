@@ -1,0 +1,54 @@
+[project]
+name = "legionforge"
+version = "0.1.0"
+description = "LegionForge autonomous multi-agent quant framework"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7.1",
+  "pyyaml>=6.0.2",
+  "langgraph>=0.2.65",
+  "langchain-core>=0.3.30",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.34.0",
+  "streamlit>=1.44.0",
+  "httpx>=0.28.1",
+  "websockets>=15.0",
+  "sqlalchemy>=2.0.37",
+  "aiosqlite>=0.20.0",
+  "pandas>=2.2.3",
+  "numpy>=2.2.2",
+  "deap>=1.4.1",
+  "ray[rllib]>=2.40.0",
+  "stable-baselines3>=2.5.0",
+  "gymnasium>=1.0.0",
+  "ccxt>=4.4.80",
+  "yfinance>=0.2.55",
+  "edgartools>=3.5.0",
+  "fredapi>=0.5.2",
+  "feedparser>=6.0.11",
+  "requests>=2.32.3",
+  "tenacity>=9.0.0",
+  "rich>=13.9.4",
+  "typer>=0.15.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.4",
+  "pytest-asyncio>=0.25.2",
+  "ruff>=0.9.7",
+  "mypy>=1.14.1",
+]
+
+[project.scripts]
+legionforge = "legionforge.main:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"

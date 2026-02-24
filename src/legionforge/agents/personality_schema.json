@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/personality.schema.json",
+  "title": "LegionForgeAgent",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "role",
+    "mbti",
+    "ocean",
+    "shadow_archetype",
+    "temperament",
+    "greene_laws_mastery",
+    "oath",
+    "models"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_\-]+$"},
+    "name": {"type": "string"},
+    "role": {"type": "string"},
+    "mbti": {"type": "string", "pattern": "^[IE][NS][FT][JP](-A|-T)?$"},
+    "ocean": {
+      "type": "object",
+      "required": ["openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism"],
+      "properties": {
+        "openness": {"type": "integer", "minimum": 0, "maximum": 100},
+        "conscientiousness": {"type": "integer", "minimum": 0, "maximum": 100},
+        "extraversion": {"type": "integer", "minimum": 0, "maximum": 100},
+        "agreeableness": {"type": "integer", "minimum": 0, "maximum": 100},
+        "neuroticism": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "shadow_archetype": {"type": "string"},
+    "temperament": {
+      "type": "object",
+      "required": ["aggression", "patience", "creativity", "paranoia", "pride", "ruthlessness"],
+      "properties": {
+        "aggression": {"type": "integer", "minimum": 0, "maximum": 100},
+        "patience": {"type": "integer", "minimum": 0, "maximum": 100},
+        "creativity": {"type": "integer", "minimum": 0, "maximum": 100},
+        "paranoia": {"type": "integer", "minimum": 0, "maximum": 100},
+        "pride": {"type": "integer", "minimum": 0, "maximum": 100},
+        "ruthlessness": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "greene_laws_mastery": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3
+    },
+    "oath": {"type": "string", "minLength": 20},
+    "models": {
+      "type": "object",
+      "required": ["primary", "fallback"],
+      "properties": {
+        "primary": {"type": "string"},
+        "fallback": {"type": "string"}
+      }
+    }
+  }
+}

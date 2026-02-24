@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OmniForge Control Plane</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <!--
+      ____  __  __ _   _ ___ _____ ___  ____   ____ _____
+     / __ \|  \/  | \ | |_ _|  ___/ _ \|  _ \ / ___| ____|
+    | |  | | |\/| |  \| || || |_ | | | | |_) | |  _|  _|
+    | |__| | |  | | |\  || ||  _|| |_| |  _ <| |_| | |___
+     \____/|_|  |_|_| \_|___|_|   \___/|_| \_\\____|_____|
+    -->
+
+    <div class="bg-grid"></div>
+
+    <main class="shell">
+      <header class="topbar panel">
+        <div>
+          <div class="sig">OMNIFORGE :: ZERO-TRUST OPERATOR STACK</div>
+          <h1>Neptune 4 Pro God-Tier Control Plane</h1>
+          <p>
+            Mission-first cockpit for live print supervision, calibration, risk detection, and micro tuning.
+          </p>
+        </div>
+        <div class="top-actions">
+          <div id="statusBadge" class="badge">booting</div>
+          <button id="refreshBtn" class="btn btn-primary">Refresh Core</button>
+          <button id="autoBtn" class="btn btn-ghost" aria-pressed="true">Auto Refresh: ON</button>
+          <button id="estopBtn" class="btn btn-danger">Emergency Stop</button>
+        </div>
+      </header>
+
+      <section class="quick-links panel">
+        <a id="linkDash" target="_blank" rel="noreferrer">Mainsail Dashboard</a>
+        <a id="linkViewer" target="_blank" rel="noreferrer">3D G-code Viewer</a>
+        <a id="linkWebcam" target="_blank" rel="noreferrer">Webcam Monitor</a>
+        <a id="linkConsole" target="_blank" rel="noreferrer">Live Console</a>
+        <a id="linkHistory" target="_blank" rel="noreferrer">Print History</a>
+        <a href="/api/docs" target="_blank" rel="noreferrer">API Docs</a>
+        <a id="linkKlipper" target="_blank" rel="noreferrer">Klipper UI</a>
+      </section>
+
+      <section class="metrics">
+        <article class="metric good"><span>Health</span><strong id="mHealth">--</strong></article>
+        <article class="metric neutral"><span>Health State</span><strong id="mHealthState">--</strong></article>
+        <article class="metric neutral"><span>Risk</span><strong id="mRisk">--</strong></article>
+        <article class="metric neutral"><span>Quality</span><strong id="mQuality">--</strong></article>
+        <article class="metric neutral"><span>Model Confidence</span><strong id="mConfidence">--</strong></article>
+        <article class="metric neutral"><span>Progress</span><strong id="mProgress">--</strong></article>
+      </section>
+
+      <section class="grid">
+        <article class="panel panel-wide">
+          <h2>Mission Inputs</h2>
+          <p class="sub">Primary thermal, material, and kinematic constraints.</p>
+          <div class="form-grid">
+            <label>Material<input data-key="material" type="text" value="PLA" /></label>
+            <label>Target<select data-key="target"><option>quality</option><option selected>balanced</option><option>speed</option></select></label>
+            <label>Nozzle C<input data-key="nozzle_temp_c" type="number" step="1" value="218" /></label>
+            <label>Bed C<input data-key="bed_temp_c" type="number" step="1" value="60" /></label>
+            <label>Ambient C<input data-key="ambient_temp_c" type="number" step="0.1" value="24" /></label>
+            <label>Humidity %<input data-key="humidity_rh" type="number" step="0.1" value="35" /></label>
+            <label>Layer mm<input data-key="layer_height_mm" type="number" step="0.01" value="0.2" /></label>
+            <label>Line Width mm<input data-key="line_width_mm" type="number" step="0.01" value="0.44" /></label>
+            <label>Current Z mm<input data-key="z_height_mm" type="number" step="0.01" value="0.24" /></label>
+            <label>Progress %<input data-key="progress_pct" type="number" step="0.1" value="0" /></label>
+            <label>Max Vel mm/s<input data-key="machine_max_velocity_mm_s" type="number" step="1" value="500" /></label>
+            <label>Max Accel mm/s²<input data-key="machine_max_accel_mm_s2" type="number" step="1" value="12000" /></label>
+            <label>Max VFlow mm³/s<input data-key="machine_max_volumetric_flow_mm3_s" type="number" step="0.1" value="26" /></label>
+            <label>Z Max mm<input data-key="z_max_mm" type="number" step="1" value="225" /></label>
+            <label>Mass @ Zmax kg<input data-key="estimated_print_mass_at_z_max_kg" type="number" step="0.001" value="0.35" /></label>
+            <label>Nozzle Diameter mm<input data-key="nozzle_diameter_mm" type="number" step="0.01" value="0.4" /></label>
+          </div>
+          <div class="row-btn">
+            <button id="profileBtn" class="btn btn-primary">Synthesize Profile</button>
+            <button id="applyBtn" class="btn btn-primary">Synthesize + Apply Live</button>
+            <button id="gprBtn" class="btn btn-ghost">Plan 10-Point GPR Mesh</button>
+            <button id="catalogBtn" class="btn btn-ghost">Reload Catalog</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Thermal + Kinematic Twin</h2>
+          <p class="sub">Real-time inferred machine envelope.</p>
+          <div class="small-metrics" id="twinMetrics"></div>
+          <div class="risk-block">
+            <div class="risk-row"><span>Overall Risk</span><div class="risk-track"><i id="riskOverall"></i></div><b id="riskOverallVal">--</b></div>
+            <div class="risk-row"><span>Thermal Risk</span><div class="risk-track"><i id="riskThermal"></i></div><b id="riskThermalVal">--</b></div>
+            <div class="risk-row"><span>Humidity Risk</span><div class="risk-track"><i id="riskHumidity"></i></div><b id="riskHumidityVal">--</b></div>
+            <div class="risk-row"><span>Resonance Risk</span><div class="risk-track"><i id="riskResonance"></i></div><b id="riskResonanceVal">--</b></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Micro Tune Deck</h2>
+          <p class="sub">Direct Moonraker tuning hooks.</p>
+          <div class="form-grid compact">
+            <label>Speed %<input data-tune="speed_percent" type="number" value="100" /></label>
+            <label>Flow %<input data-tune="flow_percent" type="number" value="100" /></label>
+            <label>Fan %<input data-tune="fan_percent" type="number" value="70" /></label>
+            <label>Nozzle Target C<input data-tune="nozzle_target_c" type="number" value="0" /></label>
+            <label>Bed Target C<input data-tune="bed_target_c" type="number" value="0" /></label>
+            <label>Z Delta mm<input data-tune="z_offset_delta_mm" type="number" step="0.005" value="0" /></label>
+            <label>Velocity Limit<input data-tune="velocity_limit_mm_s" type="number" value="0" /></label>
+            <label>Accel Limit<input data-tune="accel_limit_mm_s2" type="number" value="0" /></label>
+            <label>Moonraker Host<input data-tune="moonraker_host" type="text" value="127.0.0.1" /></label>
+            <label>Moonraker Port<input data-tune="moonraker_port" type="number" value="7125" /></label>
+          </div>
+          <div class="row-btn">
+            <button id="manualTuneBtn" class="btn btn-primary">Apply Manual Tune</button>
+            <button id="outerBedBtn" class="btn btn-ghost">Outer Bed: OFF</button>
+          </div>
+        </article>
+
+        <article class="panel panel-wide">
+          <h2>Recommended Action Matrix</h2>
+          <p class="sub">Prioritized interventions from current model state.</p>
+          <div id="actionGrid" class="action-grid"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Profile Output</h2>
+          <p class="sub">Deterministic command sequence preview.</p>
+          <div id="profileMetrics" class="small-metrics"></div>
+          <pre id="profileCmds" class="code">No profile synthesized yet.</pre>
+          <ul id="profileNotes" class="notes"></ul>
+          <div id="applyResult" class="result"></div>
+        </article>
+
+        <article class="panel">
+          <h2>GPR Mesh Planner</h2>
+          <p class="sub">Sparse probing with confidence bounds.</p>
+          <div id="meshMetrics" class="small-metrics"></div>
+          <pre id="meshPreview" class="code">No GPR mesh plan generated yet.</pre>
+        </article>
+
+        <article class="panel">
+          <h2>Physics Audit Decomposition</h2>
+          <p class="sub">Headroom breakdown across speed, flow, accel, and resonance.</p>
+          <div class="row-btn">
+            <button id="physicsAuditBtn" class="btn btn-primary">Run Physics Audit</button>
+          </div>
+          <div id="physicsAuditMetrics" class="small-metrics"></div>
+          <pre id="physicsAuditPreview" class="code">No physics audit generated yet.</pre>
+        </article>
+
+        <article class="panel">
+          <h2>Calibration Orchestrator</h2>
+          <p class="sub">Deterministic macro programs for preflight, PID, mesh, and shutdown.</p>
+          <div class="form-grid compact">
+            <label>Program Bed C<input id="programBedTemp" type="number" step="1" value="60" /></label>
+            <label>Program Hotend C<input id="programNozzleTemp" type="number" step="1" value="220" /></label>
+          </div>
+          <div class="row-btn">
+            <button id="reloadProgramsBtn" class="btn btn-ghost">Reload Programs</button>
+          </div>
+          <div id="programGrid" class="action-grid"></div>
+        </article>
+
+        <article class="panel panel-wide">
+          <h2>Operations Log + Action History</h2>
+          <p class="sub">Forensic event trace and execution evidence.</p>
+          <div class="split">
+            <div>
+              <h3>Operations Log</h3>
+              <div id="opsLog" class="scroll"></div>
+            </div>
+            <div>
+              <h3>Action History</h3>
+              <button id="historyBtn" class="btn btn-ghost small">Refresh History</button>
+              <div id="historyLog" class="scroll"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>3D Print Channel</h2>
+          <p class="sub">Inline viewer stream from Mainsail.</p>
+          <iframe id="viewerFrame" title="viewer"></iframe>
+        </article>
+
+        <article class="panel">
+          <h2>Webcam Channel</h2>
+          <p class="sub">Live camera monitor for first-layer and runtime checks.</p>
+          <iframe id="webcamFrame" title="webcam"></iframe>
+        </article>
+
+        <article class="panel">
+          <h2>Stack Catalog</h2>
+          <p class="sub">Loaded capability modules + panel bindings.</p>
+          <div id="catalogView" class="scroll"></div>
+          <div id="bindingView" class="scroll"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Zero-Trust Attestation</h2>
+          <p class="sub">Optional attestation token for strict API verification.</p>
+          <textarea id="attestationInput" placeholder="Paste attestation JSON payload"></textarea>
+          <div class="row-btn">
+            <label class="inline">Refresh Seconds <input id="refreshSeconds" type="number" min="2" max="30" value="5" /></label>
+            <button id="clearAttestationBtn" class="btn btn-ghost">Clear Attestation</button>
+          </div>
+        </article>
+      </section>
+
+      <div id="errorBar" class="error hidden"></div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

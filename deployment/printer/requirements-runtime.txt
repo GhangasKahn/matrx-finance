@@ -1,0 +1,9 @@
+# OmniForge runtime dependencies for Neptune 4 Pro production stack
+fastapi>=0.115.0
+uvicorn>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+requests>=2.32.0
+numpy>=2.2.0
+redis>=5.2.0
+pyserial>=3.5

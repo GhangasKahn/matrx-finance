@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legionforge-kata
+  labels:
+    app: legionforge
+spec:
+  runtimeClassName: kata-qemu-snp
+  restartPolicy: Always
+  containers:
+    - name: legionforge
+      image: legionforge/app:latest
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      env:
+        - name: LEGIONFORGE_ATTESTATION_REQUIRED
+          value: "true"
+        - name: LEGIONFORGE_EXECUTION_MODE
+          value: "shadow"
+        - name: LEGIONFORGE_DB_PATH
+          value: "/data/legionforge_audit.db"
+      ports:
+        - name: telemetry
+          containerPort: 9001
+      volumeMounts:
+        - name: artifacts
+          mountPath: /artifacts
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: artifacts
+      emptyDir: {}
+    - name: data
+      emptyDir: {}

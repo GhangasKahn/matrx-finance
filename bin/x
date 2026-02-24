@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+LOG_DIR="${LEGIONFORGE_LOG_DIR:-logs/commands}"
+mkdir -p "$LOG_DIR"
+TS="$(date -u +%Y%m%dT%H%M%SZ)"
+CMD="${1:-}"
+if [[ -z "$CMD" ]]; then
+  echo "Usage: ./bin/x \"<command>\"" >&2
+  exit 1
+fi
+printf '%s\t%s\n' "$TS" "$CMD" >> "$LOG_DIR/neo.log"
+echo "[neo] $CMD"
+eval "$CMD"
