@@ -1,0 +1,7 @@
+455:enable_api_key: True
+467:trusted_clients:
+479:cors_domains:
+494:#   matching the "trusted_clients" option will have CORS headers set as
+496:force_logins: False
+498:#   one user has been created, overriding the "trusted_clients" configuration.
+507:When configuring the `trusted_clients` option it is generally recommended

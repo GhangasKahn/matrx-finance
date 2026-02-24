@@ -1,0 +1,80 @@
+# =============================================================================
+# Aether v7.2 Pinnacle - EMERGENCY RECOVERY CONFIG
+# Mechanical Safety: 225x225x225 | Status: LOCALIZING
+# =============================================================================
+
+# --- PRIMARY HARDWARE BASELINE ---
+#[include printer_stock_n4pro.cfg]
+
+# --- UI & SERVICES ---
+[include mainsail.cfg]
+
+# --- AETHER SENTIENT ENGINE ---
+#[include 99_zt_aether_ultimate_v7.2.cfg]
+
+# =============================================================================
+# HARDWARE LOCALIZATION (MECHANICAL TRUTH)
+# =============================================================================
+
+[mcu]
+serial: /dev/ttyS0
+baud: 250000
+restart_method: command
+
+[printer]
+kinematics: cartesian
+max_velocity: 250
+max_accel: 3000
+max_z_velocity: 8
+max_z_accel: 120
+square_corner_velocity: 5.0
+minimum_cruise_ratio: 0.0
+
+[stepper_x]
+step_pin: PC14
+dir_pin: PC13
+enable_pin: !PC15
+microsteps: 16
+rotation_distance: 40
+full_steps_per_rotation: 200
+endstop_pin: PC0
+position_min: -6.5
+position_endstop: -6.5
+position_max: 235
+homing_speed: 50
+homing_retract_dist: 5
+homing_positive_dir: false
+
+[stepper_y]
+step_pin: PB4
+dir_pin: PB3
+enable_pin: !PB5
+microsteps: 16
+rotation_distance: 40
+full_steps_per_rotation: 200
+endstop_pin: PB8
+position_min: -2
+position_endstop: -2
+position_max: 235
+homing_speed: 50
+homing_retract_dist: 5
+homing_positive_dir: false
+
+[stepper_z]
+step_pin: PC10
+dir_pin: !PA15
+enable_pin: !PC11
+microsteps: 16
+rotation_distance: 8
+full_steps_per_rotation: 200
+endstop_pin: probe:z_virtual_endstop
+position_max: 225
+position_min: -5
+homing_speed: 8
+second_homing_speed: 3
+homing_retract_dist: 5
+
+[tmc2209 stepper_x]
+uart_pin: PB9
+run_current: 0.8
+interpolate: True
