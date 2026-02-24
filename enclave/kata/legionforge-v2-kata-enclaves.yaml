@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legionforge-core-kata
+  labels:
+    app: legionforge
+    enclave: core
+spec:
+  runtimeClassName: kata-qemu-tdx
+  restartPolicy: Always
+  containers:
+    - name: core
+      image: legionforge/app:latest
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: LEGIONFORGE_ENCLAVE_ID
+          value: core
+        - name: LEGIONFORGE_ATTESTATION_REQUIRED
+          value: "true"
+      ports:
+        - containerPort: 9001
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - name: secrets
+          mountPath: /secrets
+          readOnly: true
+  volumes:
+    - name: secrets
+      secret:
+        secretName: legionforge-sealed-secrets
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legionforge-tax-kata
+  labels:
+    app: legionforge
+    enclave: tax
+spec:
+  runtimeClassName: kata-qemu-snp
+  restartPolicy: Always
+  containers:
+    - name: tax
+      image: legionforge/app:latest
+      env:
+        - name: LEGIONFORGE_ENCLAVE_ID
+          value: tax
+        - name: LEGIONFORGE_ATTESTATION_REQUIRED
+          value: "true"
+      ports:
+        - containerPort: 9102
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legionforge-procurement-kata
+  labels:
+    app: legionforge
+    enclave: procurement
+spec:
+  runtimeClassName: kata-qemu-tdx
+  restartPolicy: Always
+  containers:
+    - name: procurement
+      image: legionforge/app:latest
+      env:
+        - name: LEGIONFORGE_ENCLAVE_ID
+          value: procurement
+        - name: LEGIONFORGE_ATTESTATION_REQUIRED
+          value: "true"
+      ports:
+        - containerPort: 9103
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]

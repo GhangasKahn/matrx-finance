@@ -1,0 +1,29 @@
+# LEGIONFORGE compatibility manifest.
+# Production should use legionforge-v2-core.manifest.template.
+loader.entrypoint = "file:/usr/bin/python3"
+loader.log_level = "warning"
+loader.env.LEGIONFORGE_ENV = "prod"
+loader.env.LEGIONFORGE_ENCLAVE_ID = "core"
+loader.env.LEGIONFORGE_ATTESTATION_REQUIRED = "true"
+loader.env.LEGIONFORGE_EXECUTION_MODE = "shadow"
+loader.insecure__use_cmdline_argv = false
+
+libos.entrypoint = "/app/src/legionforge/dashboard/api.py"
+
+sgx.enclave_size = "8G"
+sgx.max_threads = 128
+sgx.debug = false
+sgx.remote_attestation = "dcap"
+
+fs.mounts = [
+  { path = "/app", uri = "file:/app" },
+  { path = "/tmp", uri = "tmpfs" },
+  { path = "/artifacts", uri = "file:/app/artifacts" },
+  { path = "/data", uri = "file:/app/data" }
+]
+
+sys.insecure__allow_eventfd = false
+sys.enable_sigterm_injection = false
+
+net.allow_bind = ["127.0.0.1:9001"]
+net.allow_connect = ["127.0.0.1:8181", "127.0.0.1:11434", "127.0.0.1:8000", "127.0.0.1:9010"]

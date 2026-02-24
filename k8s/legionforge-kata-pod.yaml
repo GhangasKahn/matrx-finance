@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legionforge-kata
+spec:
+  runtimeClassName: kata-qemu-tdx
+  containers:
+    - name: legionforge
+      image: legionforge/app:latest
+      env:
+        - name: LEGIONFORGE_ATTESTATION_REQUIRED
+          value: "true"
+      ports:
+        - containerPort: 9001

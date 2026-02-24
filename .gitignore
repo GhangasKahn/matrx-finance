@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+.env
+logs/
+.ollama/
+attestation_cache/
+
+# Node / Next build artifacts
+node_modules/
+dashboard-next/node_modules/
+dashboard-next/.next/
+
+# Python / tooling artifacts
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local files
+.DS_Store
+*.log
+
+# Generated runtime artifacts
+artifacts/
