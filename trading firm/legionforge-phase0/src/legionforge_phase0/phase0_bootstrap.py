@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .genesis import generate_batch, render_agent_prompt, to_legion_core_payload
-from .obsidian import DailyTelemetry, write_daily_note
+from .obsidian import DailyTelemetry, write_daily_note, write_obsidian_vault
 from .prestige import PrestigeLedger
 from .security import build_measurement, sign_measurement, verify_envelope
 from .utils import file_sha256, utc_now_iso
@@ -83,6 +83,12 @@ def main() -> None:
     )
 
     note_path = write_daily_note(output_root / "obsidian_daily_report.md", telemetry=telemetry, envelope=envelope)
+    vault_notes = write_obsidian_vault(
+        output_root / "obsidian_vault",
+        date=telemetry.date,
+        key_topics=["Strategy Board", "Failure Autopsy", "Risk Ledger", "Execution Review", "Research Queue"],
+        daily_note=note_path.read_text(encoding="utf-8"),
+    )
 
     manifest = {
         "phase": 0,
@@ -90,6 +96,10 @@ def main() -> None:
         "artifacts": [
             {"path": str(legion_core_path.relative_to(root)), "sha256": file_sha256(legion_core_path)},
             {"path": str(note_path.relative_to(root)), "sha256": file_sha256(note_path)},
+            *[
+                {"path": str(path.relative_to(root)), "sha256": file_sha256(path)}
+                for path in vault_notes
+            ],
         ],
         "counts": {
             "agents": len(profiles),

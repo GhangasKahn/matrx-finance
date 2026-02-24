@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "legionforge-phase0"
-version = "0.1.0"
-description = "LegionForge Phase 0 skeleton: constitution, prestige, genesis, attestation, and Obsidian export"
+version = "0.6.3"
+description = "LegionForge v6.3 built from the Phase 0 scaffold with phase 0-8 runtime modules"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "LegionForge" }]
@@ -16,6 +16,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 legionforge-phase0-bootstrap = "legionforge_phase0.phase0_bootstrap:main"
+legionforge-v63-build = "legionforge_phase0.v63_pipeline:cli"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

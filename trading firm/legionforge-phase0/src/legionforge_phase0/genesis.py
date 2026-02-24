@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from difflib import SequenceMatcher
 from random import Random
 from typing import Iterable
 
@@ -56,6 +57,11 @@ OUTPUT_CONTRACT = [
     "Reject actions that violate legal or risk policy",
     "Write a concise rationale for every material decision",
 ]
+
+TERMINAL_GOAL = (
+    "Generate lawful, risk-adjusted profits to fund urgent family medical treatment, "
+    "eliminate debt, and build long-term multi-generational resilience."
+)
 
 
 @dataclass(frozen=True)
@@ -131,6 +137,7 @@ def render_agent_prompt(profile: AgentProfile, constitution_excerpt: str) -> str
     return (
         f"You are {profile.name}, an autonomous market specialist.\n"
         "Mission: maximize legal, risk-adjusted returns while protecting capital.\n"
+        f"Terminal goal: {TERMINAL_GOAL}\n"
         f"Specialty: {profile.specialty}.\n"
         f"Oath: {profile.oath}\n"
         f"Psychology weave: {weave}.\n"
@@ -141,11 +148,24 @@ def render_agent_prompt(profile: AgentProfile, constitution_excerpt: str) -> str
     )
 
 
+def _max_name_similarity(name: str, existing_names: set[str]) -> float:
+    if not existing_names:
+        return 0.0
+    return max(SequenceMatcher(a=name.lower(), b=other.lower()).ratio() for other in existing_names)
+
+
+def is_killer_grade(profile: AgentProfile, existing_names: set[str] | None = None) -> bool:
+    """Quality gate used by genesis penalties and apothecary flags."""
+    existing_names = existing_names or set()
+    return profile_quality(profile) >= 0.95 and _max_name_similarity(profile.name, existing_names) < 0.78
+
+
 def generate_batch(
     generator_id: str,
     generator_prestige: int,
     count: int,
     cycle: int,
+    existing_names: set[str] | None = None,
     seed: int | None = 62,
 ) -> tuple[list[AgentProfile], list[PrestigeEvent]]:
     """Run the genesis protocol and return generated agents plus prestige events."""
@@ -153,6 +173,7 @@ def generate_batch(
         return [], []
 
     names = generate_unique_names(count=count, seed=seed)
+    existing = set(existing_names or set())
     profiles: list[AgentProfile] = []
     prestige_events: list[PrestigeEvent] = []
 
@@ -169,7 +190,7 @@ def generate_batch(
         )
         profiles.append(profile)
 
-        if profile_quality(profile) < 0.95:
+        if not is_killer_grade(profile, existing_names=existing):
             prestige_events.append(
                 PrestigeEvent(
                     agent_id=generator_id,
@@ -178,11 +199,12 @@ def generate_batch(
                     cycle=cycle,
                 )
             )
+        existing.add(profile.name)
 
     return profiles, prestige_events
 
 
-def to_legion_core_payload(profiles: Iterable[AgentProfile], version: str = "6.2-phase0") -> dict[str, object]:
+def to_legion_core_payload(profiles: Iterable[AgentProfile], version: str = "6.3-phase0") -> dict[str, object]:
     """Serialize profiles into a legion_core.json-compatible payload."""
     return {
         "version": version,

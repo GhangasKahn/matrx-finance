@@ -1,0 +1,11 @@
+{
+  "phase": 1,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase1/routing_snapshot.json",
+      "sha256": "f51a468c51a0e4efea87014e7e05f259e854cf8cfe69ed857b00102c606ae742"
+    }
+  ]
+}

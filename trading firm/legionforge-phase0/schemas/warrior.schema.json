@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/warrior.schema.json",
+  "title": "WarriorProfile",
+  "type": "object",
+  "required": ["agent_id", "name", "role", "specialty", "prestige"],
+  "properties": {
+    "agent_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "specialty": { "type": "string", "minLength": 1 },
+    "prestige": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "phase": 7,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase7/dashboard/dashboard_snapshot.json",
+      "sha256": "170feb422a2f6982f53fb12c77f2c89c0fd1c2e8e7a2816b7bf4693b8d412e37"
+    },
+    {
+      "path": "artifacts/v63/phase7/dashboard/index.html",
+      "sha256": "562426b6da50985d8d2bfe47b5ccd368ed995ed485943f492d5a89831c2fbed8"
+    },
+    {
+      "path": "artifacts/v63/phase7/dashboard/obsidian_index.json",
+      "sha256": "94b3aaa12dd5c06f20e75cd54da074858552347110f20577481c0718929b8880"
+    }
+  ]
+}

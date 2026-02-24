@@ -1,0 +1,32 @@
+{
+  "phase": 2,
+  "cycle": 2,
+  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "artifacts": [
+    {
+      "path": "artifacts/v63/phase2/warrior_roster.json",
+      "sha256": "8f3c6a28f6de8e93eaaac0e3740b05d2914be412cb27729ed0acbcab18aff7cc"
+    },
+    {
+      "path": "artifacts/v63/phase2/prompts/agent-002-001.md",
+      "sha256": "34fa16d6915bf38be737a21aea737cb701da3d52a864f05aa3aaa3c37381ac21"
+    },
+    {
+      "path": "artifacts/v63/phase2/prompts/agent-002-002.md",
+      "sha256": "41c0af7c49976b2d6193c414b55b5f595045e8ac357d766f8003b2bcb071e773"
+    },
+    {
+      "path": "artifacts/v63/phase2/prompts/agent-002-003.md",
+      "sha256": "7f93da0cbad5944dce0aa94a4f4d7d480a80234fe6ece5fb6aa9b63cbf1ce1dd"
+    },
+    {
+      "path": "artifacts/v63/phase2/prompts/agent-002-004.md",
+      "sha256": "ef045799ef91ac54d0b178b530aa3db3a99a09a8e9604a654d4328a3a09ebbf3"
+    },
+    {
+      "path": "artifacts/v63/phase2/prompts/agent-002-005.md",
+      "sha256": "a23a585c9af77c26741cba0db1e7b20ffd2e70ff1c9358ce75a364f0f91a8814"
+    }
+  ],
+  "prompt_count": 55
+}
