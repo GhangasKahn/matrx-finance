@@ -1,0 +1,6 @@
+{
+  "artifacts/research/display_connector/tests/communicator_test.py": true,
+  "artifacts/research/display_connector/tests/elegoo_display_test.py": true,
+  "artifacts/research/display_connector/tests/elegoo_neptune4_test.py": true,
+  "artifacts/research/display_connector/tests/tjc_test.py": true
+}
