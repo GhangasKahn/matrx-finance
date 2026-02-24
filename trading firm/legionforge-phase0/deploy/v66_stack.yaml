@@ -1,0 +1,48 @@
+apiVersion: legionforge/v66
+kind: DeploymentPlan
+metadata:
+  name: legionforge-v66
+spec:
+  inference:
+    localRuntimes:
+      - ollama
+      - vllm
+    hardwareProfile:
+      type: m1-8gb
+      accelerator: mlx
+      memoryBudgetGb: 8.0
+      throttleThresholdGb: 7.5
+      dynamicLayerOffload: true
+      continuousBatching: true
+      memoryPinning: true
+      localModelClass: 7b-13b-quantized
+      quantization:
+        - q3_k_m
+        - q4_k_m
+    grok:
+      model: grok-4.20
+      flagshipRoles:
+        - Forge Lord
+        - Prestige Council Prime
+        - Spartan Phalanx Marshal
+        - Apothecary Prime
+        - War Room Prime
+  execution:
+    mode: paper
+    ibkrPaperPort: 7497
+    coinbaseSandbox: true
+    allowedBrokers:
+      - ibkr
+      - coinbase
+    requireObsidianEvidence: true
+  security:
+    confidentialRuntimes:
+      - gramine
+      - kata
+    attestationRequired: true
+    sealedSecrets: true
+    modelStateEncryptionRequired: true
+    operatorAccess: observer-only
+  upgradePath:
+    profile: rtx5090
+    oneLineSwap: LEGIONFORGE_PROFILE=rtx5090 legionforge-v66-build --cycle 1

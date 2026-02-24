@@ -1,42 +1,42 @@
 {
   "phase": 0,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:58Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase0/legion_core.json",
-      "sha256": "a06e0b2114d7a40915eb3de671dd819fe5dd9a742cb2d4eea5fef06d82001e52"
+      "path": "artifacts/v66/phase0/legion_core.json",
+      "sha256": "d54b201d74f41cbfc0842b97cf1edf31ee4ca9077c8c7597a10ea09ba1d59c54"
     },
     {
-      "path": "artifacts/v63/phase0/obsidian_daily_report.md",
-      "sha256": "5bd01b45d7d34b58d6bcfc1562652ed90f060587e3ba84cedeb4cf05973d7b21"
+      "path": "artifacts/v66/phase0/obsidian_daily_report.md",
+      "sha256": "19460d4759bb6013f3ba677a362b9d44547527bd5d27eba1574758a46147eedd"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Daily Report.md",
-      "sha256": "5bd01b45d7d34b58d6bcfc1562652ed90f060587e3ba84cedeb4cf05973d7b21"
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Daily Report.md",
+      "sha256": "19460d4759bb6013f3ba677a362b9d44547527bd5d27eba1574758a46147eedd"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Knowledge Hub.md",
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Knowledge Hub.md",
       "sha256": "855602b94a05a66030900ece4e3090d43f03b95959baac26acc8569469bd2add"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Market Thesis.md",
-      "sha256": "fdf2c74ada9e75e6d5f7ee7771634529660180cf07207e341ce9d1e0e230244a"
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Market Thesis.md",
+      "sha256": "138570ee97cd44dd1e22c5662e26086add22b739689edeb5632d896345e5801d"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Failure Autopsy.md",
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Failure Autopsy.md",
       "sha256": "794ae91f9a76346926501957cf9065ccbaebfbce511d8cef4ab6be2afe4c886b"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Execution Notes.md",
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Execution Notes.md",
       "sha256": "42bc4d5b83cc525560ae6984b09819d59abe36bf8660a1f13591661711a9dd59"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Risk Ledger.md",
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Risk Ledger.md",
       "sha256": "17cf172698c4e4b96b686446c7435357bac78842006038f3d2d365649074f904"
     },
     {
-      "path": "artifacts/v63/obsidian_vault/2026-02-24/Research Queue.md",
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Research Queue.md",
       "sha256": "0655a3c7854379230863cef88444bf5478740a314bcb9b40045a88a0a72c5c48"
     }
   ]

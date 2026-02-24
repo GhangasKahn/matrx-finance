@@ -32,9 +32,38 @@ grok_flagship_roles = [
   "War Room Prime",
 ]
 
+[phase1_m1]
+accelerator = "mlx"
+memory_budget_gb = 8.0
+throttle_threshold_gb = 7.5
+continuous_batching = true
+dynamic_layer_offload = true
+memory_pinning = true
+local_models = [
+  "llama3.1:8b-instruct-q4_K_M",
+  "qwen2.5:13b-instruct-q3_K_M",
+]
+
 [phase5]
 allowed_brokers = ["ibkr", "coinbase"]
+execution_mode = "paper"
+require_obsidian_evidence = true
+ibkr_host = "127.0.0.1"
+ibkr_port = 7497
+ibkr_client_id = 2201
+coinbase_sandbox = true
 
 [phase8]
 deployment_path = "deploy"
 gpu_target = "RTX 5090"
+state_encryption_required = true
+gpu_profile_loaded = true
+paper_execution_ready = true
+
+[state_store]
+db_path = "artifacts/v66/phase1/model_state.db"
+env_key = "LEGIONFORGE_STATE_KEY"
+
+[upgrade]
+target_profile = "rtx5090"
+swap_command = "LEGIONFORGE_PROFILE=rtx5090 legionforge-v66-build --cycle 1"

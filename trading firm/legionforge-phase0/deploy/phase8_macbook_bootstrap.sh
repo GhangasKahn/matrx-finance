@@ -3,4 +3,4 @@ set -euo pipefail
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .[dev]
-legionforge-v63-build --cycle 1
+legionforge-v66-build --cycle 1

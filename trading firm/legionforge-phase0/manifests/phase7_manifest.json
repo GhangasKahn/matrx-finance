@@ -1,19 +1,27 @@
 {
   "phase": 7,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:59Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase7/dashboard/dashboard_snapshot.json",
-      "sha256": "170feb422a2f6982f53fb12c77f2c89c0fd1c2e8e7a2816b7bf4693b8d412e37"
+      "path": "artifacts/v66/phase7/dashboard/dashboard_snapshot.json",
+      "sha256": "3d8632bc7b33138b0fbdad5803154c08208be1c6759090c89d3c059e7aae8fe7"
     },
     {
-      "path": "artifacts/v63/phase7/dashboard/index.html",
-      "sha256": "562426b6da50985d8d2bfe47b5ccd368ed995ed485943f492d5a89831c2fbed8"
+      "path": "artifacts/v66/phase7/dashboard/index.html",
+      "sha256": "7edb3732a37d541547c9cda62ad986c72e2b98fb8d288a96e2137ba42722c116"
     },
     {
-      "path": "artifacts/v63/phase7/dashboard/obsidian_index.json",
-      "sha256": "94b3aaa12dd5c06f20e75cd54da074858552347110f20577481c0718929b8880"
+      "path": "artifacts/v66/phase7/dashboard/obsidian_index.json",
+      "sha256": "4d51cf067ce3c1a4ff05c9ef3da1233315c1b51ca742e13ffe39974378c5996e"
+    },
+    {
+      "path": "artifacts/v66/phase7/dashboard/obsidian_query_interface.json",
+      "sha256": "781a7b93ed5eb4126dcef18e8cef279da9576c169f0d1b7fdea0c0c5ba3fef3e"
+    },
+    {
+      "path": "artifacts/v66/phase7/dashboard/sample_query_results.json",
+      "sha256": "7a1cedd059876ba624258622d846bfbd8293da8fd780d7dd8678360135c998d1"
     }
   ]
 }
