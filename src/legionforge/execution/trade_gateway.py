@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 from legionforge.brokers.alpaca import AlpacaAdapter
 from legionforge.brokers.base import ExecutionStage, OrderIntent, OrderResult
-from legionforge.brokers.bybit import BybitAdapter
 from legionforge.brokers.coinbase_advanced import CoinbaseAdvancedTradeAdapter
 from legionforge.brokers.ibkr import IBKRAdapter
 from legionforge.config import Settings
@@ -54,10 +53,6 @@ class ConsensusTradeGateway:
             self.secrets.ibkr_host or settings.ibkr_gateway_host,
             self.secrets.ibkr_account_id or settings.ibkr_account_id,
         )
-        self.bybit = BybitAdapter(
-            self.secrets.bybit_key or settings.bybit_api_key,
-            self.secrets.bybit_secret or settings.bybit_api_secret,
-        )
 
     def can_execute(self, consensus: ConsensusOutcome, stage: ExecutionStage) -> ExecutionDecision:
         reasons: list[str] = []
@@ -73,8 +68,6 @@ class ConsensusTradeGateway:
             return self.alpaca.place_order(order, stage)
         if venue == "ibkr":
             return self.ibkr.place_order(order, stage)
-        if venue == "bybit":
-            return self.bybit.place_order(order, stage)
         return OrderResult(False, venue, "", "unknown venue")
 
 

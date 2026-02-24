@@ -55,7 +55,6 @@
 - `src/legionforge/brokers/base.py`
 - `src/legionforge/brokers/alpaca.py`
 - `src/legionforge/brokers/ibkr.py`
-- `src/legionforge/brokers/bybit.py`
 - `src/legionforge/brokers/scaler.py`
 - `src/legionforge/execution/trade_gateway.py`
 - `src/legionforge/security/sealed_secrets.py`

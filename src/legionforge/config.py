@@ -40,8 +40,6 @@ class Settings(BaseSettings):
     alpaca_api_secret: str | None = Field(default=None, alias="ALPACA_API_SECRET")
     ibkr_gateway_host: str | None = Field(default=None, alias="IBKR_GATEWAY_HOST")
     ibkr_account_id: str | None = Field(default=None, alias="IBKR_ACCOUNT_ID")
-    bybit_api_key: str | None = Field(default=None, alias="BYBIT_API_KEY")
-    bybit_api_secret: str | None = Field(default=None, alias="BYBIT_API_SECRET")
     coinbase_api_key: str | None = Field(default=None, alias="COINBASE_API_KEY")
     coinbase_api_secret: str | None = Field(default=None, alias="COINBASE_API_SECRET")
     bank_api_base_url: str | None = Field(default=None, alias="BANK_API_BASE_URL")

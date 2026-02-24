@@ -11,8 +11,6 @@ class BrokerSecrets:
     alpaca_secret: str | None
     ibkr_host: str | None
     ibkr_account_id: str | None
-    bybit_key: str | None
-    bybit_secret: str | None
     coinbase_key: str | None
     coinbase_secret: str | None
     bank_api_base_url: str | None
@@ -28,7 +26,7 @@ class SealedSecretLoader:
     def load(cls) -> BrokerSecrets:
         payload = os.environ.get(cls.ENV_KEY, "")
         if not payload:
-            return BrokerSecrets(None, None, None, None, None, None, None, None, None, None)
+            return BrokerSecrets(None, None, None, None, None, None, None, None)
         decoded = base64.b64decode(payload).decode("utf-8")
         parts = dict(item.split("=", 1) for item in decoded.split(";") if "=" in item)
         return BrokerSecrets(
@@ -36,8 +34,6 @@ class SealedSecretLoader:
             alpaca_secret=parts.get("ALPACA_API_SECRET"),
             ibkr_host=parts.get("IBKR_GATEWAY_HOST"),
             ibkr_account_id=parts.get("IBKR_ACCOUNT_ID"),
-            bybit_key=parts.get("BYBIT_API_KEY"),
-            bybit_secret=parts.get("BYBIT_API_SECRET"),
             coinbase_key=parts.get("COINBASE_API_KEY"),
             coinbase_secret=parts.get("COINBASE_API_SECRET"),
             bank_api_base_url=parts.get("BANK_API_BASE_URL"),
