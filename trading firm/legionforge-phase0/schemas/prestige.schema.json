@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/prestige.schema.json",
+  "title": "PrestigeLedgerSnapshot",
+  "type": "object",
+  "required": ["cycle", "scores", "events"],
+  "properties": {
+    "cycle": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent_id", "delta", "reason", "cycle", "timestamp_utc"],
+        "properties": {
+          "agent_id": { "type": "string", "minLength": 1 },
+          "delta": { "type": "integer" },
+          "reason": { "type": "string", "minLength": 1 },
+          "cycle": { "type": "integer", "minimum": 0 },
+          "timestamp_utc": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

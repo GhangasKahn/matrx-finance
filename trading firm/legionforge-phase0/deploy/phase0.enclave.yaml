@@ -1,0 +1,15 @@
+apiVersion: legionforge/v1
+kind: EnclavePlan
+metadata:
+  name: legionforge-phase0
+spec:
+  runtime:
+    containerSandbox: kata
+    confidentialCompute: required
+  attestation:
+    required: true
+    verifyOnBoot: true
+  policy:
+    observerMode: read-only
+    networkDefault: deny
+    filesystemDefault: read-only

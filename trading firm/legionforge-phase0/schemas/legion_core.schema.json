@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/legion_core.schema.json",
+  "title": "LegionCore",
+  "type": "object",
+  "required": ["version", "agents"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "agent_id",
+          "name",
+          "specialty",
+          "oath",
+          "temperament",
+          "output_contract",
+          "psychology_weave",
+          "prestige_start"
+        ],
+        "properties": {
+          "agent_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "specialty": { "type": "string", "minLength": 1 },
+          "oath": { "type": "string", "minLength": 1 },
+          "temperament": {
+            "type": "object",
+            "required": ["aggression", "patience", "adaptability", "discipline"],
+            "properties": {
+              "aggression": { "type": "number", "minimum": 0, "maximum": 1 },
+              "patience": { "type": "number", "minimum": 0, "maximum": 1 },
+              "adaptability": { "type": "number", "minimum": 0, "maximum": 1 },
+              "discipline": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "additionalProperties": false
+          },
+          "output_contract": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "psychology_weave": {
+            "type": "array",
+            "minItems": 8,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "prestige_start": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
