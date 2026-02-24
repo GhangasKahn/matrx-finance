@@ -1,0 +1,47 @@
+/home/mks/OpenNept4une/dtb/n4-n4pro-v1.1/rk3328-znp-v1x.dts:1886:			pdmm0-fsync {
+/home/mks/OpenNept4une/dtb/n4-n4pro-v1.1/rk3328-znp-v1x.dts:2837:		pdmm0_fsync = "/pinctrl/pdm-0/pdmm0-fsync";
+/home/mks/OpenNept4une/dtb/n4-n4pro-v1.1/new/n4-n4pro-v1.1-dts.txt:1882:			pdmm0-fsync {
+/home/mks/OpenNept4une/dtb/n4-n4pro-v1.1/new/n4-n4pro-v1.1-dts.txt:2833:		pdmm0_fsync = "/pinctrl/pdm-0/pdmm0-fsync";
+/home/mks/OpenNept4une/dtb/n4plus-n4max-v1.1-2.0/new/n4plus-n4max-v1.1-2.0-dts.txt:1871:			pdmm0-fsync {
+/home/mks/OpenNept4une/dtb/n4plus-n4max-v1.1-2.0/new/n4plus-n4max-v1.1-2.0-dts.txt:2829:		pdmm0_fsync = "/pinctrl/pdm-0/pdmm0-fsync";
+/home/mks/OpenNept4une/dtb/n4plus-n4max-v1.1-2.0/rk3328-znp-v2x.dts:1876:			pdmm0-fsync {
+/home/mks/OpenNept4une/dtb/n4plus-n4max-v1.1-2.0/rk3328-znp-v2x.dts:2834:		pdmm0_fsync = "/pinctrl/pdm-0/pdmm0-fsync";
+/home/mks/OpenNept4une/supported-wifi-adapters:526:  - AboCom Systems Inc [WN2001 Prolink Wireless-N Nano Adapter]
+/home/mks/OpenNept4une/OpenNept4une.sh:79:            sudo systemctl restart NetworkManager >/dev/null 2>&1
+/home/mks/OpenNept4une/OpenNept4une.sh:114:    # Add /bin/sync to crontab if not present
+/home/mks/OpenNept4une/OpenNept4une.sh:127:ExecStart=/home/mks/OpenNept4une/img-config/power_monitor.sh
+/home/mks/OpenNept4une/OpenNept4une.sh:147:            sudo systemctl restart systemd-logind >/dev/null 2>&1 || true
+/home/mks/OpenNept4une/OpenNept4une.sh:168:                rm -rf "${HOME}/OpenNept4une/display"
+/home/mks/OpenNept4une/OpenNept4une.sh:901:    rm -rf "${HOME}/display_connector"
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:112:$SUDO rm -rf "$USER_HOME/printer_data/logs/"* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:113:rm -rf "$USER_HOME/printer_data/gcodes/"* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:120:$SUDO rm -rf /root/.cache/* "$USER_HOME/.cache/"* 2>/dev/null || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:121:rm -rf "$USER_HOME/.local/share/Trash/"* 2>/dev/null || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:129:$SUDO rm -rf /etc/NetworkManager/system-connections/* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:157:$SUDO rm -rf /var/lib/apt/lists/* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:158:$SUDO rm -rf /var/cache/apt/archives/* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:160:$SUDO rm -rf /tmp/* /var/tmp/* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:164:$SUDO rm -rf /var/log/journal/* || true
+/home/mks/OpenNept4une/img-config/dev-image-cleanup.sh:169:$SUDO find /usr/lib/python3 "$USER_HOME" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:37:REQUIRED_PACKAGES=(curl jq zip)
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:229:    if ! command -v curl >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:230:        log_warn "curl or jq not available; using log grep fallback for MCU versions"
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:236:    if ! curl -sf --connect-timeout 5 "$MOONRAKER_URL/server/info" >/dev/null 2>&1; then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:244:    if ! objects_response=$(curl -sf --connect-timeout 10 "$MOONRAKER_URL/printer/objects/list" 2>/dev/null); then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:272:    if versions_response=$(curl -sf --connect-timeout 10 "${MOONRAKER_URL}/printer/objects/query?${query_params}" 2>/dev/null); then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:474:        if command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:477:            if server_info=$(curl -sf --connect-timeout 5 "$MOONRAKER_URL/server/info" 2>/dev/null); then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:487:            if printer_info=$(curl -sf --connect-timeout 5 "$MOONRAKER_URL/printer/info" 2>/dev/null); then
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:494:            echo "curl or jq not available for API query"
+/home/mks/OpenNept4une/img-config/github-issue-debug.sh:534:        rm -rf "$DEBUG_DIR"
+/home/mks/OpenNept4une/img-config/base_image_configuration.sh:118:  sudo -u "${TARGET_USER}" wget -O "${DB_PATH}.tmp" "${FLUIDD_DB_URL}"
+/home/mks/OpenNept4une/img-config/base_image_configuration.sh:195:# ===== Final ownership & sync =====
+/home/mks/OpenNept4une/img-config/power_monitor.sh:181:    log "[DEBUG] Would execute: systemctl poweroff"
+/home/mks/OpenNept4une/img-config/power_monitor.sh:183:    systemctl poweroff
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:49:    rm -rf "${CROWSNEST_DIR}"
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:58:rm -rf "${HOME}/crowsnest/" > /dev/null 2>&1
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:301:    sudo bash -c "cat > $STARTUP_SCRIPT" <<EOL
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:332:    sudo bash -c "cat > $SERVICE_FILE" <<EOL
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:338:ExecStart=$STARTUP_SCRIPT
+/home/mks/OpenNept4une/img-config/webcam-setup.sh:351:    sudo systemctl restart mjpg-streamer-webcam$i || {
+/home/mks/OpenNept4une/img-config/update-ssh-keys.sh:37:sudo systemctl restart sshd

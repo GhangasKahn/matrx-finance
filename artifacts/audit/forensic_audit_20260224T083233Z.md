@@ -1,0 +1,277 @@
+# OmniForge Forensic Audit
+
+- Generated: `2026-02-24T08:32:33.251985+00:00`
+- Root: `/Users/carriefetes/Documents/legion`
+- Files scanned: `252`
+- Lines scanned: `28980`
+- Findings: `high=151` `medium=236` `low=2`
+
+## Folder Coverage
+- `.`: 5 files
+- `artifacts`: 86 files
+- `bin`: 1 files
+- `compose`: 1 files
+- `dashboard-next`: 9 files
+- `deployment`: 2 files
+- `directives`: 12 files
+- `docker`: 2 files
+- `docs`: 4 files
+- `enclave`: 8 files
+- `k8s`: 2 files
+- `logs`: 1 files
+- `scripts`: 11 files
+- `src`: 90 files
+- `tests`: 18 files
+
+## Findings (Top 250 by Severity)
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect.sh:146` -> `grep -RInE '(password|passwd|api[_-]?key|token|secret|private[_-]?key|Authorization:)' \`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2280` -> `/home/mks/moonraker/scripts/finish-upgrade.sh:89:curl_cmd+=(-d "{\"password\": \"${passvar}\"}")`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2281` -> `/home/mks/moonraker/scripts/finish-upgrade.sh:95:    echo "Moonraker password request failed with error: ${result}"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2283` -> `/home/mks/moonraker/scripts/fetch-apikey.sh:6:API_REGEX='(?<="api_key": ")([^"]+)'`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2284` -> `/home/mks/moonraker/scripts/fetch-apikey.sh:13:    echo "usage: fetch-apikey.sh [-h] [-g] [-e <python env path>] [-d <database path>]"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2285` -> `/home/mks/moonraker/scripts/fetch-apikey.sh:44:            "UPDATE authorized_users SET password = ? WHERE username='_API_KEY_USER_'",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2286` -> `/home/mks/moonraker/scripts/fetch-apikey.sh:48:    "SELECT password FROM authorized_users WHERE username='_API_KEY_USER_'"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2291` -> `/home/mks/moonraker/docs/example-home-assistant-extended.yaml:27:      x-api-key: 123456789abcdefghijklmno`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2300` -> `/home/mks/moonraker/docs/external_api/integrations.md:1516:    "apikey": null,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2307` -> `/home/mks/moonraker/docs/external_api/authorization.md:56:    "password": "my_password",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2308` -> `/home/mks/moonraker/docs/external_api/authorization.md:67:        "password": "my_password",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2310` -> `/home/mks/moonraker/docs/external_api/authorization.md:89:    "token": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJpc3MiOiAiTW9vbnJha2VyIiwgImlhdCI6IDE2MTg4NzY4MDAuNDgxNjU1LCAiZXhwIjogMTYxODg4MDQwMC40ODE2NTUsICJ1c2VybmFtZSI6ICJteV91c2VyIiw`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2317` -> `/home/mks/moonraker/docs/external_api/authorization.md:203:    "password": "my_password"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2318` -> `/home/mks/moonraker/docs/external_api/authorization.md:213:        "password": "my_password"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2320` -> `/home/mks/moonraker/docs/external_api/authorization.md:234:    "token": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJpc3MiOiAiTW9vbnJha2VyIiwgImlhdCI6IDE2MTg4NzY3ODMuODkxNjE5LCAiZXhwIjogMTYxODg4MDM4My44OTE2MTksICJ1c2VybmFtZSI6ICJteV91c2VyIi`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2328` -> `/home/mks/moonraker/docs/external_api/authorization.md:381:    "password": "my_current_password",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2331` -> `/home/mks/moonraker/docs/external_api/authorization.md:391:        "password": "my_current_password",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2343` -> `/home/mks/moonraker/docs/external_api/authorization.md:468:    "token": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJpc3MiOiAiTW9vbnJha2VyIiwgImlhdCI6IDE2MTg4NzgyNDMuNTE2Nzc5MiwgImV4cCI6IDE2MTg4ODE4NDMuNTE2Nzc5MiwgInVzZXJuYW1lIjogInRlc3R1c2`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2352` -> `/home/mks/moonraker/docs/external_api/authorization.md:529:?token={base32_random_token}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2361` -> `/home/mks/moonraker/docs/external_api/machine.md:736:    "password": "linux_user_password"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2363` -> `/home/mks/moonraker/docs/external_api/machine.md:745:        "password": "linux_user_password"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2372` -> `/home/mks/moonraker/docs/external_api/server.md:174:            "password": "{secrets.mqtt_credentials.password}",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2376` -> `/home/mks/moonraker/docs/external_api/server.md:224:            "password": "{secrets.mqtt_credentials.password}",`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2379` -> `/home/mks/moonraker/docs/external_api/server.md:552:        "api_key": "<system API key>"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2417` -> `/home/mks/moonraker/docs/configuration.md:1044:password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2419` -> `/home/mks/moonraker/docs/configuration.md:1069:password: mypassword`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2421` -> `/home/mks/moonraker/docs/configuration.md:1090:password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2425` -> `/home/mks/moonraker/docs/configuration.md:1118:password: password2`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2427` -> `/home/mks/moonraker/docs/configuration.md:1142:password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2431` -> `/home/mks/moonraker/docs/configuration.md:1168:token:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2434` -> `/home/mks/moonraker/docs/configuration.md:1195:token: home-assistant-very-long-token`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2436` -> `/home/mks/moonraker/docs/configuration.md:1213:password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2439` -> `/home/mks/moonraker/docs/configuration.md:1382:token:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2442` -> `/home/mks/moonraker/docs/configuration.md:1403:token: smartthings-bearer-token`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2450` -> `/home/mks/moonraker/docs/configuration.md:1714:  {% set qs = {"user": "admin", "password": secrets.tasmota.password, "cmnd": "Power1 on"} %}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2451` -> `/home/mks/moonraker/docs/configuration.md:1717:  {% set qs = {"user": "admin", "password": secrets.tasmota.password, "cmnd": "Power1 off"} %}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2452` -> `/home/mks/moonraker/docs/configuration.md:1720:  {% set qs = {"user": "admin", "password": secrets.tasmota.password, "cmnd": "Power1"} %}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2456` -> `/home/mks/moonraker/docs/configuration.md:2597:password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2475` -> `/home/mks/moonraker/docs/configuration.md:3008:password: my_mqtt_password`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2476` -> `/home/mks/moonraker/docs/configuration.md:3011:token: long_token_string`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2478` -> `/home/mks/moonraker/docs/configuration.md:3019:        "password": "my_mqtt_password"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2479` -> `/home/mks/moonraker/docs/configuration.md:3022:      "token": "long_token_string"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2482` -> `/home/mks/moonraker/docs/configuration.md:3040:MQTT configuration example with secret credentials:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2486` -> `/home/mks/moonraker/docs/configuration.md:3049:password: {secrets.mqtt_credentials.password}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2490` -> `/home/mks/moonraker/docs/configuration.md:3074:token: {secrets.home_assistant.token}`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2497` -> `/home/mks/moonraker/docs/example-home-assistant.yaml:21:      x-api-key: 123456789abcdefghijklmno`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2500` -> `/home/mks/moonraker/moonraker/common.py:185:    password: str`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2502` -> `/home/mks/moonraker/moonraker/common.py:422:        token: Optional[str] = None,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2503` -> `/home/mks/moonraker/moonraker/common.py:423:        api_key: Optional[str] = None`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2504` -> `/home/mks/moonraker/moonraker/common.py:428:        if token is not None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2506` -> `/home/mks/moonraker/moonraker/common.py:430:        elif api_key is not None and self.user_info is None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2509` -> `/home/mks/moonraker/moonraker/common.py:703:                for field in ["access_token", "api_key"]:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2515` -> `/home/mks/moonraker/moonraker/components/octoprint_compat.py:230:            'apikey': None,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2542` -> `/home/mks/moonraker/moonraker/components/machine.py:2135:            f"password: {url}"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2561` -> `/home/mks/moonraker/moonraker/components/power.py:544:        self.password = config.load_template("password", default_password).render()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2562` -> `/home/mks/moonraker/moonraker/components/power.py:556:        if self.user and self.password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2565` -> `/home/mks/moonraker/moonraker/components/power.py:1079:            "password": self.password,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2567` -> `/home/mks/moonraker/moonraker/components/power.py:1147:        self.token: str = config.gettemplate("token").render()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2571` -> `/home/mks/moonraker/moonraker/components/power.py:1235:        self.token: str = config.gettemplate("token").render()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2582` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:293:            token: Optional[str] = data.get("token")`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2583` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:294:            if not isinstance(token, str):`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2584` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:295:                logging.debug(f"Invalid token received: {token}")`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2585` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:296:                token = None`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2587` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:433:        token: Optional[str] = self.sp_info.get("printer_token")`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2588` -> `/home/mks/moonraker/moonraker/components/simplyprint.py:437:        if token is not None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2599` -> `/home/mks/moonraker/moonraker/components/mqtt.py:335:        self.password: Optional[str] = None`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2600` -> `/home/mks/moonraker/moonraker/components/mqtt.py:341:            self.password = pw_file.read_text().strip()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2601` -> `/home/mks/moonraker/moonraker/components/mqtt.py:343:            self.password = pw_template.render()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2606` -> `/home/mks/moonraker/moonraker/components/authorization.py:104:                    password=api_user.get("api_key", uuid.uuid4().hex),`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2609` -> `/home/mks/moonraker/moonraker/components/authorization.py:152:        self.api_key = uuid.uuid4().hex`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2615` -> `/home/mks/moonraker/moonraker/components/authorization.py:315:            self.users[API_USER] = UserInfo(username=API_USER, password=self.api_key)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2616` -> `/home/mks/moonraker/moonraker/components/authorization.py:317:            self.api_key = api_user.password`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2621` -> `/home/mks/moonraker/moonraker/components/authorization.py:339:            self.api_key = uuid.uuid4().hex`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2622` -> `/home/mks/moonraker/moonraker/components/authorization.py:340:            self.users[API_USER].password = self.api_key`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2630` -> `/home/mks/moonraker/moonraker/components/authorization.py:425:        token = self._generate_jwt(username, jwk_id, private_key)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2631` -> `/home/mks/moonraker/moonraker/components/authorization.py:428:            'token': token,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2633` -> `/home/mks/moonraker/moonraker/components/authorization.py:478:        password: str = web_request.get_str('password')`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2637` -> `/home/mks/moonraker/moonraker/components/authorization.py:493:        if hashed_pass != user_info.password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2638` -> `/home/mks/moonraker/moonraker/components/authorization.py:497:        self.users[username].password = new_hashed_pass`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2640` -> `/home/mks/moonraker/moonraker/components/authorization.py:508:        password: str = web_request.get_str('password')`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2644` -> `/home/mks/moonraker/moonraker/components/authorization.py:536:                password=hashed_pass,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2646` -> `/home/mks/moonraker/moonraker/components/authorization.py:561:            if hashed_pass != user_info.password:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2655` -> `/home/mks/moonraker/moonraker/components/authorization.py:577:        token = self._generate_jwt(username, jwk_id, private_key)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2658` -> `/home/mks/moonraker/moonraker/components/authorization.py:592:            'token': token,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2664` -> `/home/mks/moonraker/moonraker/components/authorization.py:654:        self, token: str, token_type: str = "access", check_exp: bool = True`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2665` -> `/home/mks/moonraker/moonraker/components/authorization.py:656:        message, sig = token.rsplit('.', maxsplit=1)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2667` -> `/home/mks/moonraker/moonraker/components/authorization.py:676:                f"JWT Token type mismatch: Expected {token_type}, "`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2669` -> `/home/mks/moonraker/moonraker/components/authorization.py:692:    def validate_jwt(self, token: str) -> UserInfo:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2671` -> `/home/mks/moonraker/moonraker/components/authorization.py:703:    def validate_api_key(self, api_key: str) -> UserInfo:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2673` -> `/home/mks/moonraker/moonraker/components/authorization.py:706:        if api_key and api_key == self.api_key:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2674` -> `/home/mks/moonraker/moonraker/components/authorization.py:710:    def _load_private_key(self, secret: str) -> Signer:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2678` -> `/home/mks/moonraker/moonraker/components/authorization.py:753:    def _oneshot_token_expire_handler(self, token):`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2681` -> `/home/mks/moonraker/moonraker/components/authorization.py:757:        token = base64.b32encode(os.urandom(20)).decode()`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2683` -> `/home/mks/moonraker/moonraker/components/authorization.py:761:        self.oneshot_tokens[token] = (ip_addr, user, hdl)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2699` -> `/home/mks/moonraker/moonraker/components/authorization.py:832:        self, token: str, cur_ip: Optional[IPAddr]`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2700` -> `/home/mks/moonraker/moonraker/components/authorization.py:834:        if token in self.oneshot_tokens:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2707` -> `/home/mks/moonraker/moonraker/components/authorization.py:878:            if key and key == self.api_key:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2712` -> `/home/mks/moonraker/moonraker/components/websockets.py:100:            token=web_request.get_str("access_token", None),`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2713` -> `/home/mks/moonraker/moonraker/components/websockets.py:101:            api_key=web_request.get_str("api_key", None)`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2714` -> `/home/mks/moonraker/moonraker/components/analysis.py:397:        api_key = auth.get_api_key() if auth is not None else None`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2715` -> `/home/mks/moonraker/moonraker/components/analysis.py:398:        if api_key is not None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2722` -> `/home/mks/moonraker/moonraker/components/ldap.py:67:    async def authenticate_ldap_user(self, username: str, password: str) -> None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2724` -> `/home/mks/moonraker/moonraker/components/ldap.py:74:    def _perform_ldap_auth(self, username: str, password: str) -> None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2725` -> `/home/mks/moonraker/moonraker/components/ldap.py:81:            "password": self.bind_password,`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2727` -> `/home/mks/moonraker/moonraker/components/ldap.py:108:                conn_args["password"] = password`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2728` -> `/home/mks/moonraker/moonraker/assets/welcome.html:391:                                Please enter the password for linux user <b>{{ linux_user }}</b>:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2734` -> `/home/mks/moonraker/moonraker/assets/welcome.html:463:                    pwd_req.send(JSON.stringify({"password": passwd}));`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2738` -> `/home/mks/moonraker/tests/fixtures/websocket_client.py:38:    async def connect(self, token: Optional[str] = None) -> None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2739` -> `/home/mks/moonraker/tests/fixtures/websocket_client.py:40:        if token is not None:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2740` -> `/home/mks/moonraker/tests/fixtures/websocket_client.py:41:            url += f"?token={token}"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2758` -> `/home/mks/moonraker/tests/assets/moonraker/secrets.ini:3:password: mqttpass`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2759` -> `/home/mks/moonraker/tests/assets/moonraker/secrets.json:4:        "password": "mqttpass"`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2775` -> `/home/mks/klipper/scripts/spi_flash/spi_flash.py:686:    def _find_sd_token(self, token, tries=10):`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2776` -> `/home/mks/klipper/scripts/spi_flash/spi_flash.py:690:            if resp[0] == token:`
+- [HIGH] `hardcoded_password_like` at `artifacts/forensics/printer_192_168_1_178/users_and_ssh_keys.txt:1` -> `== /etc/passwd ==`
+- [HIGH] `hardcoded_password_like` at `enclave/kata/legionforge-v2-kata-enclaves.yaml:33` -> `secret:`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:162` -> `20260224T072616Z	for u in pi root mks makerbase ubuntu admin; do echo "== $u =="; sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no -o Co`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:163` -> `20260224T072626Z	for u in pi root mks makerbase ubuntu admin; do echo "== $u =="; out=$(sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:164` -> `20260224T072714Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "set -e; printf \"USER=%s HOST=%s DATE=%s\\n\" \"$(`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:173` -> `20260224T072811Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@192.168.1.178 "echo \"== /etc/passwd ==\"; cat /etc/passwd; echo; echo \"== ssh authorized_keys ==\"; ls -la /root/.ssh /home/mks`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:177` -> `20260224T072901Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "id -un; date -u" | tee artifacts/forensics/printer`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:178` -> `20260224T072901Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "echo ==sshd_config==; sed -n \"1,240p\" /etc/ssh/s`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:179` -> `20260224T072901Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "echo ==printer_config_files==; find /home/mks/prin`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:180` -> `20260224T073008Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "bash -s" < artifacts/forensics/printer_192_168_1_1`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:192` -> `20260224T073220Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "for s in crowsnest.service klipper.service klipper`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:193` -> `20260224T073229Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "ls -la /home/mks/printer_data/systemd; echo; sed -`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:194` -> `20260224T073239Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "journalctl -u ssh --no-pager | egrep \"Accepted pa`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:198` -> `20260224T073312Z	rm -rf artifacts/forensics/printer_192_168_1_178/config_copy && mkdir -p artifacts/forensics/printer_192_168_1_178/config_copy && sshpass -p "$PRINTER_PW" scp -r -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:199` -> `20260224T073345Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "grep -RInE \"(os\.system|subprocess\.|eval\(|`|cur`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:200` -> `20260224T073349Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "grep -RInE \"(os\\.system|subprocess\\.|eval\\(|cu`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:201` -> `20260224T073412Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "python3 - <<'PY'`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:202` -> `20260224T073412Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "find /home/mks -type f \( -name \"*.py\" -o -name `
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:219` -> `20260224T073429Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "find /home/mks -type f \( -name \"*.py\" -o -name `
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:220` -> `20260224T073450Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "find /home/mks/klipper /home/mks/moonraker /home/m`
+- [HIGH] `hardcoded_password_like` at `logs/commands/neo.log:221` -> `20260224T073545Z	sshpass -p "$PRINTER_PW" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no root@192.168.1.178 "grep -n \"force_logins\|trusted_clients\|cors_doma`
+- [HIGH] `hardcoded_password_like` at `scripts/deploy_omniforge_printer.sh:19` -> `PASSWORD="$3"`
+- [HIGH] `hardcoded_password_like` at `scripts/deploy_omniforge_printer.sh:29` -> `SSH_CMD=(sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no -p "$PORT" "${USER_NAME}@${HOST}")`
+- [HIGH] `hardcoded_password_like` at `scripts/deploy_omniforge_printer.sh:30` -> `SCP_CMD=(sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -P "$PORT")`
+- [HIGH] `hardcoded_password_like` at `scripts/forensic_audit.py:60` -> `re.compile(r"(?i)\b(password|passwd|api[_-]?key|secret|token)\b.{0,40}[=:]"),`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/alpaca.py:11` -> `def __init__(self, api_key: str | None, api_secret: str | None) -> None:`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/alpaca.py:12` -> `self.api_key = api_key`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/alpaca.py:16` -> `if stage == ExecutionStage.LIVE and (not self.api_key or not self.api_secret):`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/bybit.py:11` -> `def __init__(self, api_key: str | None, api_secret: str | None) -> None:`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/bybit.py:12` -> `self.api_key = api_key`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/brokers/bybit.py:16` -> `if stage == ExecutionStage.LIVE and (not self.api_key or not self.api_secret):`
+- [HIGH] `exec_dynamic` at `src/legionforge/data/context/repl_sandbox.py:61` -> `exec(compiled, {"__builtins__": {}}, env)`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/data/ingestion/fred_source.py:15` -> `def __init__(self, api_key: str | None = None) -> None:`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/data/ingestion/fred_source.py:16` -> `self.fred = Fred(api_key=api_key)`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/security/physical_key.py:89` -> `secret = base64.b64decode(record.secret_b64)`
+- [HIGH] `hardcoded_password_like` at `src/legionforge/security/physical_key.py:102` -> `secret = base64.b64encode(os.urandom(32)).decode("utf-8")`
+- [HIGH] `hardcoded_password_like` at `tests/test_phase0.py:67` -> `secret = base64.b64encode(b"x" * 32).decode("utf-8")`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/FORENSIC_AUDIT_REPORT.md:3` -> `Target: `192.168.1.178` (`znp-k1`)`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:2` -> `host = 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:8` -> `10.10.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:9` -> `10.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:10` -> `127.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:11` -> `169.254.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:12` -> `172.16.0.0/12`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/.moonraker.conf.bkp:13` -> `192.168.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:2` -> `host: 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:8` -> `10.10.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:9` -> `10.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:10` -> `127.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:11` -> `169.254.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:12` -> `172.16.0.0/12`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/config_copy/config/moonraker.conf:13` -> `192.168.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/moonraker_system_info.json:1` -> `{"result":{"system_info":{"python":{"version":[3,11,2,"final",0],"version_string":"3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]"},"cpu_info":{"cpu_count":4,"bits":"64bit","processor":"aarch64","cpu_desc":"","serial_number":"","hardware`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:2` -> `udp   UNCONN 0      0                            127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1032,fd=5)) ino:17502 sk:1 cgroup:/system.slice/chrony.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:3` -> `udp   UNCONN 0      0                              0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=620,fd=5),("systemd",pid=1,fd=33)) ino:15452 sk:2 cgroup:/system.slice/rpcbind.socket <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:7` -> `tcp   LISTEN 0      128                            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1089,fd=3)) ino:15868 sk:1001 cgroup:/system.slice/ssh.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:8` -> `tcp   LISTEN 0      4096                           0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=620,fd=4),("systemd",pid=1,fd=32)) ino:15451 sk:1002 cgroup:/system.slice/rpcbind.socket <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:9` -> `tcp   LISTEN 0      511                            0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1098,fd=10),("nginx",pid=1097,fd=10),("nginx",pid=1096,fd=10),("nginx",pid=1095,fd=10),("nginx",pid=1094,fd=10)) ino:15851 sk:1003 cgroup:`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:10` -> `tcp   LISTEN 0      511                            0.0.0.0:81        0.0.0.0:*    users:(("nginx",pid=1098,fd=11),("nginx",pid=1097,fd=11),("nginx",pid=1096,fd=11),("nginx",pid=1095,fd=11),("nginx",pid=1094,fd=11)) ino:15852 sk:1004 cgroup:`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:11` -> `tcp   LISTEN 0      128                            0.0.0.0:7125      0.0.0.0:*    users:(("python",pid=1017,fd=12)) uid:1002 ino:17345 sk:1005 cgroup:/system.slice/moonraker.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:15` -> `lo               UNKNOWN        127.0.0.1/8 ::1/128`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:16` -> `eth0             UP             192.168.1.178/24 2603:7080:2400:f224::1d8e/128 2603:7080:2400:f224:4405:84f6:f1b6:7969/64 fd00:2e67:be3e:c5b1:a168:d603:124:4c1f/64 fe80::ba15:2ec6:96c:779d/64`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:18` -> `default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.178 metric 100`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:19` -> `169.254.0.0/16 dev eth0 scope link metric 1000`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/network_listeners.txt:20` -> `192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.178 metric 100`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:279` -> `host: 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:285` -> `10.10.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:286` -> `10.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:287` -> `127.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:288` -> `169.254.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:289` -> `172.16.0.0/12`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/printer_config_inventory_and_heads.txt:290` -> `192.168.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:113` -> `udp   UNCONN 0      0                            127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1032,fd=5)) ino:17502 sk:1 cgroup:/system.slice/chrony.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:114` -> `udp   UNCONN 0      0                              0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=620,fd=5),("systemd",pid=1,fd=33)) ino:15452 sk:2 cgroup:/system.slice/rpcbind.socket <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:118` -> `tcp   LISTEN 0      128                            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1089,fd=3)) ino:15868 sk:1001 cgroup:/system.slice/ssh.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:119` -> `tcp   LISTEN 0      4096                           0.0.0.0:111       0.0.0.0:*    users:(("rpcbind",pid=620,fd=4),("systemd",pid=1,fd=32)) ino:15451 sk:1002 cgroup:/system.slice/rpcbind.socket <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:120` -> `tcp   LISTEN 0      511                            0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=1098,fd=10),("nginx",pid=1097,fd=10),("nginx",pid=1096,fd=10),("nginx",pid=1095,fd=10),("nginx",pid=1094,fd=10)) ino:15851 sk:1003 cgroup:`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:121` -> `tcp   LISTEN 0      511                            0.0.0.0:81        0.0.0.0:*    users:(("nginx",pid=1098,fd=11),("nginx",pid=1097,fd=11),("nginx",pid=1096,fd=11),("nginx",pid=1095,fd=11),("nginx",pid=1094,fd=11)) ino:15852 sk:1004 cgroup:`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:122` -> `tcp   LISTEN 0      128                            0.0.0.0:7125      0.0.0.0:*    users:(("python",pid=1017,fd=12)) uid:1002 ino:17345 sk:1005 cgroup:/system.slice/moonraker.service <->`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:126` -> `lo               UNKNOWN        127.0.0.1/8 ::1/128`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:127` -> `eth0             UP             192.168.1.178/24 2603:7080:2400:f224::1d8e/128 2603:7080:2400:f224:4405:84f6:f1b6:7969/64 fd00:2e67:be3e:c5b1:a168:d603:124:4c1f/64 fe80::ba15:2ec6:96c:779d/64`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:129` -> `default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.178 metric 100`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:130` -> `169.254.0.0/16 dev eth0 scope link metric 1000`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:131` -> `192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.178 metric 100`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:415` -> `Feb 24 02:27:32 znp-k1 python[1017]: [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:635` -> `#ListenAddress 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1163` -> `host: 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1169` -> `10.10.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1170` -> `10.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1171` -> `127.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1172` -> `169.254.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1173` -> `172.16.0.0/12`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1174` -> `192.168.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1753` -> `host = 0.0.0.0`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1759` -> `10.10.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1760` -> `10.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1761` -> `127.0.0.0/8`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1762` -> `169.254.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1763` -> `172.16.0.0/12`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1764` -> `192.168.0.0/16`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:1934` -> `2026-02-24 02:27:32,535 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2141` -> `Feb 24 02:26:07 znp-k1 sshd[179731]: Connection closed by 192.168.1.126 port 58459`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2142` -> `Feb 24 02:26:16 znp-k1 sshd[179735]: Invalid user pi from 192.168.1.126 port 58488`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2144` -> `Feb 24 02:26:16 znp-k1 sshd[179735]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2145` -> `Feb 24 02:26:18 znp-k1 sshd[179735]: Failed password for invalid user pi from 192.168.1.126 port 58488 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2146` -> `Feb 24 02:26:19 znp-k1 sshd[179735]: Connection closed by invalid user pi 192.168.1.126 port 58488 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2147` -> `Feb 24 02:26:27 znp-k1 sshd[179742]: Invalid user pi from 192.168.1.126 port 58521`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2149` -> `Feb 24 02:26:27 znp-k1 sshd[179742]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2150` -> `Feb 24 02:26:29 znp-k1 sshd[179742]: Failed password for invalid user pi from 192.168.1.126 port 58521 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2151` -> `Feb 24 02:26:31 znp-k1 sshd[179742]: Connection closed by invalid user pi 192.168.1.126 port 58521 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2152` -> `Feb 24 02:26:32 znp-k1 sshd[179744]: Accepted password for root from 192.168.1.126 port 58534 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2154` -> `Feb 24 02:26:35 znp-k1 sshd[179904]: Accepted password for mks from 192.168.1.126 port 58538 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2156` -> `Feb 24 02:26:37 znp-k1 sshd[180068]: Invalid user makerbase from 192.168.1.126 port 58544`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2158` -> `Feb 24 02:26:37 znp-k1 sshd[180068]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2159` -> `Feb 24 02:26:39 znp-k1 sshd[180068]: Failed password for invalid user makerbase from 192.168.1.126 port 58544 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2160` -> `Feb 24 02:26:39 znp-k1 sshd[180068]: Connection closed by invalid user makerbase 192.168.1.126 port 58544 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2161` -> `Feb 24 02:26:40 znp-k1 sshd[180072]: Invalid user ubuntu from 192.168.1.126 port 58548`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2163` -> `Feb 24 02:26:40 znp-k1 sshd[180072]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2164` -> `Feb 24 02:26:42 znp-k1 sshd[180072]: Failed password for invalid user ubuntu from 192.168.1.126 port 58548 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2165` -> `Feb 24 02:26:43 znp-k1 sshd[180072]: Connection closed by invalid user ubuntu 192.168.1.126 port 58548 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2166` -> `Feb 24 02:26:44 znp-k1 sshd[180074]: Invalid user admin from 192.168.1.126 port 58554`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2168` -> `Feb 24 02:26:44 znp-k1 sshd[180074]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.126`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2169` -> `Feb 24 02:26:46 znp-k1 sshd[180074]: Failed password for invalid user admin from 192.168.1.126 port 58554 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2170` -> `Feb 24 02:26:46 znp-k1 sshd[180074]: Connection closed by invalid user admin 192.168.1.126 port 58554 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2171` -> `Feb 24 02:27:15 znp-k1 sshd[180090]: Accepted password for root from 192.168.1.126 port 58604 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2173` -> `Feb 24 02:27:57 znp-k1 sshd[180270]: Accepted password for root from 192.168.1.126 port 58683 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2174` -> `Feb 24 02:27:57 znp-k1 sshd[180269]: Accepted password for root from 192.168.1.126 port 58682 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2175` -> `Feb 24 02:27:57 znp-k1 sshd[180271]: Accepted password for root from 192.168.1.126 port 58684 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2179` -> `Feb 24 02:28:12 znp-k1 sshd[180734]: Accepted password for root from 192.168.1.126 port 58708 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2180` -> `Feb 24 02:28:12 znp-k1 sshd[180735]: Accepted password for root from 192.168.1.126 port 58707 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2181` -> `Feb 24 02:28:12 znp-k1 sshd[180733]: Accepted password for root from 192.168.1.126 port 58709 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2185` -> `Feb 24 02:28:37 znp-k1 sshd[181196]: Failed password for root from 192.168.1.126 port 58758 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2186` -> `Feb 24 02:28:37 znp-k1 sshd[181196]: Failed password for root from 192.168.1.126 port 58758 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2187` -> `Feb 24 02:28:37 znp-k1 sshd[181196]: Connection closed by authenticating user root 192.168.1.126 port 58758 [preauth]`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2188` -> `Feb 24 02:29:02 znp-k1 sshd[181206]: Accepted password for root from 192.168.1.126 port 58797 ssh2`
+- [MEDIUM] `hardcoded_ipv4` at `artifacts/forensics/printer_192_168_1_178/remote_collect_output.txt:2189` -> `Feb 24 02:29:02 znp-k1 sshd[181208]: Accepted password for root from 192.168.1.126 port 58799 ssh2`
+- ... 139 additional findings in JSON report

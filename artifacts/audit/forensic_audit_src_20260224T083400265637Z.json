@@ -1,0 +1,656 @@
+{
+  "generated_at_utc": "2026-02-24T08:34:00.264828+00:00",
+  "root": "/Users/carriefetes/Documents/legion/src",
+  "file_count": 90,
+  "line_count": 4669,
+  "folder_file_counts": {
+    "legionforge": 90
+  },
+  "severity_totals": {
+    "high": 11,
+    "medium": 3,
+    "low": 0
+  },
+  "files": [
+    {
+      "path": "legionforge/__init__.py",
+      "lines": 4,
+      "bytes": 76,
+      "sha256": "909c2fc6b8b6a3c196e3ca5e401db43ac4278e690f5060a1904145f5402d64c2"
+    },
+    {
+      "path": "legionforge/agents/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/agents/apothecary.py",
+      "lines": 32,
+      "bytes": 1005,
+      "sha256": "4ebb8dbe10e4660122d9257e3dd8af5bd3d8250d5979a1d65a33164f90c7cd09"
+    },
+    {
+      "path": "legionforge/agents/legion_core.json",
+      "lines": 60,
+      "bytes": 13092,
+      "sha256": "83e786545d6e23a3080dee01d2dbe4da6b630ebe2aa3fe5d48f021e01a1d89d9"
+    },
+    {
+      "path": "legionforge/agents/ollama_factory.py",
+      "lines": 38,
+      "bytes": 1113,
+      "sha256": "06f53269703a349e2fc298cd5d7544ed41a33641e00f4c12b05cc5d95da4f579"
+    },
+    {
+      "path": "legionforge/agents/personality.py",
+      "lines": 63,
+      "bytes": 2529,
+      "sha256": "18db41f32566e48997fe44a63c61b5f1475f550fba9bf9bd0e9e1436e286d30c"
+    },
+    {
+      "path": "legionforge/agents/personality_schema.json",
+      "lines": 62,
+      "bytes": 2143,
+      "sha256": "a51e379604ae1103a82c1ab9c764cb055f5202118c9796eaa7ceae895c39b378"
+    },
+    {
+      "path": "legionforge/agents/prompts/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/agents/prompts/forge_lord_prompt.txt",
+      "lines": 178,
+      "bytes": 9087,
+      "sha256": "652bf3bf7299c2c43342fce97b1b5f6022b126d3e9915ba94e16ef0f6ce5d124"
+    },
+    {
+      "path": "legionforge/agents/schema.py",
+      "lines": 38,
+      "bytes": 924,
+      "sha256": "853a3f948a6fc80d72fe02e54c4838c9d57deb759eb6f3592a5f43f5362caae4"
+    },
+    {
+      "path": "legionforge/agents/tradingagents_bridge.py",
+      "lines": 37,
+      "bytes": 1298,
+      "sha256": "ba078413ce39c18b3a9a4c703e63e724573cdbabca3318e14457417363ac3ccc"
+    },
+    {
+      "path": "legionforge/brokers/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/brokers/alpaca.py",
+      "lines": 19,
+      "bytes": 717,
+      "sha256": "62095e74e82b72d216cae203a144eaf17b4344d0acc71820613408f3878fd851"
+    },
+    {
+      "path": "legionforge/brokers/base.py",
+      "lines": 33,
+      "bytes": 582,
+      "sha256": "2764bb06d65243008f461cd516b385a6d28f65e5d18d614b97297d44ac0a6512"
+    },
+    {
+      "path": "legionforge/brokers/bybit.py",
+      "lines": 19,
+      "bytes": 713,
+      "sha256": "0ea6cc9ef48af0a9c084ab3f0a173e46c4ccd90172304c6e83359e460749fce7"
+    },
+    {
+      "path": "legionforge/brokers/ibkr.py",
+      "lines": 18,
+      "bytes": 644,
+      "sha256": "ac3a663e742028aed704833a68159079890e81b7eec7e759a624f046df971de2"
+    },
+    {
+      "path": "legionforge/brokers/scaler.py",
+      "lines": 25,
+      "bytes": 728,
+      "sha256": "f70260f764c0bd6a585783e91a23ba92d3755c93ab013f4462fa4e532e1dc360"
+    },
+    {
+      "path": "legionforge/config.py",
+      "lines": 54,
+      "bytes": 2575,
+      "sha256": "8d9b2c10e1e810dde39fa735a108c75c963d9c382f99d417d22c81694fe1ead8"
+    },
+    {
+      "path": "legionforge/dashboard/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/dashboard/api.py",
+      "lines": 242,
+      "bytes": 8932,
+      "sha256": "9ce368d2c53ced2da168aa488a05601f6b1a7cebb4f831aa4dababe4f2c4adc7"
+    },
+    {
+      "path": "legionforge/dashboard/redaction.py",
+      "lines": 10,
+      "bytes": 281,
+      "sha256": "c10ae1b78bc14f258db1113098a56ab2165576599c31de74d8c69d21dd4e17e4"
+    },
+    {
+      "path": "legionforge/dashboard/telemetry.py",
+      "lines": 9,
+      "bytes": 258,
+      "sha256": "6e268017f0566ae7ff9dfe77b0e89cfe77fe1851cb1466d6df67d6d60cc862c6"
+    },
+    {
+      "path": "legionforge/dashboard/telemetry_store.py",
+      "lines": 24,
+      "bytes": 830,
+      "sha256": "63c8c3afb78ea385a60638b11ac2cb3d126e49d91e8ee75617699a0f418f715c"
+    },
+    {
+      "path": "legionforge/data/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/data/context/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/data/context/repl_sandbox.py",
+      "lines": 65,
+      "bytes": 1672,
+      "sha256": "672cdb0e16af9b0da3ec62e424c664dcf3560fd33519ce816744be42285a0ee6"
+    },
+    {
+      "path": "legionforge/data/context/rlm_chunker.py",
+      "lines": 48,
+      "bytes": 1449,
+      "sha256": "13556c8ea3597d0f97f8486095117dfdd5934ef77660a02f76f8de804f834c0d"
+    },
+    {
+      "path": "legionforge/data/ingestion/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/data/ingestion/ccxt_source.py",
+      "lines": 16,
+      "bytes": 627,
+      "sha256": "dcb7e13d80653cc1a6e769312b32438504f25b11d26178893a0841751b88eec1"
+    },
+    {
+      "path": "legionforge/data/ingestion/edgar_source.py",
+      "lines": 36,
+      "bytes": 1181,
+      "sha256": "84f6e3867140a71e05d02bd12bfafcad22738f253da128c23586a7ebb70423f2"
+    },
+    {
+      "path": "legionforge/data/ingestion/fred_source.py",
+      "lines": 23,
+      "bytes": 638,
+      "sha256": "a757e5bdfc5e164c9500ba108f358076db83a87cff2c135ebe2b3878d9fa389f"
+    },
+    {
+      "path": "legionforge/data/ingestion/rss_source.py",
+      "lines": 27,
+      "bytes": 668,
+      "sha256": "5839835475186f63ded3fd92e43accc2b8698d805f0489fe8b6ea5c7cd9a3471"
+    },
+    {
+      "path": "legionforge/data/ingestion/yfinance_source.py",
+      "lines": 13,
+      "bytes": 430,
+      "sha256": "f1b274143faea40d822d9e0427861179d0bf276c805b6ac09f885557069e8478"
+    },
+    {
+      "path": "legionforge/data/osint/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/data/osint/ais.py",
+      "lines": 28,
+      "bytes": 821,
+      "sha256": "570e985fa920b2d6f1f6b877af1c97219cddafe8ac048164768b522d2fb940e2"
+    },
+    {
+      "path": "legionforge/data/osint/nasa_noaa.py",
+      "lines": 39,
+      "bytes": 1523,
+      "sha256": "7b712cc74582b0d772d2c5de5c30dca8fe20ffd0154a2d7add3d31b302601340"
+    },
+    {
+      "path": "legionforge/data/synthetic/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/data/synthetic/doppelganger_pipeline.py",
+      "lines": 36,
+      "bytes": 974,
+      "sha256": "57244d339f9d2233a9cbb6ae3b8a65b672ffb722cb4eae5f248451fea47e1b1c"
+    },
+    {
+      "path": "legionforge/data/synthetic/timegan_pipeline.py",
+      "lines": 29,
+      "bytes": 965,
+      "sha256": "826dce53ebf9d6c61c6956a96adeb3a6414f85c4c7b320e2134d7c017eafc380"
+    },
+    {
+      "path": "legionforge/execution/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/execution/command_runner.py",
+      "lines": 45,
+      "bytes": 1252,
+      "sha256": "a3fed0ec41b3afa873cf81c70f61ed42a9f31a56385715a966d9a0f3e91992cf"
+    },
+    {
+      "path": "legionforge/execution/determinism.py",
+      "lines": 24,
+      "bytes": 715,
+      "sha256": "78bf5d418ec2c5ddc71f2fc4670b64603f553132001981cbbb947293290923db"
+    },
+    {
+      "path": "legionforge/execution/trade_gateway.py",
+      "lines": 45,
+      "bytes": 2072,
+      "sha256": "ea4b9049bce4b5791f6459bd2e64a83eef8aef5072f36ad4a5d0a386887f128e"
+    },
+    {
+      "path": "legionforge/firmware/__init__.py",
+      "lines": 31,
+      "bytes": 627,
+      "sha256": "d6a1e12edc1b4dbf05d3508b1370bea7023fbcea71b80cb29afd03b465ea73c9"
+    },
+    {
+      "path": "legionforge/firmware/kernel.py",
+      "lines": 143,
+      "bytes": 4986,
+      "sha256": "7a5cb55b1734c73f964c12ca7f10c3ef117e370afbe9cdc5d7a726484cf68544"
+    },
+    {
+      "path": "legionforge/firmware/protocol.py",
+      "lines": 56,
+      "bytes": 1371,
+      "sha256": "231c9911eb9f433180bc040f076d0ff80f64df3ef81f33d940873dae2196f058"
+    },
+    {
+      "path": "legionforge/firmware/zero_trust.py",
+      "lines": 105,
+      "bytes": 3666,
+      "sha256": "9e06407b5126a3149814efce313fec235d19a318d4cff8b13941b700b603991e"
+    },
+    {
+      "path": "legionforge/main.py",
+      "lines": 20,
+      "bytes": 423,
+      "sha256": "82d58818ddc21accdf96b3b5d40d50e3ad50ae727fc9115ac7ded2a73154e2df"
+    },
+    {
+      "path": "legionforge/models/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/models/state.py",
+      "lines": 59,
+      "bytes": 1318,
+      "sha256": "a45d235ea51e7b78337d7e8c61867d6719be98885496be8676b15ea7a9f503f5"
+    },
+    {
+      "path": "legionforge/orchestrator/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/orchestrator/hud.py",
+      "lines": 24,
+      "bytes": 767,
+      "sha256": "2e117b6f9e9c7d3a7dfb65ef7c4957f5bc01ba1078700016a23d522e5b2df1b5"
+    },
+    {
+      "path": "legionforge/orchestrator/langgraph_runtime.py",
+      "lines": 96,
+      "bytes": 3678,
+      "sha256": "4e0d0333b2f766032e7b48bde6cd1e07456a8f9825a0f0730bfdddd7e9cea10d"
+    },
+    {
+      "path": "legionforge/orchestrator/neo.py",
+      "lines": 37,
+      "bytes": 1519,
+      "sha256": "eafa091fa3127a610b21cb6605e8f32ccbba08e731678751ffed9ffa796bd405"
+    },
+    {
+      "path": "legionforge/orchestrator/router.py",
+      "lines": 33,
+      "bytes": 997,
+      "sha256": "8d7a735785fa38a41d5e0fb4758628f6bbe2ef5bce1709726eee2621998426de"
+    },
+    {
+      "path": "legionforge/orchestrator/supervisor.py",
+      "lines": 64,
+      "bytes": 2483,
+      "sha256": "6e427722fcd09bf1fedb38a18e74f68d20c5a1c63e0808425c86c4d6f0e2e502"
+    },
+    {
+      "path": "legionforge/orchestrator/ticket.py",
+      "lines": 31,
+      "bytes": 1029,
+      "sha256": "fb70dceeb37cf784afc374848f93449b0a64c63e8fe4b942ab3ca6e121c5b05b"
+    },
+    {
+      "path": "legionforge/printer/__init__.py",
+      "lines": 93,
+      "bytes": 2282,
+      "sha256": "c821260ffa66fec273fa87279651115c71f14dbc1a4bcd6a784e3d712fd8f30e"
+    },
+    {
+      "path": "legionforge/printer/dynamic_z_expansion.py",
+      "lines": 104,
+      "bytes": 4101,
+      "sha256": "3635a919db4c0228174dc74ced55ca7ee7d681034c6db2f3b4cb41496112762d"
+    },
+    {
+      "path": "legionforge/printer/flow_compensation.py",
+      "lines": 150,
+      "bytes": 4942,
+      "sha256": "6268e0c4015c249106626fffd2c2c609a50d2b77a94d0fdedba58c89bcbba4e3"
+    },
+    {
+      "path": "legionforge/printer/gpr_bed_mesh.py",
+      "lines": 186,
+      "bytes": 6568,
+      "sha256": "d390edb12e3cc72f87d161d6493c3b34b3b2acfcbeafa20d8bc0ab56258cc351"
+    },
+    {
+      "path": "legionforge/printer/immutable_state_capture.py",
+      "lines": 122,
+      "bytes": 3768,
+      "sha256": "ddd5bba5e13e2164bb9c5049edd2addc603297af50131dbd14c1f6ad6fcc8a4d"
+    },
+    {
+      "path": "legionforge/printer/klipper_dynamic_input_shaper.py",
+      "lines": 137,
+      "bytes": 5333,
+      "sha256": "318d4d68ba0e1d882b367742b73374e244a9ab10e569495e9abf4d1e54501a4a"
+    },
+    {
+      "path": "legionforge/printer/omniforge_optimizer.py",
+      "lines": 317,
+      "bytes": 12225,
+      "sha256": "79e8da934fa885d82545895965d8ab4908f2bc28049b6e322b412e2550d5431a"
+    },
+    {
+      "path": "legionforge/printer/postmortem_optimizer.py",
+      "lines": 180,
+      "bytes": 6624,
+      "sha256": "d978d949348ca742ddbcce01f0afd96545ca57f7e29babad2330c83767c016b6"
+    },
+    {
+      "path": "legionforge/printer/resonance_control.py",
+      "lines": 206,
+      "bytes": 7348,
+      "sha256": "fc0fc692a17c93491bf37d29ee40b464d57174f4aa870c16d77ba772057d9f68"
+    },
+    {
+      "path": "legionforge/printer/telemetry_daemon.py",
+      "lines": 140,
+      "bytes": 4149,
+      "sha256": "dffc195db53c0d76ac1a2174daaa898c69029d6d825077ba57feee1d46d07565"
+    },
+    {
+      "path": "legionforge/rl/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/rl/deap_engine.py",
+      "lines": 102,
+      "bytes": 4115,
+      "sha256": "75d9e4de524ccaf183c11bf5bcef206c75be8083333999fffc31caa23d0e6588"
+    },
+    {
+      "path": "legionforge/rl/envs/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/rl/envs/finrl_adapter.py",
+      "lines": 44,
+      "bytes": 1381,
+      "sha256": "14bd8099aa61e074113b67d2c7045427a8c627ae45d4372cf890b7a71f3ba081"
+    },
+    {
+      "path": "legionforge/rl/pbt_config.py",
+      "lines": 33,
+      "bytes": 1030,
+      "sha256": "0beba7744c8718991f181399a442798a5a83d0cd40147c25ec47c23e1723f824"
+    },
+    {
+      "path": "legionforge/rl/self_play.py",
+      "lines": 39,
+      "bytes": 1465,
+      "sha256": "a2fde8b85462e4a0ddf138c6f722a898dcf58e8f187f434d5c05950b105ca143"
+    },
+    {
+      "path": "legionforge/security/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/security/anti_rogue.py",
+      "lines": 30,
+      "bytes": 1027,
+      "sha256": "1b51afb6f340080b59eb01caed4ab9d1b0091951f434953ff7a493ae3972b8d6"
+    },
+    {
+      "path": "legionforge/security/attestation.py",
+      "lines": 90,
+      "bytes": 2908,
+      "sha256": "f5181d0f54a978411d05b1159e12dbcdb4808a4e28b2337b778bc66b019e69ac"
+    },
+    {
+      "path": "legionforge/security/audit.py",
+      "lines": 51,
+      "bytes": 1731,
+      "sha256": "aa519f2f202e52ea776587f7ec15099e619cfab04bd16972338e842faae68a6d"
+    },
+    {
+      "path": "legionforge/security/enclave_registry.py",
+      "lines": 22,
+      "bytes": 703,
+      "sha256": "fdc2e22873a319693ace354935fb2f3a94e0baef8aa456a5abe844948d9338b3"
+    },
+    {
+      "path": "legionforge/security/entropy_monitor.py",
+      "lines": 25,
+      "bytes": 815,
+      "sha256": "1a45025af4765e843e0cc7950314908339b4c754dc3b7ffe0d9ccbdd880f44c4"
+    },
+    {
+      "path": "legionforge/security/kill_switch.py",
+      "lines": 46,
+      "bytes": 1397,
+      "sha256": "29f60a3e278b4c89a39ffea4368d9dd827b39704fbb0a76b549be0cee05bbc96"
+    },
+    {
+      "path": "legionforge/security/opa_policy.py",
+      "lines": 15,
+      "bytes": 550,
+      "sha256": "2ab963ffca8afda3ece80571bcf1759a54b1668c2758368423a78293319c1078"
+    },
+    {
+      "path": "legionforge/security/physical_key.py",
+      "lines": 112,
+      "bytes": 3611,
+      "sha256": "ccf8f71565e5589faad378f78c1780817d1cab689a501f507e2a2b801feabc86"
+    },
+    {
+      "path": "legionforge/security/physical_key_api.py",
+      "lines": 52,
+      "bytes": 1522,
+      "sha256": "315097b9decfce09480bbc30d285d0cb44afd982a1fe074beecf7b5cd279c58d"
+    },
+    {
+      "path": "legionforge/security/sealed_secrets.py",
+      "lines": 35,
+      "bytes": 1070,
+      "sha256": "41dafbb5d712663635f419787dc82cfc3724bd942c75302c7794bab4a597ed3c"
+    },
+    {
+      "path": "legionforge/ui/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/ui/streamlit_app.py",
+      "lines": 23,
+      "bytes": 769,
+      "sha256": "272ce307c26f671b5b28a6b52cf90c3bce8804f63f2236ed9222f1e35a0c17a0"
+    },
+    {
+      "path": "legionforge/warroom/__init__.py",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "legionforge/warroom/consensus.py",
+      "lines": 41,
+      "bytes": 1213,
+      "sha256": "5bebfb9106c88ac66a4e2c90035346a624cc99fa3625ad0ca44b74dacf21993c"
+    },
+    {
+      "path": "legionforge/warroom/graph.py",
+      "lines": 101,
+      "bytes": 3494,
+      "sha256": "6400ca356ceaef3f20cfa90d182e37fcbb53659643100dfd44d5f9265a928229"
+    },
+    {
+      "path": "legionforge/warroom/verifier.py",
+      "lines": 35,
+      "bytes": 1179,
+      "sha256": "862456b917c67ab638179e9c61f8a123760212c6984880583c86c1bc19b223da"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/alpaca.py",
+      "line": 11,
+      "evidence": "def __init__(self, api_key: str | None, api_secret: str | None) -> None:"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/alpaca.py",
+      "line": 12,
+      "evidence": "self.api_key = api_key"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/alpaca.py",
+      "line": 16,
+      "evidence": "if stage == ExecutionStage.LIVE and (not self.api_key or not self.api_secret):"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/bybit.py",
+      "line": 11,
+      "evidence": "def __init__(self, api_key: str | None, api_secret: str | None) -> None:"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/bybit.py",
+      "line": 12,
+      "evidence": "self.api_key = api_key"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/brokers/bybit.py",
+      "line": 16,
+      "evidence": "if stage == ExecutionStage.LIVE and (not self.api_key or not self.api_secret):"
+    },
+    {
+      "severity": "high",
+      "rule": "exec_dynamic",
+      "file": "legionforge/data/context/repl_sandbox.py",
+      "line": 61,
+      "evidence": "exec(compiled, {\"__builtins__\": {}}, env)"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/data/ingestion/fred_source.py",
+      "line": 15,
+      "evidence": "def __init__(self, api_key: str | None = None) -> None:"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/data/ingestion/fred_source.py",
+      "line": 16,
+      "evidence": "self.fred = Fred(api_key=api_key)"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/security/physical_key.py",
+      "line": 89,
+      "evidence": "secret = base64.b64decode(record.secret_b64)"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "legionforge/security/physical_key.py",
+      "line": 102,
+      "evidence": "secret = base64.b64encode(os.urandom(32)).decode(\"utf-8\")"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "legionforge/dashboard/api.py",
+      "line": 242,
+      "evidence": "uvicorn.run(\"legionforge.dashboard.api:app\", host=\"0.0.0.0\", port=9001, reload=False)"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "legionforge/printer/telemetry_daemon.py",
+      "line": 34,
+      "evidence": "def __init__(self, redis_url: str = \"redis://127.0.0.1:6379/0\", key: str = \"omniforge:telemetry\") -> None:"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "legionforge/security/physical_key_api.py",
+      "line": 52,
+      "evidence": "uvicorn.run(\"legionforge.security.physical_key_api:app\", host=\"0.0.0.0\", port=9010, reload=False)"
+    }
+  ]
+}

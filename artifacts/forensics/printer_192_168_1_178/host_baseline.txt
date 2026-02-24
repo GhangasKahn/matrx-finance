@@ -1,0 +1,13 @@
+USER=carriefetes HOST=Carries-MacBook-Pro DATE=2026-02-24T07:27:14Z
+Linux znp-k1 6.1.67-current-rockchip64 #2 SMP PREEMPT Mon Dec 11 09:41:01 GMT 2023 aarch64 GNU/Linux
+PRETTY_NAME="Armbian-unofficial 24.2.0-trunk bookworm"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.armbian.com"
+SUPPORT_URL="https://forum.armbian.com"
+BUG_REPORT_URL="https://www.armbian.com/bugs"
+ARMBIAN_PRETTY_NAME="Armbian-unofficial 24.2.0-trunk bookworm"
+ 02:27:17 up 2 days, 13:02,  0 user,  load average: 1.22, 1.18, 1.17

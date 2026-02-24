@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-02-24T08:33:34.764022+00:00",
+  "root": "/Users/carriefetes/Documents/legion/deployment",
+  "file_count": 2,
+  "line_count": 251,
+  "folder_file_counts": {
+    "printer": 2
+  },
+  "severity_totals": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "files": [
+    {
+      "path": "printer/omniforge_dynamic_input_shaper.py",
+      "lines": 184,
+      "bytes": 6976,
+      "sha256": "8d891a72687c9305df21b8c8b81d2fe1369de138afbb439ff3c636338451aa99"
+    },
+    {
+      "path": "printer/omniforge_macros.cfg",
+      "lines": 67,
+      "bytes": 2342,
+      "sha256": "6a07f749e1cb7f5669ed695585d5f650792c423d93f25096dac5990d2cf48562"
+    }
+  ],
+  "findings": []
+}

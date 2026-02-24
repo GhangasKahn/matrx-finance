@@ -1,0 +1,582 @@
+{
+  "generated_at_utc": "2026-02-24T08:35:13.226884+00:00",
+  "root": "/private/tmp/OpenNept4une",
+  "file_count": 80,
+  "line_count": 19324,
+  "folder_file_counts": {
+    ".": 6,
+    ".github": 1,
+    "dtb": 4,
+    "img-config": 26,
+    "mcu-firmware": 7,
+    "orca-profiles": 3,
+    "pictures": 1,
+    "printer-confs": 32
+  },
+  "severity_totals": {
+    "high": 2,
+    "medium": 8,
+    "low": 1
+  },
+  "files": [
+    {
+      "path": ".github/FUNDING.yml",
+      "lines": 14,
+      "bytes": 750,
+      "sha256": "9a596d65e38f4e76e9fd7fee994b01eeeafcd8b26bbfad265775ecc8b8815ac3"
+    },
+    {
+      "path": ".gitignore",
+      "lines": 4,
+      "bytes": 73,
+      "sha256": "72a21148188ad4e3946f5daaa177f714d536d1c4bc8b2c4b4f829df0e97ece0c"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "lines": 128,
+      "bytes": 5252,
+      "sha256": "58cd498ab117ab5f8d82d47c34c09805d571d983e9d26a2d604c70780bf1d376"
+    },
+    {
+      "path": "LICENSE",
+      "lines": 674,
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "OpenNept4une.sh",
+      "lines": 1050,
+      "bytes": 39168,
+      "sha256": "a7bb96d9f2448b442bf5f83e552502b7b17b7e6e05b20da503b6993968495067"
+    },
+    {
+      "path": "README.md",
+      "lines": 75,
+      "bytes": 3569,
+      "sha256": "b86c15e0d7b779257ddef35fb070af0fd3f7773e03d0c0f01c65b7e2368335c9"
+    },
+    {
+      "path": "dtb/n4-n4pro-v1.1/new/n4-n4pro-v1.1-dts.txt",
+      "lines": 2966,
+      "bytes": 73123,
+      "sha256": "a6b15478b19658fea6ab355690f1cac05f084e9b379cd8ea994cc29847a99847"
+    },
+    {
+      "path": "dtb/n4-n4pro-v1.1/rk3328-znp-v1x.dts",
+      "lines": 2970,
+      "bytes": 73225,
+      "sha256": "b13cf6336d5d9a6096cea07bcc322f41aff3d3994a596f496615f805aa06d48a"
+    },
+    {
+      "path": "dtb/n4plus-n4max-v1.1-2.0/new/n4plus-n4max-v1.1-2.0-dts.txt",
+      "lines": 2965,
+      "bytes": 72884,
+      "sha256": "e4aa7c1ab7eeefc08ae50263c12e4fbd957e9a4bd0398f8fb68279db1a011bfe"
+    },
+    {
+      "path": "dtb/n4plus-n4max-v1.1-2.0/rk3328-znp-v2x.dts",
+      "lines": 2970,
+      "bytes": 73265,
+      "sha256": "2d9f73563f6abfd9bc0e2f8ae967a8517e475d5acf1c3cdb74a912202ab6dde1"
+    },
+    {
+      "path": "img-config/adb-automount.sh",
+      "lines": 5,
+      "bytes": 221,
+      "sha256": "c8ebc662b10d29f4901ef9623771a25bc1a81df56614e23fa6466cab79d5697e"
+    },
+    {
+      "path": "img-config/base_image_configuration.sh",
+      "lines": 207,
+      "bytes": 7409,
+      "sha256": "f3da1bae356ceb06e3c1313cc59d24717df30110aedf995c546fc4e2d721192c"
+    },
+    {
+      "path": "img-config/dev-image-cleanup.sh",
+      "lines": 194,
+      "bytes": 6006,
+      "sha256": "d402d251b1df38030220e15e58c30d245e2b4aa48c39fc79448948e3a9af8dc3"
+    },
+    {
+      "path": "img-config/github-issue-debug.sh",
+      "lines": 625,
+      "bytes": 20708,
+      "sha256": "b5f3984ee8f0e356785e9b98c317ffeafde32168b5c50711428c11ff3821dfad"
+    },
+    {
+      "path": "img-config/led-v1.1+fix/99-gpio.rules",
+      "lines": 2,
+      "bytes": 67,
+      "sha256": "f4dfc28eefcd5b44360524c6991e065959c8a842d6939e41c02d55581efda8bc"
+    },
+    {
+      "path": "img-config/led-v1.1+fix/README.md",
+      "lines": 1,
+      "bytes": 132,
+      "sha256": "e1c6ae9c68f88a438809c002fbd475c165f199aa90ba6e3622d923f11c2dd140"
+    },
+    {
+      "path": "img-config/led-v1.1+fix/led-fix-macros.txt",
+      "lines": 31,
+      "bytes": 729,
+      "sha256": "adea5bcb897260171ea87af66f06eaf6af7c10fa630ddca714d8c9fbc71d2f80"
+    },
+    {
+      "path": "img-config/led-v1.1+fix/led-fix.txt",
+      "lines": 4,
+      "bytes": 257,
+      "sha256": "d367c3514f1b181db27306205259df8d72921b91c2274754523fecbd92c12add"
+    },
+    {
+      "path": "img-config/power_monitor.sh",
+      "lines": 215,
+      "bytes": 6451,
+      "sha256": "c271247dcfa9fcf1dc555fff4f315bfada4ee5fc4d0f0dd9ab7311457c984b6a"
+    },
+    {
+      "path": "img-config/printer-data/KAMP_Settings.cfg",
+      "lines": 36,
+      "bytes": 3013,
+      "sha256": "25b25c4166b51f66aadc7bea532cd032e65eaaffa569c63e1950a9280fc962c9"
+    },
+    {
+      "path": "img-config/printer-data/adxl.cfg",
+      "lines": 35,
+      "bytes": 1159,
+      "sha256": "17609057a6337d9c650ca2bc79cee0554dc1d04987b333fe813a65b12a8be986"
+    },
+    {
+      "path": "img-config/printer-data/klipper_debug.cfg",
+      "lines": 84,
+      "bytes": 3655,
+      "sha256": "95f7d71367eaf06666f8f33e40e1613ec8e19862c6ba36ef3e167dbb94595527"
+    },
+    {
+      "path": "img-config/printer-data/mainsail.cfg",
+      "lines": 240,
+      "bytes": 11653,
+      "sha256": "f60d7acb307ea8d7c01ae274d5643df583a25d3fa990556548ecdc5e158fe0f5"
+    },
+    {
+      "path": "img-config/printer-data/moonraker.asvc",
+      "lines": 11,
+      "bytes": 142,
+      "sha256": "3b0a24f2556868ae42c0aa4075a04a900ebb19195cc8f0c00a987f8a40a5f2d7"
+    },
+    {
+      "path": "img-config/printer-data/moonraker.conf",
+      "lines": 85,
+      "bytes": 1833,
+      "sha256": "87998dd0b3f88b378a5f14905240c31dc6d33bebf10cb5588972345b2c367aca"
+    },
+    {
+      "path": "img-config/rpi-mcu-install.sh",
+      "lines": 216,
+      "bytes": 7002,
+      "sha256": "2bbe65ac72485c9607cf8883f573784328706686cf852c776d3835238edf6cfb"
+    },
+    {
+      "path": "img-config/set-printer-model.sh",
+      "lines": 77,
+      "bytes": 2445,
+      "sha256": "175d3c94ac27d7d5b8818363f8c559356a72541cf40f6dedcbf766088771971c"
+    },
+    {
+      "path": "img-config/spidev-fix/99-spidev.rules",
+      "lines": 2,
+      "bytes": 77,
+      "sha256": "295690d9795327f7eabe5fc6bce3e87520410774590e8e24b61dda8bcfb4ad43"
+    },
+    {
+      "path": "img-config/spidev-fix/README.md",
+      "lines": 1,
+      "bytes": 132,
+      "sha256": "f5edc8fe4f4f78f0f298e11796f62f3e3f70354e1284e96b42311ae6d3b9b742"
+    },
+    {
+      "path": "img-config/spidev-fix/plus-max/rockchip-spi-spidev.dts",
+      "lines": 29,
+      "bytes": 644,
+      "sha256": "ae5117453f996ae67fca166f52b3e7537d9564b791f3c1deecbb74b3a31be4f7"
+    },
+    {
+      "path": "img-config/spidev-fix/rockchip-spi-spidev.dts",
+      "lines": 33,
+      "bytes": 443,
+      "sha256": "c7b345d77e1601bc2ae787da74071a0322100814accbd0c2a4e53f6d133a1473"
+    },
+    {
+      "path": "img-config/spidev-fix/spi-fix.txt",
+      "lines": 7,
+      "bytes": 257,
+      "sha256": "db52c982935a58d6c40ae43db65edeff35d66f18273ee30de6bb5abc61542eb3"
+    },
+    {
+      "path": "img-config/update-ssh-keys.sh",
+      "lines": 40,
+      "bytes": 1334,
+      "sha256": "39c578a5ca22df1b0dd9b9148fd52305eb106e1db272bfe49dfcafa609c338b7"
+    },
+    {
+      "path": "img-config/update_pip.sh",
+      "lines": 17,
+      "bytes": 504,
+      "sha256": "26c80c7014062388ea59e3bedf29c2352e6b3c73819e022cbbc98dd3a2b34436"
+    },
+    {
+      "path": "img-config/usb-storage-automount.sh",
+      "lines": 100,
+      "bytes": 4723,
+      "sha256": "edafb373ea2ff0f48d1c0d73aac641846712df2a490a9aa488c01bfce1117272"
+    },
+    {
+      "path": "img-config/webcam-setup.sh",
+      "lines": 371,
+      "bytes": 13622,
+      "sha256": "932108d52c1b40bf882dd8f38dcb44d6d7a4fbb6c172d48f4690aa49091a9164"
+    },
+    {
+      "path": "mcu-firmware/README.md",
+      "lines": 27,
+      "bytes": 1193,
+      "sha256": "fc3d77afe8975c931836fbbc728d5103702cccb8ac897576a33f7d335fb4054b"
+    },
+    {
+      "path": "mcu-firmware/alt-method/README.md",
+      "lines": 30,
+      "bytes": 1561,
+      "sha256": "33cc5a239de3f895d6eb2f0431bea0b9eb9a9cbe34c75341c37d461638a69a55"
+    },
+    {
+      "path": "mcu-firmware/alt-method/mcu-swflash-install.sh",
+      "lines": 32,
+      "bytes": 1008,
+      "sha256": "303e6e53d228417dbdfa2bd41d241cbd702a0b378384fcc9d864b49134668758"
+    },
+    {
+      "path": "mcu-firmware/alt-method/mcu-swflash-run.sh",
+      "lines": 58,
+      "bytes": 1672,
+      "sha256": "0c89339e88f765b9e5bc5e9f6b300e60cd27b6dcebab564e07b6c3f390dc811f"
+    },
+    {
+      "path": "mcu-firmware/mcu.config",
+      "lines": 5,
+      "bytes": 111,
+      "sha256": "b0b0d4517d34c916371dcc807fd7ea74d60dda95800660673514ee0a9f32bc1a"
+    },
+    {
+      "path": "mcu-firmware/pico_usb.config",
+      "lines": 2,
+      "bytes": 42,
+      "sha256": "9d52c5f30ed621698ae54dd3f98ad92712d037499d3ab98f5fb6da3aae0de3ef"
+    },
+    {
+      "path": "mcu-firmware/virtualmcu.config",
+      "lines": 1,
+      "bytes": 20,
+      "sha256": "f8bfa2c9675e57bc750e8a429f1f6d174cde9a95112d4d94c7efa2d95358b1cf"
+    },
+    {
+      "path": "orca-profiles/n4/README.md",
+      "lines": 1,
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "orca-profiles/n4max/README.md",
+      "lines": 1,
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "orca-profiles/n4plus/README.md",
+      "lines": 1,
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "pictures/logo_opennept4une.svg",
+      "lines": 68,
+      "bytes": 9715,
+      "sha256": "da3735e59d1caf16db0008e7b3ab10c08fec5657718f0d8bf09720386582ae66"
+    },
+    {
+      "path": "printer-confs/base.cfg",
+      "lines": 632,
+      "bytes": 21356,
+      "sha256": "53cb62b4225c9777b5fcb05e9c5697685b4baaa657d32191d56a7599ddf2ea2d"
+    },
+    {
+      "path": "printer-confs/generate_conf.py",
+      "lines": 237,
+      "bytes": 9242,
+      "sha256": "b8879861105106a724491f62fe5f9b80b3e4c2575acce6380329136ce2d274fc"
+    },
+    {
+      "path": "printer-confs/n4/0.8.cfg",
+      "lines": 7,
+      "bytes": 75,
+      "sha256": "f1472a58be52c26f5dc9821ea78b69332283b64f1d62623cc9a8a59722b5b0de"
+    },
+    {
+      "path": "printer-confs/n4/1.2.cfg",
+      "lines": 7,
+      "bytes": 75,
+      "sha256": "a505b998ff2f9e471b026aee692376857d0a24a10b430e63d05c80ff06d2c878"
+    },
+    {
+      "path": "printer-confs/n4/n4.cfg",
+      "lines": 52,
+      "bytes": 809,
+      "sha256": "15140aeec0edde669c2f33bdbb7427fe2ebbdfcd264d3f6a87d4d7780aa399fd"
+    },
+    {
+      "path": "printer-confs/n4/section_accelerometer.cfg",
+      "lines": 11,
+      "bytes": 166,
+      "sha256": "a06b1e3fcacbe892d6cd4b53f92f6b57fd878aef4719f70d12a8bb3a1a89184a"
+    },
+    {
+      "path": "printer-confs/n4/section_extra_heating.cfg",
+      "lines": 15,
+      "bytes": 648,
+      "sha256": "b5e9d85a3c27b0c32cab139bbe35e9998f5f72c56ba0f8be747ae7651334f6e4"
+    },
+    {
+      "path": "printer-confs/n4/section_extra_macros.cfg",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "printer-confs/n4/section_fans.cfg",
+      "lines": 11,
+      "bytes": 244,
+      "sha256": "e234a78e9ac7f0b0944fc5346997eaa1b301806507a1cf503822239677c323b4"
+    },
+    {
+      "path": "printer-confs/n4/section_screw_tilt.cfg",
+      "lines": 11,
+      "bytes": 268,
+      "sha256": "2e4641efe6e5a96df6d1b6f3829dd0ba07ae81846f917ded7b042cc564dcf248"
+    },
+    {
+      "path": "printer-confs/n4max/n4max.cfg",
+      "lines": 62,
+      "bytes": 1075,
+      "sha256": "4f6675e544765c401fbe4f0725621661ce5caae6135f7251d4c1973e398d5ae3"
+    },
+    {
+      "path": "printer-confs/n4max/section_accelerometer.cfg",
+      "lines": 18,
+      "bytes": 287,
+      "sha256": "5b484d6067b4764e0ecbd5e3ea414d924817a651832ff9400c2e791708475cf0"
+    },
+    {
+      "path": "printer-confs/n4max/section_extra_heating.cfg",
+      "lines": 15,
+      "bytes": 648,
+      "sha256": "b5e9d85a3c27b0c32cab139bbe35e9998f5f72c56ba0f8be747ae7651334f6e4"
+    },
+    {
+      "path": "printer-confs/n4max/section_extra_macros.cfg",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "printer-confs/n4max/section_fans.cfg",
+      "lines": 17,
+      "bytes": 365,
+      "sha256": "2476addb26802122daccedf976454fb4182e9507d11324b96e6afdf725099b95"
+    },
+    {
+      "path": "printer-confs/n4max/section_screw_tilt.cfg",
+      "lines": 19,
+      "bytes": 542,
+      "sha256": "ff9d4438e82dd350b3d29f7789efafce4789b1a426e64bbe8e2755a8d31d2afd"
+    },
+    {
+      "path": "printer-confs/n4plus/n4plus.cfg",
+      "lines": 62,
+      "bytes": 1086,
+      "sha256": "cb3763abb3444cc870676723cda8260037ecb9161ee182ce56154ff8ee4d2c78"
+    },
+    {
+      "path": "printer-confs/n4plus/section_accelerometer.cfg",
+      "lines": 19,
+      "bytes": 311,
+      "sha256": "f8f2a552b3c7cbfb13693671a184e8c57178203b4b483c385fde6affee7ba8a8"
+    },
+    {
+      "path": "printer-confs/n4plus/section_extra_heating.cfg",
+      "lines": 15,
+      "bytes": 648,
+      "sha256": "b5e9d85a3c27b0c32cab139bbe35e9998f5f72c56ba0f8be747ae7651334f6e4"
+    },
+    {
+      "path": "printer-confs/n4plus/section_extra_macros.cfg",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "printer-confs/n4plus/section_fans.cfg",
+      "lines": 16,
+      "bytes": 364,
+      "sha256": "a65ac3293077ce38408475000e8acadb072048145da90f17ac7dcc9bf986f546"
+    },
+    {
+      "path": "printer-confs/n4plus/section_screw_tilt.cfg",
+      "lines": 19,
+      "bytes": 504,
+      "sha256": "4c320e02b7119d8a88fb8b6e18870c5387a62b87facc9d3a680a9adb79c8bed4"
+    },
+    {
+      "path": "printer-confs/n4pro/0.8.cfg",
+      "lines": 7,
+      "bytes": 75,
+      "sha256": "f1472a58be52c26f5dc9821ea78b69332283b64f1d62623cc9a8a59722b5b0de"
+    },
+    {
+      "path": "printer-confs/n4pro/1.2.cfg",
+      "lines": 7,
+      "bytes": 75,
+      "sha256": "a505b998ff2f9e471b026aee692376857d0a24a10b430e63d05c80ff06d2c878"
+    },
+    {
+      "path": "printer-confs/n4pro/n4pro.cfg",
+      "lines": 56,
+      "bytes": 1021,
+      "sha256": "6a9eefe29073b9880616b0e394930db229a65d87be27a24d34271c3aca472683"
+    },
+    {
+      "path": "printer-confs/n4pro/section_accelerometer.cfg",
+      "lines": 11,
+      "bytes": 166,
+      "sha256": "a06b1e3fcacbe892d6cd4b53f92f6b57fd878aef4719f70d12a8bb3a1a89184a"
+    },
+    {
+      "path": "printer-confs/n4pro/section_extra_heating.cfg",
+      "lines": 78,
+      "bytes": 3216,
+      "sha256": "0bed5a45794eb6bd27ba6bd6ba6f5ba00cdbd18ed82812368cdb75858ba561cc"
+    },
+    {
+      "path": "printer-confs/n4pro/section_extra_macros.cfg",
+      "lines": 1,
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "printer-confs/n4pro/section_extra_pid_macro.cfg",
+      "lines": 8,
+      "bytes": 334,
+      "sha256": "15fc371e5a1871a87a32bab8e2ff7b3dd9f9bff9a8ca268b533ac212f2c3ef5e"
+    },
+    {
+      "path": "printer-confs/n4pro/section_fans.cfg",
+      "lines": 11,
+      "bytes": 298,
+      "sha256": "69a194ddfa22b9976779c6a0eafe23628ceede5437057eec37518f9058af97cd"
+    },
+    {
+      "path": "printer-confs/n4pro/section_screw_tilt.cfg",
+      "lines": 11,
+      "bytes": 268,
+      "sha256": "2e4641efe6e5a96df6d1b6f3829dd0ba07ae81846f917ded7b042cc564dcf248"
+    },
+    {
+      "path": "printer-confs/n4pro/section_start_bed_setup.cfg",
+      "lines": 25,
+      "bytes": 1419,
+      "sha256": "c70e9168d541316134bd80b9f8ef360976bb6cbc797c33ebff7b93eee5ec6a5c"
+    },
+    {
+      "path": "supported-wifi-adapters",
+      "lines": 1154,
+      "bytes": 41300,
+      "sha256": "969957a8809a28e79dcd986223c17ad68ae668bca0348065cdb58713eb5ad8f7"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "img-config/base_image_configuration.sh",
+      "line": 33,
+      "evidence": "h=\"$(getent passwd \"$u\" | cut -d: -f6 || true)\""
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "img-config/dev-image-cleanup.sh",
+      "line": 19,
+      "evidence": "USER_HOME=\"$(getent passwd \"$USER_NAME\" | awk -F: '{print $6}')\""
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 2,
+      "evidence": "host: 0.0.0.0"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 8,
+      "evidence": "10.10.0.0/16"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 9,
+      "evidence": "10.0.0.0/8"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 10,
+      "evidence": "127.0.0.0/8"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 11,
+      "evidence": "169.254.0.0/16"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 12,
+      "evidence": "172.16.0.0/12"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "img-config/printer-data/moonraker.conf",
+      "line": 13,
+      "evidence": "192.168.0.0/16"
+    },
+    {
+      "severity": "medium",
+      "rule": "hardcoded_ipv4",
+      "file": "supported-wifi-adapters",
+      "line": 727,
+      "evidence": "dvb-fe-xc5000c-4.1.30.7.fw         rtl8852au_config"
+    },
+    {
+      "severity": "low",
+      "rule": "todo_fixme",
+      "file": "printer-confs/base.cfg",
+      "line": 515,
+      "evidence": "# Gcode Hack to trigger the mainboard fan from printer boot"
+    }
+  ]
+}

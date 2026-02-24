@@ -1,0 +1,119 @@
+{
+  "generated_at_utc": "2026-02-24T08:34:00.434271+00:00",
+  "root": "/Users/carriefetes/Documents/legion/scripts",
+  "file_count": 11,
+  "line_count": 424,
+  "folder_file_counts": {
+    ".": 11
+  },
+  "severity_totals": {
+    "high": 4,
+    "medium": 0,
+    "low": 1
+  },
+  "files": [
+    {
+      "path": "deploy_omniforge_printer.sh",
+      "lines": 75,
+      "bytes": 2887,
+      "sha256": "1f281f389c694a1733fe647f156ca2b861f07f7232b70fce490d0486f6ab38ab"
+    },
+    {
+      "path": "forensic_audit.py",
+      "lines": 259,
+      "bytes": 7533,
+      "sha256": "6c8c5e4491e7f8cca63cddb1edc32bec4f010a5a5479124d82dc8e7d443845cb"
+    },
+    {
+      "path": "phase0_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "92ae9a0bbd8b0920f9c994f8399c9ff3ffbcace629f3b2b43b354d61c9e3de31"
+    },
+    {
+      "path": "phase1_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "dca377163a3a83471a70e659589a70446a1eb2ca57b325e89d17ccb5365788e7"
+    },
+    {
+      "path": "phase2_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "fddfcbfbd7dcdef88661b83736740084d4c7e8e4dee708f6fac48bad6ec1ab53"
+    },
+    {
+      "path": "phase3_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "9945ba4e66b13710accde1cedfd02ff0515cb7780b56a146f192d78b85c73cb5"
+    },
+    {
+      "path": "phase4_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "df84241c327aef5d418259bf8132f4669d48b0f625a08e06af88e1fd1243888e"
+    },
+    {
+      "path": "phase5_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "4e08d41fa02ff21c92ff3de35dd81b2006bf927edffba5153f2653ff3f87b7ec"
+    },
+    {
+      "path": "phase6_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "99f092cb906a26f408f933c539331f065e13f141c9c681209257162278714b77"
+    },
+    {
+      "path": "phase7_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "e5ef75f2d4332332b4c3a1255dc5a2338104da17ff72c5e46290f35b7a544870"
+    },
+    {
+      "path": "phase8_smoke.py",
+      "lines": 10,
+      "bytes": 320,
+      "sha256": "3b36f345316bd5824e7540ea79814c5f3244c6a60dac8cfde46b4c4f6983c211"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "deploy_omniforge_printer.sh",
+      "line": 19,
+      "evidence": "PASSWORD=\"$3\""
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "deploy_omniforge_printer.sh",
+      "line": 29,
+      "evidence": "SSH_CMD=(sshpass -p \"$PASSWORD\" ssh -o StrictHostKeyChecking=no -p \"$PORT\" \"${USER_NAME}@${HOST}\")"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "deploy_omniforge_printer.sh",
+      "line": 30,
+      "evidence": "SCP_CMD=(sshpass -p \"$PASSWORD\" scp -o StrictHostKeyChecking=no -P \"$PORT\")"
+    },
+    {
+      "severity": "high",
+      "rule": "hardcoded_password_like",
+      "file": "forensic_audit.py",
+      "line": 60,
+      "evidence": "re.compile(r\"(?i)\\b(password|passwd|api[_-]?key|secret|token)\\b.{0,40}[=:]\"),"
+    },
+    {
+      "severity": "low",
+      "rule": "todo_fixme",
+      "file": "forensic_audit.py",
+      "line": 65,
+      "evidence": "\"todo_fixme\": (\"low\", re.compile(r\"(?i)\\b(TODO|FIXME|HACK|XXX)\\b\")),"
+    }
+  ]
+}

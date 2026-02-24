@@ -1,0 +1,49 @@
+total 12
+drwxr-xr-x  3 root root 4096 Dec 13  2023 .
+drwxr-xr-x 19 root root 4096 May 25  2024 ..
+drwx--x--x 24 mks  mks  4096 Feb 23 05:42 mks
+total 196
+drwx--x--x 24 mks  mks   4096 Feb 23 05:42 .
+drwxr-xr-x  3 root root  4096 Dec 13  2023 ..
+-rw-r--r--  1 mks  mks      0 Dec 13  2023 .Xauthority
+-rw-------  1 mks  mks  74510 Feb 23 05:42 .bash_history
+-rw-r--r--  1 mks  mks    220 Dec 13  2023 .bash_logout
+-rw-r--r--  1 mks  mks   3523 Dec 13  2023 .bashrc
+drwxr-xr-x  3 mks  mks   4096 Dec 13  2023 .cache
+-rw-r--r--  1 mks  mks    579 May 24  2024 .kiauh.ini
+drwxr-xr-x  3 mks  mks   4096 Dec 13  2023 .local
+drwxrwxr-x  3 mks  mks   4096 Dec 13  2023 .oh-my-zsh
+-rw-r--r--  1 mks  mks    807 Dec 13  2023 .profile
+drwx------  2 mks  mks   4096 Feb 21 15:32 .ssh
+-rw-r--r--  1 mks  mks      0 Dec 13  2023 .sudo_as_admin_successful
+-rw-r--r--  1 mks  mks    165 May 24  2024 .wget-hsts
+-rw-rw-r--  1 mks  mks   3948 Dec 13  2023 .zshrc
+drwxr-xr-x  6 mks  mks   4096 Oct  5  2024 Klipper-Adaptive-Meshing-Purging
+drwxr-xr-x 10 mks  mks   4096 Feb 21 11:00 OpenNept4une
+drwxr-xr-x  6 mks  mks   4096 May 25  2024 ampon_anchor
+drwxr-xr-x 10 mks  mks   4096 May 24  2024 crowsnest
+drwxr-xr-x  8 mks  mks   4096 Feb 21 11:00 display_connector
+drwxr-xr-x  5 mks  mks   4096 Feb 21 11:00 fluidd
+drwxr-xr-x  3 mks  mks   4096 Jul  1  2025 fluidd-config
+drwxr-xr-x  7 mks  mks   4096 May 24  2024 kiauh
+drwxr-xr-x  4 mks  mks   4096 Dec 13  2023 kiauh-backups
+drwxr-xr-x 11 mks  mks   4096 Jul  1  2025 klipper
+drwxr-xr-x  5 mks  mks   4096 Dec 13  2023 klippy-env
+drwxr-xr-x  6 mks  mks   4096 Feb 21 11:00 mainsail
+drwxr-xr-x  3 mks  mks   4096 Dec 13  2023 mainsail-config
+drwxr-xr-x  4 mks  mks   4096 Dec 13  2023 mobileraker-env
+drwxr-xr-x 10 mks  mks   4096 Feb 21 11:00 mobileraker_companion
+drwxr-xr-x  8 mks  mks   4096 Feb 21 11:02 moonraker
+drwxr-xr-x  4 mks  mks   4096 Dec 13  2023 moonraker-env
+drwxr-xr-x 11 mks  mks   4096 May 24  2024 printer_data
+/home/mks/display_connector
+/home/mks/Klipper-Adaptive-Meshing-Purging
+/home/mks/ampon_anchor
+/home/mks/kiauh
+/home/mks/fluidd-config
+/home/mks/OpenNept4une
+/home/mks/moonraker
+/home/mks/klipper
+/home/mks/crowsnest
+/home/mks/mobileraker_companion
+/home/mks/mainsail-config

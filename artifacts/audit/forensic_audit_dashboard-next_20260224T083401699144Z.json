@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-02-24T08:34:01.698687+00:00",
+  "root": "/Users/carriefetes/Documents/legion/dashboard-next",
+  "file_count": 9,
+  "line_count": 1516,
+  "folder_file_counts": {
+    ".": 5,
+    "app": 3,
+    "lib": 1
+  },
+  "severity_totals": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "files": [
+    {
+      "path": "app/layout.tsx",
+      "lines": 15,
+      "bytes": 418,
+      "sha256": "3d772e42dcfcf253e8d1639ba0eda781314b52c2ce236f82e2d99feb8e613284"
+    },
+    {
+      "path": "app/optimize/page.tsx",
+      "lines": 309,
+      "bytes": 11268,
+      "sha256": "03c717b4959b9a74099a579449582a5f91d31538e4a77362272f6668a44052dd"
+    },
+    {
+      "path": "app/page.tsx",
+      "lines": 49,
+      "bytes": 1728,
+      "sha256": "3f123e08d93495d0c616ecc5857a61463f329b06955f5d2c6ace998330104e85"
+    },
+    {
+      "path": "lib/api.ts",
+      "lines": 143,
+      "bytes": 3644,
+      "sha256": "fc913e72f5ec4fd7641a43388515dfddc40efb992da23b820328d3c631161f51"
+    },
+    {
+      "path": "next-env.d.ts",
+      "lines": 5,
+      "bytes": 211,
+      "sha256": "f2b3bca04d1bfe583daae1e1f798c92ec24bb6693bd88d0a09ba6802dee362a8"
+    },
+    {
+      "path": "next.config.js",
+      "lines": 6,
+      "bytes": 120,
+      "sha256": "631aef92db3169ec80d463078149df1c9c57cbaf4b1d40b85556f9bb415382ca"
+    },
+    {
+      "path": "package-lock.json",
+      "lines": 934,
+      "bytes": 31373,
+      "sha256": "aed19e104021b3417377704dc650c9903c948f9a670a0dae7acd36da90be5ad4"
+    },
+    {
+      "path": "package.json",
+      "lines": 20,
+      "bytes": 392,
+      "sha256": "6059727552e190abf9bc561004b9eb38ff2cd3a46d2df4c718b15632870a240e"
+    },
+    {
+      "path": "tsconfig.json",
+      "lines": 35,
+      "bytes": 605,
+      "sha256": "4430781e6183e21ce97947f2a8ccf3d0a6a86f5a9e2af905381a0d2653d27216"
+    }
+  ],
+  "findings": []
+}
