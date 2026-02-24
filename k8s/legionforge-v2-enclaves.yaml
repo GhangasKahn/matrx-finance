@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legionforge-core
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legionforge
+      enclave: core
+  template:
+    metadata:
+      labels:
+        app: legionforge
+        enclave: core
+    spec:
+      runtimeClassName: kata-qemu-tdx
+      containers:
+        - name: core
+          image: legionforge/app:latest
+          env:
+            - name: LEGIONFORGE_ENCLAVE_ID
+              value: core
+            - name: LEGIONFORGE_ATTESTATION_REQUIRED
+              value: "true"
+            - name: LEGIONFORGE_PHYSICAL_KEY_REQUIRED
+              value: "true"
+          ports:
+            - containerPort: 9001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legionforge-tax
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legionforge
+      enclave: tax
+  template:
+    metadata:
+      labels:
+        app: legionforge
+        enclave: tax
+    spec:
+      runtimeClassName: kata-qemu-snp
+      containers:
+        - name: tax
+          image: legionforge/app:latest
+          env:
+            - name: LEGIONFORGE_ENCLAVE_ID
+              value: tax
+          ports:
+            - containerPort: 9102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legionforge-procurement
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legionforge
+      enclave: procurement
+  template:
+    metadata:
+      labels:
+        app: legionforge
+        enclave: procurement
+    spec:
+      runtimeClassName: kata-qemu-tdx
+      containers:
+        - name: procurement
+          image: legionforge/app:latest
+          env:
+            - name: LEGIONFORGE_ENCLAVE_ID
+              value: procurement
+          ports:
+            - containerPort: 9103

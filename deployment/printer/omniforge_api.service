@@ -1,0 +1,20 @@
+[Unit]
+Description=OmniForge API (Display + Optimization)
+After=network-online.target moonraker.service klipper.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mks
+Group=mks
+WorkingDirectory=/home/mks/omniforge
+Environment=PYTHONPATH=/home/mks/omniforge/src
+Environment=LEGIONFORGE_ATTESTATION_REQUIRED=false
+ExecStart=/home/mks/omniforge/.venv/bin/python -m uvicorn legionforge.dashboard.api:app --host 0.0.0.0 --port 9001
+Restart=always
+RestartSec=2
+StandardOutput=append:/home/mks/omniforge/logs/api.out.log
+StandardError=append:/home/mks/omniforge/logs/api.err.log
+
+[Install]
+WantedBy=multi-user.target
