@@ -1,0 +1,277 @@
+[
+  {
+    "agent_id": "forge_lord",
+    "name": "Ragnar Ashveil",
+    "path": "artifacts/v61_1/prompts/forge_lord.md"
+  },
+  {
+    "agent_id": "ironclad_sovereign",
+    "name": "Helena Stonecrown",
+    "path": "artifacts/v61_1/prompts/ironclad_sovereign.md"
+  },
+  {
+    "agent_id": "visionary_reaper",
+    "name": "Cassian Nightorbit",
+    "path": "artifacts/v61_1/prompts/visionary_reaper.md"
+  },
+  {
+    "agent_id": "warrior_04",
+    "name": "Nyx Talonforge",
+    "path": "artifacts/v61_1/prompts/warrior_04.md"
+  },
+  {
+    "agent_id": "warrior_05",
+    "name": "Ivor Blackrift",
+    "path": "artifacts/v61_1/prompts/warrior_05.md"
+  },
+  {
+    "agent_id": "warrior_06",
+    "name": "Selene Crowlance",
+    "path": "artifacts/v61_1/prompts/warrior_06.md"
+  },
+  {
+    "agent_id": "warrior_07",
+    "name": "Orion Vexgate",
+    "path": "artifacts/v61_1/prompts/warrior_07.md"
+  },
+  {
+    "agent_id": "warrior_08",
+    "name": "Mara Hexsteel",
+    "path": "artifacts/v61_1/prompts/warrior_08.md"
+  },
+  {
+    "agent_id": "warrior_09",
+    "name": "Tiber Flintwatch",
+    "path": "artifacts/v61_1/prompts/warrior_09.md"
+  },
+  {
+    "agent_id": "warrior_10",
+    "name": "Lyra Wolfcipher",
+    "path": "artifacts/v61_1/prompts/warrior_10.md"
+  },
+  {
+    "agent_id": "warrior_11",
+    "name": "Kael Driftspear",
+    "path": "artifacts/v61_1/prompts/warrior_11.md"
+  },
+  {
+    "agent_id": "warrior_12",
+    "name": "Vera Ironhush",
+    "path": "artifacts/v61_1/prompts/warrior_12.md"
+  },
+  {
+    "agent_id": "warrior_13",
+    "name": "Dorian Runeclad",
+    "path": "artifacts/v61_1/prompts/warrior_13.md"
+  },
+  {
+    "agent_id": "warrior_14",
+    "name": "Astra Mirefang",
+    "path": "artifacts/v61_1/prompts/warrior_14.md"
+  },
+  {
+    "agent_id": "warrior_15",
+    "name": "Rook Hollowbrand",
+    "path": "artifacts/v61_1/prompts/warrior_15.md"
+  },
+  {
+    "agent_id": "warrior_16",
+    "name": "Juniper Graveshade",
+    "path": "artifacts/v61_1/prompts/warrior_16.md"
+  },
+  {
+    "agent_id": "warrior_17",
+    "name": "Magnus Coldharbor",
+    "path": "artifacts/v61_1/prompts/warrior_17.md"
+  },
+  {
+    "agent_id": "warrior_18",
+    "name": "Iris Thornmetric",
+    "path": "artifacts/v61_1/prompts/warrior_18.md"
+  },
+  {
+    "agent_id": "warrior_19",
+    "name": "Pax Warmshard",
+    "path": "artifacts/v61_1/prompts/warrior_19.md"
+  },
+  {
+    "agent_id": "warrior_20",
+    "name": "Kieran Voidlatch",
+    "path": "artifacts/v61_1/prompts/warrior_20.md"
+  },
+  {
+    "agent_id": "warrior_21",
+    "name": "Sable Fenlark",
+    "path": "artifacts/v61_1/prompts/warrior_21.md"
+  },
+  {
+    "agent_id": "warrior_22",
+    "name": "Torin Gravecurrent",
+    "path": "artifacts/v61_1/prompts/warrior_22.md"
+  },
+  {
+    "agent_id": "warrior_23",
+    "name": "Nadia Stormledger",
+    "path": "artifacts/v61_1/prompts/warrior_23.md"
+  },
+  {
+    "agent_id": "warrior_24",
+    "name": "Leif Ravenshard",
+    "path": "artifacts/v61_1/prompts/warrior_24.md"
+  },
+  {
+    "agent_id": "warrior_25",
+    "name": "Opal Dreadquill",
+    "path": "artifacts/v61_1/prompts/warrior_25.md"
+  },
+  {
+    "agent_id": "warrior_26",
+    "name": "Gideon Slateflare",
+    "path": "artifacts/v61_1/prompts/warrior_26.md"
+  },
+  {
+    "agent_id": "warrior_27",
+    "name": "Seraph Wyrmglass",
+    "path": "artifacts/v61_1/prompts/warrior_27.md"
+  },
+  {
+    "agent_id": "warrior_28",
+    "name": "Bram Echoforge",
+    "path": "artifacts/v61_1/prompts/warrior_28.md"
+  },
+  {
+    "agent_id": "warrior_29",
+    "name": "Talia Vantspire",
+    "path": "artifacts/v61_1/prompts/warrior_29.md"
+  },
+  {
+    "agent_id": "warrior_30",
+    "name": "Riven Ashlance",
+    "path": "artifacts/v61_1/prompts/warrior_30.md"
+  },
+  {
+    "agent_id": "warrior_31",
+    "name": "Eira Blackfen",
+    "path": "artifacts/v61_1/prompts/warrior_31.md"
+  },
+  {
+    "agent_id": "warrior_32",
+    "name": "Voss Ironrune",
+    "path": "artifacts/v61_1/prompts/warrior_32.md"
+  },
+  {
+    "agent_id": "warrior_33",
+    "name": "Mina Shadowgale",
+    "path": "artifacts/v61_1/prompts/warrior_33.md"
+  },
+  {
+    "agent_id": "warrior_34",
+    "name": "Arden Riftguard",
+    "path": "artifacts/v61_1/prompts/warrior_34.md"
+  },
+  {
+    "agent_id": "warrior_35",
+    "name": "Quill Emberwarden",
+    "path": "artifacts/v61_1/prompts/warrior_35.md"
+  },
+  {
+    "agent_id": "warrior_36",
+    "name": "Noor Winterspire",
+    "path": "artifacts/v61_1/prompts/warrior_36.md"
+  },
+  {
+    "agent_id": "warrior_37",
+    "name": "Cato Grimtide",
+    "path": "artifacts/v61_1/prompts/warrior_37.md"
+  },
+  {
+    "agent_id": "warrior_38",
+    "name": "Ione Skullmarrow",
+    "path": "artifacts/v61_1/prompts/warrior_38.md"
+  },
+  {
+    "agent_id": "warrior_39",
+    "name": "Rhea Voxember",
+    "path": "artifacts/v61_1/prompts/warrior_39.md"
+  },
+  {
+    "agent_id": "warrior_40",
+    "name": "Silas Thornvale",
+    "path": "artifacts/v61_1/prompts/warrior_40.md"
+  },
+  {
+    "agent_id": "warrior_41",
+    "name": "Nero Duskforge",
+    "path": "artifacts/v61_1/prompts/warrior_41.md"
+  },
+  {
+    "agent_id": "warrior_42",
+    "name": "Veda Cinderwolf",
+    "path": "artifacts/v61_1/prompts/warrior_42.md"
+  },
+  {
+    "agent_id": "warrior_43",
+    "name": "Jarek Flintveil",
+    "path": "artifacts/v61_1/prompts/warrior_43.md"
+  },
+  {
+    "agent_id": "warrior_44",
+    "name": "Selah Grimlattice",
+    "path": "artifacts/v61_1/prompts/warrior_44.md"
+  },
+  {
+    "agent_id": "warrior_45",
+    "name": "Bran Crowforge",
+    "path": "artifacts/v61_1/prompts/warrior_45.md"
+  },
+  {
+    "agent_id": "warrior_46",
+    "name": "Amara Nightcairn",
+    "path": "artifacts/v61_1/prompts/warrior_46.md"
+  },
+  {
+    "agent_id": "warrior_47",
+    "name": "Theron Palequartz",
+    "path": "artifacts/v61_1/prompts/warrior_47.md"
+  },
+  {
+    "agent_id": "warrior_48",
+    "name": "Zara Riftshade",
+    "path": "artifacts/v61_1/prompts/warrior_48.md"
+  },
+  {
+    "agent_id": "warrior_49",
+    "name": "Lucan Frostbane",
+    "path": "artifacts/v61_1/prompts/warrior_49.md"
+  },
+  {
+    "agent_id": "warrior_50",
+    "name": "Mirelle Bonecipher",
+    "path": "artifacts/v61_1/prompts/warrior_50.md"
+  },
+  {
+    "agent_id": "warrior_51",
+    "name": "Talon Ironsigil",
+    "path": "artifacts/v61_1/prompts/warrior_51.md"
+  },
+  {
+    "agent_id": "warrior_52",
+    "name": "Kara Duskwire",
+    "path": "artifacts/v61_1/prompts/warrior_52.md"
+  },
+  {
+    "agent_id": "warrior_53",
+    "name": "Oren Vaultthorn",
+    "path": "artifacts/v61_1/prompts/warrior_53.md"
+  },
+  {
+    "agent_id": "warrior_54",
+    "name": "Isolde Riftlance",
+    "path": "artifacts/v61_1/prompts/warrior_54.md"
+  },
+  {
+    "agent_id": "warrior_55",
+    "name": "Draven Aegisnoir",
+    "path": "artifacts/v61_1/prompts/warrior_55.md"
+  }
+]

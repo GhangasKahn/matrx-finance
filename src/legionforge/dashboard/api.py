@@ -19,13 +19,16 @@ from legionforge.dashboard.telemetry import load_redacted_telemetry
 from legionforge.dashboard.screen_stack import CockpitRequest, OmniForgeScreenStack
 from legionforge.display.control_plane import DisplayControlPlane, ManualTuneEnvelope
 from legionforge.display.panel_profile import Neptune4ProPanelProfile
-from legionforge.printer.gpr_bed_mesh import GPRConfig, ProbePoint
+from legionforge.printer.first_layer_vision import FirstLayerVisionAnalyzer, FirstLayerVisionConfig
+from legionforge.printer.gpr_bed_mesh import GPRBedMeshModel, GPRConfig, ProbePoint
 from legionforge.printer.omniforge_optimizer import (
     MachineLimits,
     OmniForgePhysicsOptimizer,
     OptimizationInput,
 )
+from legionforge.printer.production_certification import ZeroTrustProductionCertifier
 from legionforge.printer.runtime_stack_daemon import MoonrakerClient
+from legionforge.printer.telemetry_daemon import KlippyTelemetryParser
 from legionforge.security.attestation import (
     AttestationBundle,
     AttestationVerifier,
@@ -59,6 +62,14 @@ optimizer = OmniForgePhysicsOptimizer()
 screen_stack = OmniForgeScreenStack(optimizer=optimizer)
 display_control = DisplayControlPlane()
 panel_profile = Neptune4ProPanelProfile()
+certifier = ZeroTrustProductionCertifier()
+klippy_parser = KlippyTelemetryParser()
+
+DEFAULT_KLIPPY_LOG_PATHS = (
+    Path("/home/mks/printer_data/logs/klippy.log"),
+    Path("/home/mks/klippy.log"),
+    Path("logs/klippy.log"),
+)
 
 
 class OptimizeProfileRequest(BaseModel):
@@ -146,6 +157,56 @@ class ScreenProgramRunRequest(BaseModel):
     strict_apply: bool = Field(default=False)
     bed_temp_c: float | None = Field(default=None, ge=20.0, le=130.0)
     nozzle_temp_c: float | None = Field(default=None, ge=150.0, le=340.0)
+
+
+class TelemetryRow(BaseModel):
+    heater: str | None = Field(default=None, min_length=1, max_length=64)
+    temp_c: float | None = None
+    target_c: float | None = None
+    mcu_task_stddev: float | None = None
+    stepper: str | None = Field(default=None, min_length=1, max_length=64)
+    stepper_current: float | None = None
+
+
+class OptimizeProductionCertifyRequest(OptimizeProfileRequest):
+    probe_count: int = Field(default=10, ge=2, le=100)
+    seed: int = Field(default=1337, ge=0, le=1_000_000_000)
+    confidence_sigma: float = Field(default=3.0, gt=0.0, le=6.0)
+    x_min: float = Field(default=0.0)
+    x_max: float = Field(default=225.0)
+    y_min: float = Field(default=0.0)
+    y_max: float = Field(default=225.0)
+    grid_x_points: int = Field(default=10, ge=2, le=100)
+    grid_y_points: int = Field(default=10, ge=2, le=100)
+    length_scale_x: float = Field(default=35.0, gt=0.01)
+    length_scale_y: float = Field(default=35.0, gt=0.01)
+    signal_variance: float = Field(default=0.05, gt=0.0)
+    noise_variance: float = Field(default=1e-6, ge=0.0)
+    measured_probes: list[GPRProbe] = Field(default_factory=list)
+    heldout_probes: list[GPRProbe] = Field(default_factory=list)
+    telemetry_rows: list[TelemetryRow] = Field(default_factory=list)
+    telemetry_log_path: str | None = Field(default=None, min_length=1, max_length=1024)
+    telemetry_tail_lines: int = Field(default=2500, ge=100, le=50000)
+    telemetry_tail_bytes: int = Field(default=5_000_000, ge=100_000, le=50_000_000)
+    first_layer_success_rate: float | None = Field(default=None, ge=0.0, le=100.0)
+    dimensional_error_mm: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class VisionFirstLayerAnalyzeRequest(BaseModel):
+    image_base64: str | None = Field(default=None, min_length=64, max_length=20_000_000)
+    image_path: str | None = Field(default=None, min_length=1, max_length=1024)
+    pixel_to_mm: float = Field(default=0.020, gt=0.0001, lt=1.0)
+    target_line_width_mm: float = Field(default=0.440, gt=0.05, lt=3.0)
+    canny_low: int = Field(default=60, ge=1, le=1000)
+    canny_high: int = Field(default=150, ge=1, le=1000)
+    require_cv: bool = Field(default=False)
+
+
+class VisionFirstLayerApplyRequest(VisionFirstLayerAnalyzeRequest):
+    moonraker_host: str = Field(default="127.0.0.1", min_length=1, max_length=255)
+    moonraker_port: int = Field(default=7125, ge=1, le=65535)
+    timeout_s: float = Field(default=6.0, gt=0.1, lt=60.0)
+    strict_apply: bool = Field(default=False)
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -308,6 +369,107 @@ def _build_screen_program_commands(
     raise ValueError(f"unknown program_id: {program_id}")
 
 
+def _tail_lines(path: Path, max_lines: int, max_bytes: int) -> list[str]:
+    if max_lines <= 0 or max_bytes <= 0:
+        return []
+    with path.open("rb") as handle:
+        handle.seek(0, 2)
+        size = handle.tell()
+        start = max(0, size - max_bytes)
+        handle.seek(start, 0)
+        raw = handle.read()
+    if start > 0:
+        new_line = raw.find(b"\n")
+        if new_line >= 0:
+            raw = raw[new_line + 1 :]
+    text = raw.decode("utf-8", errors="replace")
+    lines = text.splitlines()
+    if len(lines) > max_lines:
+        lines = lines[-max_lines:]
+    return lines
+
+
+def _parse_telemetry_rows_from_log(path: Path, max_lines: int, max_bytes: int) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for line in _tail_lines(path=path, max_lines=max_lines, max_bytes=max_bytes):
+        sample = klippy_parser.parse_line(line)
+        if sample is not None:
+            rows.append(sample.as_payload())
+    return rows
+
+
+def _collect_telemetry_rows(
+    request: OptimizeProductionCertifyRequest,
+) -> tuple[list[dict[str, object]], str]:
+    if request.telemetry_rows:
+        return [row.model_dump(exclude_none=True) for row in request.telemetry_rows], "request.telemetry_rows"
+
+    candidates: list[Path] = []
+    if request.telemetry_log_path:
+        candidates.append(Path(request.telemetry_log_path).expanduser())
+    candidates.extend(DEFAULT_KLIPPY_LOG_PATHS)
+    for path in candidates:
+        if not path.exists() or not path.is_file():
+            continue
+        rows = _parse_telemetry_rows_from_log(
+            path=path,
+            max_lines=request.telemetry_tail_lines,
+            max_bytes=request.telemetry_tail_bytes,
+        )
+        if rows:
+            return rows, str(path)
+    return [], "none"
+
+
+def _mesh_coverage_from_probes(
+    *,
+    measured_probes: list[ProbePoint],
+    heldout_probes: list[ProbePoint],
+    confidence_sigma: float,
+    config: GPRConfig,
+) -> tuple[float, str]:
+    if heldout_probes and len(measured_probes) >= 2:
+        model = GPRBedMeshModel(config)
+        model.fit(measured_probes)
+        coverage = model.confidence_coverage(heldout_probes, confidence_sigma=confidence_sigma)
+        return float(coverage), "explicit_holdout"
+
+    if len(measured_probes) >= 6:
+        auto_holdout = [probe for idx, probe in enumerate(measured_probes) if idx % 5 == 0]
+        auto_train = [probe for idx, probe in enumerate(measured_probes) if idx % 5 != 0]
+        if auto_holdout and len(auto_train) >= 2:
+            model = GPRBedMeshModel(config)
+            model.fit(auto_train)
+            coverage = model.confidence_coverage(auto_holdout, confidence_sigma=confidence_sigma)
+            return float(coverage), "auto_holdout"
+
+    return 0.0, "unavailable"
+
+
+def _validate_vision_edges(low: int, high: int) -> None:
+    if high <= low:
+        raise ValueError("canny_high must be greater than canny_low")
+
+
+def _run_vision_analysis(request: VisionFirstLayerAnalyzeRequest):
+    _validate_vision_edges(request.canny_low, request.canny_high)
+    analyzer = FirstLayerVisionAnalyzer(
+        FirstLayerVisionConfig(
+            pixel_to_mm=request.pixel_to_mm,
+            target_line_width_mm=request.target_line_width_mm,
+            canny_low=request.canny_low,
+            canny_high=request.canny_high,
+        )
+    )
+    if request.image_base64:
+        result = analyzer.analyze_base64(request.image_base64)
+    elif request.image_path:
+        result = analyzer.analyze_path(request.image_path)
+    else:
+        raise ValueError("either image_base64 or image_path is required")
+    return result
+
+
 def _verify_attestation(attestation_header: str | None) -> AttestationBundle:
     if not settings.attestation_required:
         return AttestationBundle(
@@ -462,6 +624,108 @@ def optimize_physics_audit(
     }
 
 
+@app.post("/optimize/production_certify")
+def optimize_production_certify(
+    request: OptimizeProductionCertifyRequest,
+    x_attestation: str | None = Header(default=None),
+) -> dict[str, object]:
+    bundle = _verify_attestation(x_attestation)
+    if not capability_gate.allow(bundle.enclave_id, "TELEMETRY_WRITE"):
+        raise HTTPException(status_code=403, detail="capability denied")
+
+    try:
+        profile = optimizer.optimize(
+            _build_opt_input(request),
+            limits=_build_limits(request),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    gpr_config = GPRConfig(
+        x_min=request.x_min,
+        x_max=request.x_max,
+        y_min=request.y_min,
+        y_max=request.y_max,
+        grid_x_points=request.grid_x_points,
+        grid_y_points=request.grid_y_points,
+        length_scale_x=request.length_scale_x,
+        length_scale_y=request.length_scale_y,
+        signal_variance=request.signal_variance,
+        noise_variance=request.noise_variance,
+        confidence_sigma=request.confidence_sigma,
+    )
+
+    planned_probe_points = optimizer.plan_gpr_probe_points(
+        probe_count=request.probe_count,
+        seed=request.seed,
+        config=gpr_config,
+    )
+    measured = [ProbePoint(x=row.x, y=row.y, z=row.z) for row in request.measured_probes]
+    heldout = [ProbePoint(x=row.x, y=row.y, z=row.z) for row in request.heldout_probes]
+
+    mesh_predictions = []
+    mesh_coverage = 0.0
+    coverage_source = "unavailable"
+    if len(measured) >= 2:
+        try:
+            mesh_predictions = optimizer.predict_gpr_mesh(
+                probes=measured,
+                confidence_sigma=request.confidence_sigma,
+                config=gpr_config,
+            )
+            mesh_coverage, coverage_source = _mesh_coverage_from_probes(
+                measured_probes=measured,
+                heldout_probes=heldout,
+                confidence_sigma=request.confidence_sigma,
+                config=gpr_config,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    telemetry_rows, telemetry_source = _collect_telemetry_rows(request)
+    report = certifier.certify(
+        profile=profile,
+        telemetry_rows=telemetry_rows,
+        mesh_predictions=mesh_predictions,
+        mesh_coverage=mesh_coverage,
+        first_layer_success_rate=request.first_layer_success_rate,
+        dimensional_error_mm=request.dimensional_error_mm,
+    )
+
+    warnings: list[str] = []
+    if len(telemetry_rows) < 20:
+        warnings.append("Telemetry sample count is low. Run longer warmup print for tighter confidence.")
+    if len(measured) < 2:
+        warnings.append("Measured probes missing. Certification mesh gates will fail until probe data is supplied.")
+    if coverage_source == "unavailable":
+        warnings.append("Mesh coverage unavailable. Provide heldout probes for explicit confidence coverage.")
+
+    mesh_std_max = max((float(item.stddev_z) for item in mesh_predictions), default=0.0)
+    mesh_span_max = max((float(item.upper - item.lower) for item in mesh_predictions), default=0.0)
+    return {
+        "profile": asdict(profile),
+        "report": report.as_dict(),
+        "report_markdown": report.to_markdown(),
+        "telemetry": {
+            "source": telemetry_source,
+            "row_count": len(telemetry_rows),
+        },
+        "mesh": {
+            "planned_probe_points": [
+                {"x": round(item[0], 6), "y": round(item[1], 6)} for item in planned_probe_points
+            ],
+            "measured_probe_count": len(measured),
+            "heldout_probe_count": len(heldout),
+            "prediction_count": len(mesh_predictions),
+            "mesh_coverage": round(mesh_coverage, 6),
+            "coverage_source": coverage_source,
+            "max_stddev_mm": round(mesh_std_max, 6),
+            "max_span_mm": round(mesh_span_max, 6),
+        },
+        "warnings": warnings,
+    }
+
+
 @app.post("/optimize/profile/apply")
 def optimize_profile_apply(
     request: OptimizeProfileApplyRequest,
@@ -574,6 +838,67 @@ def optimize_bed_mesh(
     response["mesh_predictions"] = [asdict(row) for row in predictions]
     response["predicted_fraction"] = round(predicted_count / len(predictions), 4)
     return response
+
+
+@app.post("/vision/first_layer/analyze")
+def vision_first_layer_analyze(
+    request: VisionFirstLayerAnalyzeRequest,
+    x_attestation: str | None = Header(default=None),
+) -> dict[str, object]:
+    bundle = _verify_attestation(x_attestation)
+    if not capability_gate.allow(bundle.enclave_id, "TELEMETRY_WRITE"):
+        raise HTTPException(status_code=403, detail="capability denied")
+    try:
+        result = _run_vision_analysis(request)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if request.require_cv and not result.available:
+        raise HTTPException(status_code=503, detail="vision stack unavailable (opencv/numpy missing)")
+    return {"analysis": result.as_dict()}
+
+
+@app.post("/vision/first_layer/apply")
+def vision_first_layer_apply(
+    request: VisionFirstLayerApplyRequest,
+    x_attestation: str | None = Header(default=None),
+) -> dict[str, object]:
+    bundle = _verify_attestation(x_attestation)
+    if not capability_gate.allow(bundle.enclave_id, "TELEMETRY_WRITE"):
+        raise HTTPException(status_code=403, detail="capability denied")
+    try:
+        result = _run_vision_analysis(request)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if request.require_cv and not result.available:
+        raise HTTPException(status_code=503, detail="vision stack unavailable (opencv/numpy missing)")
+    commands = list(result.recommended_commands)
+    if not commands:
+        return {
+            "analysis": result.as_dict(),
+            "commands": [],
+            "apply": {
+                "status": "skipped",
+                "applied_commands": 0,
+                "error_count": 0,
+                "errors": [],
+            },
+        }
+    try:
+        execution = display_control.execute_commands(
+            commands=commands,
+            action_id="vision_first_layer_correction",
+            source="vision_first_layer_apply",
+            moonraker_host=request.moonraker_host,
+            moonraker_port=request.moonraker_port,
+            timeout_s=request.timeout_s,
+            strict_apply=request.strict_apply,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {
+        "analysis": result.as_dict(),
+        **execution,
+    }
 
 
 @app.get("/screen/feature_catalog")
