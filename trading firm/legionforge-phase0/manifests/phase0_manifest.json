@@ -1,0 +1,30 @@
+{
+  "phase": 0,
+  "generated_at_utc": "2026-02-24T16:36:27Z",
+  "artifacts": [
+    {
+      "path": "artifacts/phase0/legion_core.json",
+      "sha256": "2437f7e64ed4abdc1a8110f3b17715dddbaea3e2b7ac6d8434d06fa88028ffae"
+    },
+    {
+      "path": "artifacts/phase0/obsidian_daily_report.md",
+      "sha256": "a84f6f7d2f1b32712a3372f689763449e4d1faefc2236fceed1d56360356d0b1"
+    }
+  ],
+  "counts": {
+    "agents": 55,
+    "prompts": 55,
+    "penalty_events": 0
+  },
+  "attestation": {
+    "measurement": "05967ed9889909ea3f08b27d23cc483c2e593e0852af578cc957311c03f0714c",
+    "nonce": "e3c0bd0fd74744ebbf05fbd4007df40d",
+    "timestamp_utc": "2026-02-24T16:36:27Z",
+    "signature": "c7cb204a72e67e7699cf8d4f44838b5ef7f98034f4a22e7593544ed2f9afb268"
+  },
+  "prestige_snapshot": {
+    "cycle": 0,
+    "scores": {},
+    "events": []
+  }
+}

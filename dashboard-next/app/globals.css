@@ -1,0 +1,48 @@
+:root {
+  --bg-0: #070b12;
+  --bg-1: #0b1420;
+  --bg-2: #101b2a;
+  --line-0: #25384f;
+  --txt-0: #edf7ff;
+  --txt-1: #a8c5dd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Sora", "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--txt-0);
+  background:
+    radial-gradient(900px 420px at 5% -8%, rgba(30, 70, 120, 0.24), transparent 60%),
+    radial-gradient(860px 500px at 92% 0%, rgba(10, 88, 72, 0.18), transparent 58%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-2) 100%);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(96, 176, 240, 0.35);
+  color: #f5fbff;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}

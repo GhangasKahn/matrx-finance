@@ -1,0 +1,17 @@
+[observer]
+name = "Kyle"
+location = "Buffalo, NY"
+access_mode = "read_only"
+
+[security]
+attestation_mode = "signed_telemetry"
+zero_trust = true
+
+[genesis]
+prestige_gate = 4000
+weak_generation_penalty = -500
+batch_size = 55
+
+[export]
+obsidian_enabled = true
+output_dir = "artifacts/phase0"

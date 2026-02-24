@@ -1,0 +1,43 @@
+# LEGIONFORGE v2 CORE ENCLAVE (Trading + War Room)
+loader.entrypoint = "file:/usr/bin/python3"
+loader.log_level = "warning"
+loader.insecure__use_cmdline_argv = false
+
+loader.env.LEGIONFORGE_ENV = "prod"
+loader.env.LEGIONFORGE_ENCLAVE_ID = "core"
+loader.env.LEGIONFORGE_ATTESTATION_REQUIRED = "true"
+loader.env.LEGIONFORGE_EXECUTION_MODE = "shadow"
+loader.env.LEGIONFORGE_PHYSICAL_KEY_REQUIRED = "true"
+loader.env.LEGIONFORGE_ATTESTATION_ALLOWED_PLATFORMS = "tdx,snp,nitro"
+loader.env.LEGIONFORGE_ATTESTATION_MEASUREMENTS_JSON = "{\"core\":[\"m-core\"],\"tax\":[\"m-tax\"],\"procurement\":[\"m-proc\"]}"
+
+libos.entrypoint = "/app/src/legionforge/dashboard/api.py"
+
+sgx.enclave_size = "12G"
+sgx.max_threads = 256
+sgx.debug = false
+sgx.remote_attestation = "dcap"
+
+# Restrict filesystems to explicit enclaved paths only.
+fs.mounts = [
+  { path = "/app", uri = "file:/app" },
+  { path = "/tmp", uri = "tmpfs" },
+  { path = "/artifacts", uri = "file:/app/artifacts" },
+  { path = "/data", uri = "file:/app/data" },
+  { path = "/secrets", uri = "file:/app/secrets" }
+]
+
+# Explicit deny-by-default runtime profile.
+sys.insecure__allow_eventfd = false
+sys.enable_sigterm_injection = false
+
+# Core enclave network policy: local-only model + policy + telemetry mesh.
+net.allow_bind = ["127.0.0.1:9001"]
+net.allow_connect = [
+  "127.0.0.1:8181",   # OPA
+  "127.0.0.1:11434",  # Ollama
+  "127.0.0.1:8000",   # vLLM
+  "127.0.0.1:9010",   # physical key gate
+  "127.0.0.1:9102",   # tax enclave bridge
+  "127.0.0.1:9103"    # procurement enclave bridge
+]

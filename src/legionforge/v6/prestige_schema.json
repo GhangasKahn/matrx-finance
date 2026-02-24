@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/v6/prestige.schema.json",
+  "title": "LegionForgePrestigeProfile",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "prestige_score",
+    "prestige_level",
+    "edge_contribution",
+    "breakthrough_count",
+    "crucible_survival",
+    "alliance_points",
+    "risk_adjusted_profit"
+  ],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_\-]+$"
+    },
+    "prestige_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "prestige_level": {
+      "type": "string",
+      "enum": ["Recruit", "Warrior", "Spartan", "Legend", "God-King", "Eternal"]
+    },
+    "edge_contribution": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100000
+    },
+    "breakthrough_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "crucible_survival": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "alliance_points": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "risk_adjusted_profit": {
+      "type": "number",
+      "minimum": -100000,
+      "maximum": 100000
+    },
+    "unlocks": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

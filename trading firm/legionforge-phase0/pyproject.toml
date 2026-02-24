@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legionforge-phase0"
+version = "0.1.0"
+description = "LegionForge Phase 0 skeleton: constitution, prestige, genesis, attestation, and Obsidian export"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "LegionForge" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+legionforge-phase0-bootstrap = "legionforge_phase0.phase0_bootstrap:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"

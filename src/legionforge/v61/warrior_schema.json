@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/v61/warrior.schema.json",
+  "title": "LegionForgeV61Warrior",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "name",
+    "descriptive_trait",
+    "inspiration_source",
+    "specialty_channel",
+    "affirmation_mantra",
+    "unique_traits",
+    "specialty",
+    "base_model"
+  ],
+  "properties": {
+    "agent_id": {"type": "string", "pattern": "^[a-z0-9_\-]+$"},
+    "name": {"type": "string", "minLength": 3},
+    "descriptive_trait": {"type": "string", "minLength": 3},
+    "inspiration_source": {"type": "string", "minLength": 3},
+    "specialty_channel": {"type": "string", "minLength": 3},
+    "affirmation_mantra": {"type": "string", "minLength": 3},
+    "unique_traits": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string"}
+    },
+    "specialty": {"type": "string", "minLength": 3},
+    "base_model": {"type": "string", "minLength": 3}
+  }
+}
