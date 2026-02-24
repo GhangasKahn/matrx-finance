@@ -1,11 +1,31 @@
 {
   "phase": 1,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:58Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase1/routing_snapshot.json",
-      "sha256": "f51a468c51a0e4efea87014e7e05f259e854cf8cfe69ed857b00102c606ae742"
+      "path": "artifacts/v66/phase1/routing_snapshot.json",
+      "sha256": "740a3e61cb1e24251cc190d20538719f77e5fa6732158ea58765f5a0e20bc128"
+    },
+    {
+      "path": "artifacts/v66/phase1/m1_8gb_profile.json",
+      "sha256": "d2afe7972712a7657a01a07ff3c002ca29ac251eee1b9f6224ae9c9de6f93133"
+    },
+    {
+      "path": "artifacts/v66/phase1/memory_guard.json",
+      "sha256": "59a218a6f4f257679fd8371ea4003e6363aed643bb0387c7d346e55974176676"
+    },
+    {
+      "path": "artifacts/v66/phase1/rtx5090_upgrade_profile.json",
+      "sha256": "c20a56b8953574d110bd905a067b5925034496f732f2c263aa7c08e9c01d17b5"
+    },
+    {
+      "path": "artifacts/v66/phase1/model_state.db",
+      "sha256": "d405fbc2df562fce249630e4ce77beebfb8bfd930b23db6660d919028115b515"
     }
-  ]
+  ],
+  "state_encrypted": true,
+  "m1_profile_valid": true,
+  "throttled": false,
+  "upgrade_profile_valid": true
 }

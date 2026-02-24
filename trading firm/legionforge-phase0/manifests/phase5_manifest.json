@@ -1,12 +1,17 @@
 {
   "phase": 5,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:59Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase5/execution.json",
-      "sha256": "421f0c7d6feb84012bcb6001207a00808cb1a53d4b1cdaac078b0490c0442d0c"
+      "path": "artifacts/v66/phase5/execution.json",
+      "sha256": "a013c1287fb8c6911bdf85970640388f7c6a75583686f3e6f88de4989c168a77"
+    },
+    {
+      "path": "artifacts/v66/obsidian_vault/2026-02-24/Decision Traces/e8d7c0b304132d06.md",
+      "sha256": "a95c14f61738cb2e4ce2f43830376db87808464705d9be91098ede5d69cce1e3"
     }
   ],
-  "receipt_status": "accepted"
+  "receipt_status": "simulated",
+  "execution_mode": "paper"
 }

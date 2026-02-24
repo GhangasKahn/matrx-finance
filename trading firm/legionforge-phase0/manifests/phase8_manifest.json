@@ -1,20 +1,25 @@
 {
   "phase": 8,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:59Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase8/hardening_report.json",
-      "sha256": "2b0bade2424b16b67cf2bb95270d79041053903af6c64e1e25c9e8ffb9beb640"
+      "path": "artifacts/v66/phase8/hardening_report.json",
+      "sha256": "b8a8e4b9110cf7202da4c241033d282c01fe7ee607dc3a35b2ec5b6b6361bd26"
+    },
+    {
+      "path": "artifacts/v66/phase8/zero_trust_protocol.json",
+      "sha256": "dd149c9d62a34049e833c3765b425001e77a9979008fdeab2e18ac5d22f0ed02"
     },
     {
       "path": "deploy/phase8_macbook_bootstrap.sh",
-      "sha256": "4411ea2b9f083a33447d5433c77decc1888fbcad64e5b74131150b751e918795"
+      "sha256": "9eecf282b6a309d8214405410af75e132e7a2a7eb6f51ba436adae36329e1ee6"
     },
     {
       "path": "deploy/phase8_rtx5090_handoff.sh",
-      "sha256": "2ede0c066f1451a15deecda8c88a4dd646b5ea4238504879924004bfcd1912b0"
+      "sha256": "28158bf2fb5394480ce83065efb9f43750618ecb8d242732bb09ec646ac0e3b3"
     }
   ],
-  "pass_rate": 1.0
+  "pass_rate": 1.0,
+  "zero_trust_passed": true
 }

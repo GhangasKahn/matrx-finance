@@ -32,3 +32,9 @@ def test_deploy_scripts_written(tmp_path: Path) -> None:
     scripts = write_deployment_scripts(tmp_path)
     assert scripts["macbook"].exists()
     assert scripts["rtx5090"].exists()
+
+
+def test_deploy_scripts_accept_build_command_override(tmp_path: Path) -> None:
+    scripts = write_deployment_scripts(tmp_path, build_command="legionforge-v66-build --cycle 2")
+    assert "legionforge-v66-build --cycle 2" in scripts["macbook"].read_text(encoding="utf-8")
+    assert "legionforge-v66-build --cycle 2" in scripts["rtx5090"].read_text(encoding="utf-8")

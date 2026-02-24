@@ -30,6 +30,17 @@ class HardeningConfig:
     attestation_required: bool
     sealed_secrets_enabled: bool
     gpu_target: str
+    state_encryption_required: bool = True
+    obsidian_query_required: bool = True
+    gpu_profile_loaded: bool = True
+    paper_execution_ready: bool = True
+    m1_profile_loaded: bool = True
+    memory_guard_enabled: bool = True
+    memory_usage_gb: float = 0.0
+    memory_threshold_gb: float = 7.5
+    ibkr_paper_enabled: bool = True
+    coinbase_sandbox_enabled: bool = True
+    upgrade_profile_present: bool = True
 
 
 class HardeningSuite:
@@ -67,6 +78,54 @@ class HardeningSuite:
                 passed="5090" in config.gpu_target,
                 detail="deployment target must reference RTX 5090 rig profile",
             ),
+            HardeningCheck(
+                control="state-encryption-at-rest",
+                passed=config.state_encryption_required,
+                detail="model_state.db writes must be encrypted before persistence",
+            ),
+            HardeningCheck(
+                control="obsidian-predecision-query",
+                passed=config.obsidian_query_required,
+                detail="execution path must require Obsidian evidence prior to order submission",
+            ),
+            HardeningCheck(
+                control="rtx5090-optimization-profile",
+                passed=config.gpu_profile_loaded,
+                detail="RTX 5090 runtime optimization profile must be loaded",
+            ),
+            HardeningCheck(
+                control="paper-execution-readiness",
+                passed=config.paper_execution_ready,
+                detail="paper execution mode must be available with SDK adapter wiring",
+            ),
+            HardeningCheck(
+                control="m1-8gb-profile",
+                passed=config.m1_profile_loaded,
+                detail="M1 8GB profile must be available for current-hardware deployment",
+            ),
+            HardeningCheck(
+                control="memory-autothrottle",
+                passed=config.memory_guard_enabled and config.memory_threshold_gb <= 7.5,
+                detail=(
+                    "runtime must auto-throttle when memory nears threshold "
+                    f"(usage={config.memory_usage_gb:.2f}GB threshold={config.memory_threshold_gb:.2f}GB)"
+                ),
+            ),
+            HardeningCheck(
+                control="ibkr-paper-routing",
+                passed=config.ibkr_paper_enabled,
+                detail="IBKR paper account routing must remain enabled before live cutover",
+            ),
+            HardeningCheck(
+                control="coinbase-sandbox-routing",
+                passed=config.coinbase_sandbox_enabled,
+                detail="Coinbase sandbox routing must remain enabled before live cutover",
+            ),
+            HardeningCheck(
+                control="rtx5090-upgrade-path",
+                passed=config.upgrade_profile_present,
+                detail="one-line 5090 profile swap path must be present",
+            ),
         ]
         return checks
 
@@ -78,7 +137,7 @@ def hardening_pass_rate(checks: list[HardeningCheck]) -> float:
     return passed / len(checks)
 
 
-def write_deployment_scripts(deploy_dir: Path) -> dict[str, Path]:
+def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge-v65-build --cycle 1") -> dict[str, Path]:
     """Write local scripts for MacBook bootstrap and RTX 5090 handoff."""
     deploy_dir.mkdir(parents=True, exist_ok=True)
     mac_path = deploy_dir / "phase8_macbook_bootstrap.sh"
@@ -91,7 +150,7 @@ def write_deployment_scripts(deploy_dir: Path) -> dict[str, Path]:
             "python3 -m venv .venv\n"
             "source .venv/bin/activate\n"
             "pip install -e .[dev]\n"
-            "legionforge-v63-build --cycle 1\n"
+            f"{build_command}\n"
         ),
         encoding="utf-8",
     )
@@ -100,11 +159,10 @@ def write_deployment_scripts(deploy_dir: Path) -> dict[str, Path]:
             "#!/usr/bin/env bash\n"
             "set -euo pipefail\n"
             "rsync -av --delete ./ user@rtx5090:/srv/legionforge-phase0/\n"
-            "ssh user@rtx5090 'cd /srv/legionforge-phase0 && source .venv/bin/activate && legionforge-v63-build --cycle 1'\n"
+            f"ssh user@rtx5090 'cd /srv/legionforge-phase0 && source .venv/bin/activate && {build_command}'\n"
         ),
         encoding="utf-8",
     )
     mac_path.chmod(0o755)
     rtx_path.chmod(0o755)
     return {"macbook": mac_path, "rtx5090": rtx_path}
-

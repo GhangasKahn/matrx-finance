@@ -1,13 +1,45 @@
 {
   "phase": 4,
   "cycle": 2,
-  "generated_at_utc": "2026-02-24T20:17:51Z",
+  "generated_at_utc": "2026-02-24T21:26:59Z",
   "artifacts": [
     {
-      "path": "artifacts/v63/phase4/evolution.json",
-      "sha256": "e80327b8cf76666882ff6a6d8ce99eb71f6e2ab42a78bbe5e7b7f35c9c4691f7"
+      "path": "artifacts/v66/phase4/evolution.json",
+      "sha256": "7381ae5ad59062e1f673cc27862d347da41b280371c4bf992c9a606ddc5753d0"
+    },
+    {
+      "path": "artifacts/v66/phase4/governance.json",
+      "sha256": "0c17bb1db5a7bc4594861406a5d020ffb5112d823f7506a0d7bb821d97ed094a"
     }
   ],
-  "spawned_agents": 10,
-  "culled_generators": []
+  "spawned_agents": 28,
+  "culled_generators": [
+    "agent-002-007",
+    "agent-002-014",
+    "agent-002-016",
+    "agent-002-020",
+    "agent-002-022",
+    "agent-002-027",
+    "agent-002-029",
+    "agent-002-030",
+    "agent-002-031",
+    "agent-002-033",
+    "agent-002-035",
+    "agent-002-036",
+    "agent-002-037",
+    "agent-002-038",
+    "agent-002-039",
+    "agent-002-040",
+    "agent-002-041",
+    "agent-002-042",
+    "agent-002-043",
+    "agent-002-044",
+    "agent-002-046",
+    "agent-002-047",
+    "agent-002-049",
+    "agent-002-051",
+    "agent-002-053",
+    "agent-002-054",
+    "agent-002-055"
+  ]
 }

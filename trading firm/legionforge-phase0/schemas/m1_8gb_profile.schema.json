@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/m1_8gb_profile.schema.json",
+  "title": "M1EightGBProfileReport",
+  "type": "object",
+  "required": ["profile", "valid", "findings"],
+  "properties": {
+    "valid": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "accelerator",
+        "unified_memory_budget_gb",
+        "throttle_threshold_gb",
+        "continuous_batching",
+        "dynamic_layer_offload",
+        "local_models",
+        "flagship_grok_model",
+        "flagship_role_limit"
+      ],
+      "properties": {
+        "accelerator": { "type": "string", "const": "mlx" },
+        "unified_memory_budget_gb": { "type": "number", "minimum": 7.0, "maximum": 8.5 },
+        "throttle_threshold_gb": { "type": "number", "minimum": 7.0, "maximum": 8.0 },
+        "continuous_batching": { "type": "boolean" },
+        "memory_pinning": { "type": "boolean" },
+        "dynamic_layer_offload": { "type": "boolean" },
+        "base_batch_tokens": { "type": "integer", "minimum": 128, "maximum": 4096 },
+        "min_batch_tokens": { "type": "integer", "minimum": 64, "maximum": 2048 },
+        "flagship_grok_model": { "type": "string", "minLength": 1 },
+        "flagship_role_limit": { "type": "integer", "const": 5 },
+        "paper_mode_default": { "type": "string", "enum": ["paper"] },
+        "coinbase_sandbox": { "type": "boolean" },
+        "ibkr_paper_port": { "type": "integer" },
+        "upgrade_profile": { "type": "string", "minLength": 1 },
+        "local_models": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["endpoint_id", "runtime", "model", "params_b", "quantization", "max_context", "max_batch_tokens"],
+            "properties": {
+              "endpoint_id": { "type": "string", "minLength": 1 },
+              "runtime": { "type": "string", "enum": ["ollama", "vllm"] },
+              "model": { "type": "string", "minLength": 1 },
+              "params_b": { "type": "integer", "minimum": 7, "maximum": 13 },
+              "quantization": { "type": "string", "enum": ["q3_k_m", "q4_k_m"] },
+              "max_context": { "type": "integer", "minimum": 4096 },
+              "max_batch_tokens": { "type": "integer", "minimum": 128, "maximum": 4096 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
