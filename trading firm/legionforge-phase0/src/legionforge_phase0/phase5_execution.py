@@ -192,12 +192,31 @@ class PaperLedger:
 class PaperLedgerStore:
     """SQLite persistence for paper lifecycle events and positions."""
 
-    def __init__(self, db_path: Path) -> None:
+    def __init__(self, db_path: Path, encryption_key: str | None = None) -> None:
         self.db_path = db_path
+        self.encryption_key = encryption_key or os.getenv("LEGIONFORGE_PAPER_DB_KEY")
+        self.backend = "sqlite3"
+        self.encryption_active = False
         self._ensure_schema()
 
     def _connect(self) -> sqlite3.Connection:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        if self.encryption_key:
+            try:
+                from pysqlcipher3 import dbapi2 as sqlcipher
+
+                connection = sqlcipher.connect(str(self.db_path))
+                escaped_key = self.encryption_key.replace("'", "''")
+                connection.execute(f"PRAGMA key = '{escaped_key}'")
+                connection.execute("PRAGMA cipher_compatibility = 4")
+                connection.execute("PRAGMA kdf_iter = 256000")
+                connection.execute("PRAGMA journal_mode=WAL")
+                self.backend = "sqlcipher"
+                self.encryption_active = True
+                return connection
+            except Exception:
+                self.backend = "sqlite3"
+                self.encryption_active = False
         connection = sqlite3.connect(self.db_path)
         connection.execute("PRAGMA journal_mode=WAL")
         return connection
@@ -233,6 +252,14 @@ class PaperLedgerStore:
                 """
             )
             conn.commit()
+
+    def store_status(self) -> dict[str, object]:
+        return {
+            "db_path": str(self.db_path),
+            "exists": self.db_path.exists(),
+            "backend": self.backend,
+            "encryption_active": self.encryption_active,
+        }
 
     def record_fill_and_position(self, order_id: str, symbol: str, side: str, fill: FillEvent, position: PositionSnapshot) -> None:
         with self._connect() as conn:
@@ -830,7 +857,17 @@ class BrokerExecutionGateway:
             broker_order_id=f"dry-{order_id}",
         )
 
-    def _validate_preconditions(self, plan: TradePlan, decision_id: str | None, decision_evidence: list[str] | None) -> str:
+    def _validate_decision_trace(self, decision_dataview_query: str | None) -> None:
+        if self.require_vault_evidence and not (decision_dataview_query or "").strip():
+            raise ValueError("vault dataview query text is required before submitting execution")
+
+    def _validate_preconditions(
+        self,
+        plan: TradePlan,
+        decision_id: str | None,
+        decision_evidence: list[str] | None,
+        decision_dataview_query: str | None,
+    ) -> str:
         venue = plan.venue.lower()
         if venue not in self.ALLOWED_BROKERS:
             raise ValueError(f"unsupported broker venue: {plan.venue}")
@@ -839,6 +876,7 @@ class BrokerExecutionGateway:
         if self.require_vault_evidence:
             if not decision_id or not decision_evidence:
                 raise ValueError("vault evidence is required before submitting execution")
+            self._validate_decision_trace(decision_dataview_query)
         return venue
 
     def submit_with_lifecycle(
@@ -846,8 +884,14 @@ class BrokerExecutionGateway:
         plan: TradePlan,
         decision_id: str | None = None,
         decision_evidence: list[str] | None = None,
+        decision_dataview_query: str | None = None,
     ) -> tuple[ExecutionReceipt, OrderLifecycle | None, PositionSnapshot | None, MarketQuote | None]:
-        venue = self._validate_preconditions(plan, decision_id, decision_evidence)
+        venue = self._validate_preconditions(
+            plan,
+            decision_id,
+            decision_evidence,
+            decision_dataview_query,
+        )
 
         if self.mode == "dry-run":
             return self._dry_run_receipt(plan), None, None, None
@@ -872,11 +916,13 @@ class BrokerExecutionGateway:
         plan: TradePlan,
         decision_id: str | None = None,
         decision_evidence: list[str] | None = None,
+        decision_dataview_query: str | None = None,
     ) -> ExecutionReceipt:
         receipt, _, _, _ = self.submit_with_lifecycle(
             plan,
             decision_id=decision_id,
             decision_evidence=decision_evidence,
+            decision_dataview_query=decision_dataview_query,
         )
         return receipt
 

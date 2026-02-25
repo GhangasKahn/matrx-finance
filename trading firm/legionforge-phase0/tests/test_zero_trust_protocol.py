@@ -44,10 +44,14 @@ def test_zero_trust_protocol_passes_with_valid_inputs(tmp_path: Path) -> None:
         ibkr_sdk_ready=True,
         coinbase_sdk_ready=True,
         paper_store_ready=True,
+        paper_store_encrypted=True,
+        memory_guard_log_ready=True,
     )
     assert report.passed
-    assert len(report.steps) >= 17
+    assert len(report.steps) >= 19
     steps = {step.step for step in report.steps}
     assert "13-ibkr-sdk-readiness" in steps
     assert "14-coinbase-sdk-readiness" in steps
     assert "15-paper-ledger-audit-store" in steps
+    assert "16-paper-ledger-encryption" in steps
+    assert "17-memory-guard-log" in steps

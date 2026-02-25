@@ -1,4 +1,4 @@
-"""Multi-step zero-trust protocol report for v6.7 execution."""
+"""Multi-step zero-trust protocol report for v6.x execution."""
 
 from __future__ import annotations
 
@@ -68,8 +68,10 @@ def run_zero_trust_protocol(
     ibkr_sdk_ready: bool = False,
     coinbase_sdk_ready: bool = False,
     paper_store_ready: bool = True,
+    paper_store_encrypted: bool = False,
+    memory_guard_log_ready: bool = True,
     hardware_profile: str = "generic",
-    protocol_version: str = "v6.7",
+    protocol_version: str = "v6.9",
 ) -> ZeroTrustReport:
     """Execute the multi-step protocol and return an auditable report."""
     steps: list[ZeroTrustStep] = []
@@ -110,7 +112,7 @@ def run_zero_trust_protocol(
         )
     )
 
-    vault_ok = bool(vault_query.matched_notes) and bool(vault_query.excerpts)
+    vault_ok = bool(vault_query.matched_notes) and bool(vault_query.excerpts) and bool(vault_query.dataview_query.strip())
     steps.append(
         ZeroTrustStep(
             step="05-state-key-presence",
@@ -202,10 +204,26 @@ def run_zero_trust_protocol(
         )
     )
 
+    steps.append(
+        ZeroTrustStep(
+            step="16-paper-ledger-encryption",
+            passed=paper_store_encrypted or paper_sandbox_ready,
+            detail="paper ledger encryption active via SQLCipher or approved sandbox fallback path",
+        )
+    )
+
+    steps.append(
+        ZeroTrustStep(
+            step="17-memory-guard-log",
+            passed=memory_guard_log_ready,
+            detail="memory guard telemetry log present for M1 8GB throttle auditing",
+        )
+    )
+
     hardening_ok = all(check.passed for check in hardening_checks)
     steps.append(
         ZeroTrustStep(
-            step="16-hardening-gates",
+            step="18-hardening-gates",
             passed=hardening_ok,
             detail=f"Hardening checks passed={sum(1 for check in hardening_checks if check.passed)}/{len(hardening_checks)}",
         )
@@ -214,7 +232,7 @@ def run_zero_trust_protocol(
     final_ok = all(step.passed for step in steps)
     steps.append(
         ZeroTrustStep(
-            step="17-final-consensus",
+            step="19-final-consensus",
             passed=final_ok,
             detail="All mandatory zero-trust gates evaluated",
         )

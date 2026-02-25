@@ -59,9 +59,13 @@ def test_hardening_includes_runtime_and_paper_store_controls() -> None:
             ibkr_sdk_ready=True,
             coinbase_sdk_ready=True,
             paper_ledger_store_enabled=True,
+            paper_ledger_encryption_ready=True,
+            memory_guard_log_present=True,
         )
     )
     controls = {check.control: check.passed for check in checks}
     assert controls["ibkr-sdk-runtime"] is True
     assert controls["coinbase-sdk-runtime"] is True
     assert controls["paper-ledger-store"] is True
+    assert controls["paper-ledger-encryption"] is True
+    assert controls["memory-guard-log"] is True

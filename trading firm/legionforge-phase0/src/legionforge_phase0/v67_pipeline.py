@@ -377,6 +377,7 @@ def run_v67_build(root: Path | None = None, cycle: int = 1) -> dict[str, Any]:
         plan,
         decision_id=vault_query.decision_id,
         decision_evidence=vault_query.excerpts,
+        decision_dataview_query=vault_query.dataview_query,
     )
     decision_trace = write_decision_trace(
         artifacts_root / "obsidian_vault",

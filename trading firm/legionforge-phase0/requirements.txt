@@ -1,0 +1,18 @@
+# LegionForge v6.9 runtime dependencies (M1 8GB paper-trading profile)
+langgraph>=0.2.0
+crewai>=0.51.0
+ollama>=0.3.0
+mlx>=0.15.0
+ib-insync>=0.9.86
+# Official Coinbase Advanced Trade Python SDK (distribution name)
+coinbase-advanced-py>=1.8.0
+pydantic>=2.0.0
+psutil>=5.9.0
+chromadb>=0.5.0
+policyengine-us>=0.900.0
+
+# Optional SQLCipher bindings for encrypted paper ledger storage.
+# The runtime auto-falls back to sqlite3 when unavailable.
+pysqlcipher3>=1.2.0; platform_system != "Windows"
+
+# Built-ins used by the codebase: sqlite3, hmac, base64, json, uuid, dataclasses
