@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import resource
 import sys
+from typing import Any
 
 from .phase1_core import ModelEndpoint
 
@@ -221,6 +222,14 @@ def sample_memory_gb(override_usage_gb: float | None = None) -> float:
         except ValueError:
             pass
 
+    try:
+        import psutil
+
+        process = psutil.Process(os.getpid())
+        return round(max(0.0, process.memory_info().rss / (1024**3)), 4)
+    except Exception:
+        pass
+
     usage = _coerce_ru_maxrss_to_gb(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     return round(max(0.0, usage), 4)
 
@@ -272,4 +281,32 @@ def write_m1_profile(path: Path, profile: M1EightGBProfile, validation: tuple[bo
         "findings": findings,
     }
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return path
+
+
+def write_memory_guard_log(
+    path: Path,
+    *,
+    sample: MemorySample,
+    decision: ThrottleDecision,
+    profile: M1EightGBProfile,
+    extra: dict[str, Any] | None = None,
+) -> Path:
+    """Append one JSONL row for memory-guard observability and incident review."""
+    payload = {
+        "profile": "m1-8gb",
+        "accelerator": profile.accelerator,
+        "budget_gb": profile.unified_memory_budget_gb,
+        "threshold_gb": profile.throttle_threshold_gb,
+        "usage_gb": sample.usage_gb,
+        "throttled": decision.throttled,
+        "target_batch_tokens": decision.target_batch_tokens,
+        "cpu_offload_ratio": decision.cpu_offload_ratio,
+        "reason": decision.reason,
+    }
+    if extra:
+        payload.update(extra)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(payload, sort_keys=True) + "\n")
     return path

@@ -371,7 +371,12 @@ def run_v66_build(root: Path | None = None, cycle: int = 1) -> dict[str, Any]:
         coinbase_sandbox=m1_profile.coinbase_sandbox,
         require_vault_evidence=True,
     )
-    receipt = gateway.submit(plan, decision_id=vault_query.decision_id, decision_evidence=vault_query.excerpts)
+    receipt = gateway.submit(
+        plan,
+        decision_id=vault_query.decision_id,
+        decision_evidence=vault_query.excerpts,
+        decision_dataview_query=vault_query.dataview_query,
+    )
     decision_trace = write_decision_trace(
         artifacts_root / "obsidian_vault",
         telemetry.date,

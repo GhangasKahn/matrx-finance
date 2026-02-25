@@ -48,7 +48,12 @@ def test_signal_fusion_and_execution_roundtrip() -> None:
         ]
     )
     plan = ExecutionEngine().build_plan(fused)
-    receipt = BrokerExecutionGateway().submit(plan, decision_id="dec-1", decision_evidence=["vault-hit"])
+    receipt = BrokerExecutionGateway().submit(
+        plan,
+        decision_id="dec-1",
+        decision_evidence=["vault-hit"],
+        decision_dataview_query='LIST FROM "" WHERE contains(file.content, "AAPL")',
+    )
     assert receipt.status == "accepted"
     assert receipt.mode == "dry-run"
 
@@ -67,6 +72,7 @@ def test_gateway_rejects_non_allowlisted_broker() -> None:
             ),
             decision_id="d1",
             decision_evidence=["e1"],
+            decision_dataview_query='LIST FROM "" WHERE contains(file.content, "AAPL")',
         )
 
 
@@ -102,9 +108,28 @@ def test_gateway_uses_adapter_in_paper_mode() -> None:
         ),
         decision_id="d-2",
         decision_evidence=["vault-note"],
+        decision_dataview_query='LIST FROM "" WHERE contains(file.content, "AAPL")',
     )
     assert receipt.order_id == "adapter-1"
     assert receipt.mode == "paper"
+
+
+def test_gateway_requires_dataview_query_when_vault_enforced() -> None:
+    gateway = BrokerExecutionGateway()
+    with pytest.raises(ValueError):
+        gateway.submit(
+            TradePlan(
+                symbol="AAPL",
+                side="BUY",
+                quantity=1,
+                venue="ibkr",
+                max_slippage_bps=10,
+                thesis_score=0.5,
+            ),
+            decision_id="d-3",
+            decision_evidence=["vault-note"],
+            decision_dataview_query="",
+        )
 
 
 def test_execution_engine_rejects_weak_signal() -> None:
@@ -176,6 +201,9 @@ def test_paper_ledger_store_persists_position(tmp_path) -> None:
     assert persisted is not None
     assert persisted.quantity == position.quantity
     assert (tmp_path / "paper_ledger.db").exists()
+    status = store.store_status()
+    assert status["exists"] is True
+    assert status["backend"] in {"sqlite3", "sqlcipher"}
 
 
 def test_gateway_runtime_status_reports_sdk_and_fallback(monkeypatch) -> None:

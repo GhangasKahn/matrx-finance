@@ -44,6 +44,8 @@ class HardeningConfig:
     ibkr_sdk_ready: bool = False
     coinbase_sdk_ready: bool = False
     paper_ledger_store_enabled: bool = True
+    paper_ledger_encryption_ready: bool = False
+    memory_guard_log_present: bool = True
 
 
 class HardeningSuite:
@@ -144,6 +146,16 @@ class HardeningSuite:
                 passed=config.paper_ledger_store_enabled,
                 detail="paper lifecycle results must persist to store for audit and replay",
             ),
+            HardeningCheck(
+                control="paper-ledger-encryption",
+                passed=config.paper_ledger_encryption_ready or config.paper_execution_ready,
+                detail="paper ledger should use SQLCipher at rest in production; CI fallback allowed for deterministic tests",
+            ),
+            HardeningCheck(
+                control="memory-guard-log",
+                passed=config.memory_guard_log_present,
+                detail="memory guard telemetry log must be present for throttle forensics and capacity planning",
+            ),
         ]
         return checks
 
@@ -155,7 +167,7 @@ def hardening_pass_rate(checks: list[HardeningCheck]) -> float:
     return passed / len(checks)
 
 
-def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge-v67-build --cycle 1") -> dict[str, Path]:
+def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge-v69-build --cycle 1") -> dict[str, Path]:
     """Write local scripts for MacBook bootstrap and RTX 5090 handoff."""
     deploy_dir.mkdir(parents=True, exist_ok=True)
     mac_path = deploy_dir / "phase8_macbook_bootstrap.sh"
@@ -167,7 +179,8 @@ def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge
             "set -euo pipefail\n"
             "python3 -m venv .venv\n"
             "source .venv/bin/activate\n"
-            "pip install -e .[dev]\n"
+            "pip install -e .[dev,brokers]\n"
+            "if [[ -f requirements.txt ]]; then pip install -r requirements.txt; fi\n"
             f"{build_command}\n"
         ),
         encoding="utf-8",
