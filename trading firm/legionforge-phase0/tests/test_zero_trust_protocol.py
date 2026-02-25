@@ -41,6 +41,13 @@ def test_zero_trust_protocol_passes_with_valid_inputs(tmp_path: Path) -> None:
             broker_order_id="b1",
         ),
         hardening_checks=[HardeningCheck(control="x", passed=True, detail="ok")],
+        ibkr_sdk_ready=True,
+        coinbase_sdk_ready=True,
+        paper_store_ready=True,
     )
     assert report.passed
-    assert len(report.steps) >= 14
+    assert len(report.steps) >= 17
+    steps = {step.step for step in report.steps}
+    assert "13-ibkr-sdk-readiness" in steps
+    assert "14-coinbase-sdk-readiness" in steps
+    assert "15-paper-ledger-audit-store" in steps

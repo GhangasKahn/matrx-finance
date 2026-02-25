@@ -71,9 +71,9 @@ gpu_profile_loaded = true
 paper_execution_ready = true
 
 [state_store]
-db_path = "artifacts/v67/phase1/model_state.db"
+db_path = "artifacts/v68/phase1/model_state.db"
 env_key = "LEGIONFORGE_STATE_KEY"
 
 [upgrade]
 target_profile = "rtx5090"
-swap_command = "LEGIONFORGE_PROFILE=rtx5090 legionforge-v67-build --cycle 1"
+swap_command = "LEGIONFORGE_PROFILE=rtx5090 legionforge-v68-build --cycle 1"

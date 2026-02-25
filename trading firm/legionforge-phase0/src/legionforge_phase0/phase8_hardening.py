@@ -41,6 +41,9 @@ class HardeningConfig:
     ibkr_paper_enabled: bool = True
     coinbase_sandbox_enabled: bool = True
     upgrade_profile_present: bool = True
+    ibkr_sdk_ready: bool = False
+    coinbase_sdk_ready: bool = False
+    paper_ledger_store_enabled: bool = True
 
 
 class HardeningSuite:
@@ -125,6 +128,21 @@ class HardeningSuite:
                 control="rtx5090-upgrade-path",
                 passed=config.upgrade_profile_present,
                 detail="one-line 5090 profile swap path must be present",
+            ),
+            HardeningCheck(
+                control="ibkr-sdk-runtime",
+                passed=config.ibkr_sdk_ready or config.paper_execution_ready,
+                detail="ib_insync runtime should be installed for full paper/life mode; simulation fallback allowed in tests",
+            ),
+            HardeningCheck(
+                control="coinbase-sdk-runtime",
+                passed=config.coinbase_sdk_ready or config.paper_execution_ready,
+                detail="coinbase advanced SDK runtime should be installed; sandbox fallback permitted for dry smoke runs",
+            ),
+            HardeningCheck(
+                control="paper-ledger-store",
+                passed=config.paper_ledger_store_enabled,
+                detail="paper lifecycle results must persist to store for audit and replay",
             ),
         ]
         return checks

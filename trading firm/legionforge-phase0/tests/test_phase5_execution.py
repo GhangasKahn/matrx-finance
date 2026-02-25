@@ -9,6 +9,7 @@ from legionforge_phase0.phase5_execution import (
     IBKRAdapter,
     MarketQuote,
     PaperExecutionEngine,
+    PaperLedgerStore,
     SignalFusion,
     SignalPacket,
     TradePlan,
@@ -147,3 +148,42 @@ def test_paper_lifecycle_simulation_updates_position() -> None:
     assert position is not None
     assert position.quantity > 0
     assert quote is not None
+
+
+def test_paper_ledger_store_persists_position(tmp_path) -> None:
+    store = PaperLedgerStore(tmp_path / "paper_ledger.db")
+    engine = PaperExecutionEngine(store=store)
+    plan = TradePlan(
+        symbol="AAPL",
+        side="BUY",
+        quantity=3.0,
+        venue="ibkr",
+        max_slippage_bps=10,
+        thesis_score=0.8,
+    )
+    quote = MarketQuote(
+        symbol="AAPL",
+        bid=199.5,
+        ask=200.5,
+        last=200.0,
+        timestamp_utc="2026-02-25T00:00:00Z",
+        source="test-quote",
+    )
+    receipt, lifecycle, position = engine.execute(plan, quote=quote, mode="paper")
+    assert receipt.status == "filled"
+    assert lifecycle.states[-1] == "SETTLED"
+    persisted = store.latest_position("AAPL")
+    assert persisted is not None
+    assert persisted.quantity == position.quantity
+    assert (tmp_path / "paper_ledger.db").exists()
+
+
+def test_gateway_runtime_status_reports_sdk_and_fallback(monkeypatch) -> None:
+    monkeypatch.setattr(BrokerExecutionGateway, "_sdk_available_ibkr", staticmethod(lambda: False))
+    monkeypatch.setattr(BrokerExecutionGateway, "_sdk_available_coinbase", staticmethod(lambda: True))
+    gateway = BrokerExecutionGateway(mode="paper", require_vault_evidence=False)
+    status = gateway.runtime_status()
+    assert status["ibkr"].sdk_available is False
+    assert status["ibkr"].using_simulation is True
+    assert status["coinbase"].sdk_available is True
+    assert status["coinbase"].paper_mode is True
