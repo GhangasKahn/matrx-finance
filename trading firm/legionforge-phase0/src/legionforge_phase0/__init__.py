@@ -1,4 +1,4 @@
-"""LegionForge v6.3 package built from the Phase 0 scaffold."""
+"""LegionForge v6.8 package built from the Phase 0 scaffold."""
 
 __all__ = [
     "genesis",
@@ -22,7 +22,8 @@ __all__ = [
     "v65_pipeline",
     "v66_pipeline",
     "v67_pipeline",
+    "v68_pipeline",
     "zero_trust_protocol",
 ]
 
-__version__ = "0.6.7"
+__version__ = "0.6.8"

@@ -65,6 +65,9 @@ def run_zero_trust_protocol(
     m1_profile_ok: bool = True,
     memory_throttle_ok: bool = True,
     paper_sandbox_ready: bool = True,
+    ibkr_sdk_ready: bool = False,
+    coinbase_sdk_ready: bool = False,
+    paper_store_ready: bool = True,
     hardware_profile: str = "generic",
     protocol_version: str = "v6.7",
 ) -> ZeroTrustReport:
@@ -175,10 +178,34 @@ def run_zero_trust_protocol(
         )
     )
 
+    steps.append(
+        ZeroTrustStep(
+            step="13-ibkr-sdk-readiness",
+            passed=ibkr_sdk_ready or paper_sandbox_ready,
+            detail="ib_insync runtime availability or sandbox fallback path confirmed",
+        )
+    )
+
+    steps.append(
+        ZeroTrustStep(
+            step="14-coinbase-sdk-readiness",
+            passed=coinbase_sdk_ready or paper_sandbox_ready,
+            detail="coinbase advanced runtime availability or sandbox fallback path confirmed",
+        )
+    )
+
+    steps.append(
+        ZeroTrustStep(
+            step="15-paper-ledger-audit-store",
+            passed=paper_store_ready,
+            detail="paper lifecycle audit store persisted and readable",
+        )
+    )
+
     hardening_ok = all(check.passed for check in hardening_checks)
     steps.append(
         ZeroTrustStep(
-            step="13-hardening-gates",
+            step="16-hardening-gates",
             passed=hardening_ok,
             detail=f"Hardening checks passed={sum(1 for check in hardening_checks if check.passed)}/{len(hardening_checks)}",
         )
@@ -187,7 +214,7 @@ def run_zero_trust_protocol(
     final_ok = all(step.passed for step in steps)
     steps.append(
         ZeroTrustStep(
-            step="14-final-consensus",
+            step="17-final-consensus",
             passed=final_ok,
             detail="All mandatory zero-trust gates evaluated",
         )

@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from hashlib import sha256
 import os
+from pathlib import Path
+import sqlite3
 from typing import Any, Protocol
 
 
@@ -133,6 +135,21 @@ class PositionSnapshot:
         return asdict(self)
 
 
+@dataclass(frozen=True)
+class BrokerRuntimeStatus:
+    """Broker runtime health and SDK availability snapshot."""
+
+    venue: str
+    sdk_available: bool
+    using_simulation: bool
+    paper_mode: bool
+    sandbox_mode: bool
+    detail: str
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
 @dataclass
 class PaperLedger:
     """In-memory paper account ledger for deterministic tests and smoke runs."""
@@ -169,6 +186,118 @@ class PaperLedger:
             market_value=round(market_value, 2),
             unrealized_pnl=round(unrealized, 2),
             realized_pnl=round(realized, 2),
+        )
+
+
+class PaperLedgerStore:
+    """SQLite persistence for paper lifecycle events and positions."""
+
+    def __init__(self, db_path: Path) -> None:
+        self.db_path = db_path
+        self._ensure_schema()
+
+    def _connect(self) -> sqlite3.Connection:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(self.db_path)
+        connection.execute("PRAGMA journal_mode=WAL")
+        return connection
+
+    def _ensure_schema(self) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS paper_fills (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    order_id TEXT NOT NULL,
+                    symbol TEXT NOT NULL,
+                    side TEXT NOT NULL,
+                    quantity REAL NOT NULL,
+                    price REAL NOT NULL,
+                    slippage_bps REAL NOT NULL,
+                    timestamp_utc TEXT NOT NULL
+                )
+                """
+            )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS paper_positions (
+                    symbol TEXT PRIMARY KEY,
+                    quantity REAL NOT NULL,
+                    avg_price REAL NOT NULL,
+                    market_price REAL NOT NULL,
+                    market_value REAL NOT NULL,
+                    unrealized_pnl REAL NOT NULL,
+                    realized_pnl REAL NOT NULL,
+                    updated_utc TEXT NOT NULL
+                )
+                """
+            )
+            conn.commit()
+
+    def record_fill_and_position(self, order_id: str, symbol: str, side: str, fill: FillEvent, position: PositionSnapshot) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO paper_fills (order_id, symbol, side, quantity, price, slippage_bps, timestamp_utc)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    order_id,
+                    symbol,
+                    side.upper(),
+                    float(fill.quantity),
+                    float(fill.price),
+                    float(fill.slippage_bps),
+                    fill.timestamp_utc,
+                ),
+            )
+            conn.execute(
+                """
+                INSERT INTO paper_positions (
+                    symbol, quantity, avg_price, market_price, market_value, unrealized_pnl, realized_pnl, updated_utc
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(symbol) DO UPDATE SET
+                    quantity = excluded.quantity,
+                    avg_price = excluded.avg_price,
+                    market_price = excluded.market_price,
+                    market_value = excluded.market_value,
+                    unrealized_pnl = excluded.unrealized_pnl,
+                    realized_pnl = excluded.realized_pnl,
+                    updated_utc = excluded.updated_utc
+                """,
+                (
+                    position.symbol,
+                    float(position.quantity),
+                    float(position.avg_price),
+                    float(position.market_price),
+                    float(position.market_value),
+                    float(position.unrealized_pnl),
+                    float(position.realized_pnl),
+                    fill.timestamp_utc,
+                ),
+            )
+            conn.commit()
+
+    def latest_position(self, symbol: str) -> PositionSnapshot | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT symbol, quantity, avg_price, market_price, market_value, unrealized_pnl, realized_pnl
+                FROM paper_positions
+                WHERE symbol = ?
+                """,
+                (symbol,),
+            ).fetchone()
+        if row is None:
+            return None
+        return PositionSnapshot(
+            symbol=str(row[0]),
+            quantity=float(row[1]),
+            avg_price=float(row[2]),
+            market_price=float(row[3]),
+            market_value=float(row[4]),
+            unrealized_pnl=float(row[5]),
+            realized_pnl=float(row[6]),
         )
 
 
@@ -532,8 +661,9 @@ class SignalFusion:
 class PaperExecutionEngine:
     """Paper execution lifecycle engine with slippage and position tracking."""
 
-    def __init__(self, ledger: PaperLedger | None = None) -> None:
+    def __init__(self, ledger: PaperLedger | None = None, store: PaperLedgerStore | None = None) -> None:
         self.ledger = ledger or PaperLedger()
+        self.store = store
 
     @staticmethod
     def _slippage_bps(plan: TradePlan, quote: MarketQuote) -> float:
@@ -569,6 +699,8 @@ class PaperExecutionEngine:
             states=["VALIDATED", "QUEUED", "ACKNOWLEDGED", "FILLED", "SETTLED"],
             fills=[fill],
         )
+        if self.store is not None:
+            self.store.record_fill_and_position(order_id, plan.symbol, plan.side, fill, position)
         receipt = ExecutionReceipt(
             order_id=order_id,
             venue=plan.venue.lower(),
@@ -598,6 +730,7 @@ class BrokerExecutionGateway:
         require_vault_evidence: bool = True,
         simulate_paper_lifecycle: bool = False,
         paper_engine: PaperExecutionEngine | None = None,
+        paper_store: PaperLedgerStore | None = None,
     ) -> None:
         normalized_mode = mode.lower()
         if normalized_mode not in self.ALLOWED_MODES:
@@ -605,7 +738,7 @@ class BrokerExecutionGateway:
         self.mode = normalized_mode
         self.require_vault_evidence = require_vault_evidence
         self.simulate_paper_lifecycle = simulate_paper_lifecycle
-        self.paper_engine = paper_engine or PaperExecutionEngine()
+        self.paper_engine = paper_engine or PaperExecutionEngine(store=paper_store)
         self.last_lifecycle: OrderLifecycle | None = None
         self.last_position: PositionSnapshot | None = None
         self.last_quote: MarketQuote | None = None
@@ -639,6 +772,47 @@ class BrokerExecutionGateway:
             "checks": checks,
             "plan": asdict(plan),
             "timestamp_utc": self._utc_now(),
+        }
+
+    @staticmethod
+    def _sdk_available_ibkr() -> bool:
+        try:
+            import ib_insync  # noqa: F401
+            return True
+        except Exception:
+            return False
+
+    @staticmethod
+    def _sdk_available_coinbase() -> bool:
+        try:
+            from coinbase.rest import RESTClient  # noqa: F401
+            return True
+        except Exception:
+            return False
+
+    def runtime_status(self) -> dict[str, BrokerRuntimeStatus]:
+        """Return per-broker runtime readiness used by hardening and smoke reports."""
+        ibkr_adapter = self.adapters["ibkr"]
+        coinbase_adapter = self.adapters["coinbase"]
+        ibkr_sdk = self._sdk_available_ibkr()
+        coinbase_sdk = self._sdk_available_coinbase()
+        return {
+            "ibkr": BrokerRuntimeStatus(
+                venue="ibkr",
+                sdk_available=ibkr_sdk,
+                using_simulation=(not ibkr_sdk) and getattr(ibkr_adapter, "allow_simulated_fallback", True),
+                paper_mode=self.mode == "paper",
+                sandbox_mode=False,
+                detail=f"port={getattr(ibkr_adapter, 'port', 'n/a')}",
+            ),
+            "coinbase": BrokerRuntimeStatus(
+                venue="coinbase",
+                sdk_available=coinbase_sdk,
+                using_simulation=(not coinbase_sdk) and getattr(coinbase_adapter, "allow_simulated_fallback", True),
+                paper_mode=self.mode == "paper",
+                sandbox_mode=bool(getattr(coinbase_adapter, "sandbox", False)),
+                detail=f"sandbox={getattr(coinbase_adapter, 'sandbox', False)}",
+            ),
         }
 
     def _dry_run_receipt(self, plan: TradePlan) -> ExecutionReceipt:
