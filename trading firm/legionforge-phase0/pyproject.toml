@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "legionforge-phase0"
-version = "0.6.6"
-description = "LegionForge v6.6 built from the Phase 0 scaffold with phase 0-8 runtime modules"
+version = "0.6.7"
+description = "LegionForge v6.7 built from the Phase 0 scaffold with phase 0-8 runtime modules"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "LegionForge" }]
@@ -21,6 +21,7 @@ legionforge-v63-build = "legionforge_phase0.v63_pipeline:cli"
 legionforge-v64-build = "legionforge_phase0.v64_pipeline:cli"
 legionforge-v65-build = "legionforge_phase0.v65_pipeline:cli"
 legionforge-v66-build = "legionforge_phase0.v66_pipeline:cli"
+legionforge-v67-build = "legionforge_phase0.v67_pipeline:cli"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

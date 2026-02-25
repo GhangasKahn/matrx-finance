@@ -238,7 +238,7 @@ def run_v63_build(root: Path | None = None, cycle: int = 1) -> dict[str, Any]:
     ]
     fused = SignalFusion().fuse(packets)
     plan = ExecutionEngine().build_plan(fused)
-    receipt = BrokerExecutionGateway().submit(plan)
+    receipt = BrokerExecutionGateway(require_vault_evidence=False).submit(plan)
     phase5_path = _write_json(
         artifacts_root / "phase5" / "execution.json",
         {"signal": fused.to_dict(), "plan": asdict(plan), "receipt": receipt.to_dict()},

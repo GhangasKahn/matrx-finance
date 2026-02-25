@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legionforge.local/schema/execution_paper_lifecycle.schema.json",
+  "title": "PaperExecutionLifecycle",
+  "type": "object",
+  "required": ["receipt", "lifecycle", "position", "quote"],
+  "properties": {
+    "receipt": {
+      "type": "object",
+      "required": ["order_id", "venue", "symbol", "status", "filled_quantity", "timestamp_utc", "mode"],
+      "properties": {
+        "order_id": { "type": "string", "minLength": 1 },
+        "venue": { "type": "string", "enum": ["ibkr", "coinbase"] },
+        "symbol": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "filled_quantity": { "type": "number" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "mode": { "type": "string", "enum": ["paper"] }
+      },
+      "additionalProperties": true
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["order_id", "states", "fills"],
+      "properties": {
+        "order_id": { "type": "string", "minLength": 1 },
+        "states": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "fills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quantity", "price", "slippage_bps", "timestamp_utc"],
+            "properties": {
+              "quantity": { "type": "number" },
+              "price": { "type": "number" },
+              "slippage_bps": { "type": "number" },
+              "timestamp_utc": { "type": "string", "format": "date-time" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "required": ["symbol", "quantity", "avg_price", "market_price", "market_value", "unrealized_pnl", "realized_pnl"],
+      "properties": {
+        "symbol": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "number" },
+        "avg_price": { "type": "number" },
+        "market_price": { "type": "number" },
+        "market_value": { "type": "number" },
+        "unrealized_pnl": { "type": "number" },
+        "realized_pnl": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "quote": {
+      "type": "object",
+      "required": ["symbol", "bid", "ask", "last", "timestamp_utc", "source"],
+      "properties": {
+        "symbol": { "type": "string", "minLength": 1 },
+        "bid": { "type": "number" },
+        "ask": { "type": "number" },
+        "last": { "type": "number" },
+        "mid": { "type": "number" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

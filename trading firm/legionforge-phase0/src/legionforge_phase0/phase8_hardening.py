@@ -74,9 +74,9 @@ class HardeningSuite:
                 detail="secrets must remain sealed inside confidential runtime",
             ),
             HardeningCheck(
-                control="gpu-target",
-                passed="5090" in config.gpu_target,
-                detail="deployment target must reference RTX 5090 rig profile",
+                control="hardware-target-profile",
+                passed=("5090" in config.gpu_target.lower()) or ("m1" in config.gpu_target.lower()),
+                detail="deployment target must reference current M1 profile and/or RTX 5090 upgrade path",
             ),
             HardeningCheck(
                 control="state-encryption-at-rest",
@@ -137,7 +137,7 @@ def hardening_pass_rate(checks: list[HardeningCheck]) -> float:
     return passed / len(checks)
 
 
-def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge-v65-build --cycle 1") -> dict[str, Path]:
+def write_deployment_scripts(deploy_dir: Path, build_command: str = "legionforge-v67-build --cycle 1") -> dict[str, Path]:
     """Write local scripts for MacBook bootstrap and RTX 5090 handoff."""
     deploy_dir.mkdir(parents=True, exist_ok=True)
     mac_path = deploy_dir / "phase8_macbook_bootstrap.sh"

@@ -7,6 +7,8 @@ from legionforge_phase0.phase5_execution import (
     ExecutionReceipt,
     FusedSignal,
     IBKRAdapter,
+    MarketQuote,
+    PaperExecutionEngine,
     SignalFusion,
     SignalPacket,
     TradePlan,
@@ -24,6 +26,16 @@ class _FakeAdapter:
             timestamp_utc="2026-02-24T00:00:00Z",
             mode=mode,
             broker_order_id="broker-123",
+        )
+
+    def get_quote(self, symbol: str) -> MarketQuote:
+        return MarketQuote(
+            symbol=symbol,
+            bid=99.5,
+            ask=100.5,
+            last=100.0,
+            timestamp_utc="2026-02-24T00:00:00Z",
+            source="fake-adapter",
         )
 
 
@@ -109,3 +121,29 @@ def test_gateway_defaults_to_paper_and_sandbox_paths() -> None:
     assert ibkr.port == 7497
     assert isinstance(coinbase, CoinbaseAdvancedAdapter)
     assert coinbase.sandbox is True
+
+
+def test_paper_lifecycle_simulation_updates_position() -> None:
+    gateway = BrokerExecutionGateway(
+        mode="paper",
+        require_vault_evidence=False,
+        simulate_paper_lifecycle=True,
+        ibkr_adapter=_FakeAdapter(),
+        coinbase_adapter=_FakeAdapter(),
+        paper_engine=PaperExecutionEngine(),
+    )
+    plan = TradePlan(
+        symbol="AAPL",
+        side="BUY",
+        quantity=2.0,
+        venue="ibkr",
+        max_slippage_bps=10,
+        thesis_score=0.8,
+    )
+    receipt, lifecycle, position, quote = gateway.submit_with_lifecycle(plan)
+    assert receipt.status == "filled"
+    assert lifecycle is not None
+    assert "FILLED" in lifecycle.states
+    assert position is not None
+    assert position.quantity > 0
+    assert quote is not None

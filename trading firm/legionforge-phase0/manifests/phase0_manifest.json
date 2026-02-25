@@ -1,43 +1,43 @@
 {
   "phase": 0,
-  "cycle": 2,
-  "generated_at_utc": "2026-02-24T21:26:58Z",
+  "cycle": 4,
+  "generated_at_utc": "2026-02-25T04:27:51Z",
   "artifacts": [
     {
-      "path": "artifacts/v66/phase0/legion_core.json",
-      "sha256": "d54b201d74f41cbfc0842b97cf1edf31ee4ca9077c8c7597a10ea09ba1d59c54"
+      "path": "artifacts/v67/phase0/legion_core.json",
+      "sha256": "f147150cdfcce9b013672d5cd8c753f0bd7aa6f9b13655947fefcf09925942d6"
     },
     {
-      "path": "artifacts/v66/phase0/obsidian_daily_report.md",
-      "sha256": "19460d4759bb6013f3ba677a362b9d44547527bd5d27eba1574758a46147eedd"
+      "path": "artifacts/v67/phase0/obsidian_daily_report.md",
+      "sha256": "9d351770e577e2b146aff693143b0a14842b4dc1723b70dc9b840e788a4bc7b7"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Daily Report.md",
-      "sha256": "19460d4759bb6013f3ba677a362b9d44547527bd5d27eba1574758a46147eedd"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Daily Report.md",
+      "sha256": "9d351770e577e2b146aff693143b0a14842b4dc1723b70dc9b840e788a4bc7b7"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Knowledge Hub.md",
-      "sha256": "855602b94a05a66030900ece4e3090d43f03b95959baac26acc8569469bd2add"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Knowledge Hub.md",
+      "sha256": "1bfe610e92954819a2e4387e65a29c7ef6dfd921cd7a3af29dd4e3ac58211036"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Market Thesis.md",
-      "sha256": "138570ee97cd44dd1e22c5662e26086add22b739689edeb5632d896345e5801d"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Market Thesis.md",
+      "sha256": "f42953669f840469f513158094f5d1c05584587b043fb2855c153332a06e0cc2"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Failure Autopsy.md",
-      "sha256": "794ae91f9a76346926501957cf9065ccbaebfbce511d8cef4ab6be2afe4c886b"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Failure Autopsy.md",
+      "sha256": "407b8ff7625a2b654118e5d8180e80dc7bdc0d6b7d8d2ef23d282932b456ab52"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Execution Notes.md",
-      "sha256": "42bc4d5b83cc525560ae6984b09819d59abe36bf8660a1f13591661711a9dd59"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Execution Notes.md",
+      "sha256": "fc38b51dce5158ea6c9eaaa3ed4c75b352f0afecdf8d71264c8df7662ced530e"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Risk Ledger.md",
-      "sha256": "17cf172698c4e4b96b686446c7435357bac78842006038f3d2d365649074f904"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Risk Ledger.md",
+      "sha256": "3dbf15da944ad5c7f80cf1ea78955a159b8ed50cb103a675b7f0b8a34473b1f1"
     },
     {
-      "path": "artifacts/v66/obsidian_vault/2026-02-24/Research Queue.md",
-      "sha256": "0655a3c7854379230863cef88444bf5478740a314bcb9b40045a88a0a72c5c48"
+      "path": "artifacts/v67/obsidian_vault/2026-02-25/Research Queue.md",
+      "sha256": "039987959e6779625a0ec1270edd61a98e4831bee2574aa1f88a14f65269f984"
     }
   ]
 }

@@ -1,23 +1,23 @@
 {
   "phase": 8,
-  "cycle": 2,
-  "generated_at_utc": "2026-02-24T21:26:59Z",
+  "cycle": 4,
+  "generated_at_utc": "2026-02-25T04:27:51Z",
   "artifacts": [
     {
-      "path": "artifacts/v66/phase8/hardening_report.json",
-      "sha256": "b8a8e4b9110cf7202da4c241033d282c01fe7ee607dc3a35b2ec5b6b6361bd26"
+      "path": "artifacts/v67/phase8/hardening_report.json",
+      "sha256": "8ae0edecf7cd691b2c026175b3d4128dfc4fbef417af768bd0bef3de5119daa2"
     },
     {
-      "path": "artifacts/v66/phase8/zero_trust_protocol.json",
-      "sha256": "dd149c9d62a34049e833c3765b425001e77a9979008fdeab2e18ac5d22f0ed02"
+      "path": "artifacts/v67/phase8/zero_trust_protocol.json",
+      "sha256": "050b99c61a5aadf083964390c3c7d98b825be1075ebc54c57421e736b5a67f58"
     },
     {
       "path": "deploy/phase8_macbook_bootstrap.sh",
-      "sha256": "9eecf282b6a309d8214405410af75e132e7a2a7eb6f51ba436adae36329e1ee6"
+      "sha256": "542ad8412ae057812726c024be036a6f568a0c88b358729426ce0bb9eaabf934"
     },
     {
       "path": "deploy/phase8_rtx5090_handoff.sh",
-      "sha256": "28158bf2fb5394480ce83065efb9f43750618ecb8d242732bb09ec646ac0e3b3"
+      "sha256": "c7777fbd025e8c277548f00fd3130d28a726a657425dce468857c9733abb4fe1"
     }
   ],
   "pass_rate": 1.0,

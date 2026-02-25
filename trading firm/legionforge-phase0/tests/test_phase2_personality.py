@@ -1,6 +1,8 @@
 from legionforge_phase0.phase2_personality import (
     WARRIOR_NAMES,
     build_warrior_roster,
+    export_agent_naming_section,
+    ensure_unique_names,
     render_killer_prompt,
 )
 
@@ -17,3 +19,15 @@ def test_prompt_contains_terminal_goal() -> None:
     prompt = render_killer_prompt(warrior, "Rule 1: legal only")
     assert "MAKE AS MUCH LEGAL MONEY AS POSSIBLE" in prompt
     assert "Rule 1: legal only" in prompt
+
+
+def test_name_pool_has_no_duplicates() -> None:
+    ensure_unique_names(WARRIOR_NAMES)
+
+
+def test_export_agent_naming_section(tmp_path) -> None:
+    roster = build_warrior_roster(count=3, cycle=2)
+    out = export_agent_naming_section(roster, "Rule 1: legal only", tmp_path / "section.md")
+    text = out.read_text(encoding="utf-8")
+    assert "Phase 2 Agent Naming Section" in text
+    assert "Agent ID" in text

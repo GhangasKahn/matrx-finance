@@ -1,4 +1,4 @@
-.PHONY: test bootstrap v63 v64 v65 v66
+.PHONY: test bootstrap v63 v64 v65 v66 v67
 
 test:
 	pytest
@@ -17,3 +17,6 @@ v65:
 
 v66:
 	legionforge-v66-build --cycle 1
+
+v67:
+	legionforge-v67-build --cycle 1
