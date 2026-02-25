@@ -21,7 +21,8 @@ __all__ = [
     "v64_pipeline",
     "v65_pipeline",
     "v66_pipeline",
+    "v67_pipeline",
     "zero_trust_protocol",
 ]
 
-__version__ = "0.6.6"
+__version__ = "0.6.7"

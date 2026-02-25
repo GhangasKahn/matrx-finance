@@ -1,8 +1,8 @@
-"""Phase 5: data fusion plus real broker adapter wiring for execution."""
+"""Phase 5: data fusion plus broker adapters and full paper-trading lifecycle simulation."""
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from hashlib import sha256
 import os
@@ -46,6 +46,8 @@ class TradePlan:
     thesis_score: float
     order_type: str = "MKT"
     time_in_force: str = "DAY"
+    instrument_type: str = "STOCK"
+    limit_price: float | None = None
 
 
 @dataclass(frozen=True)
@@ -65,10 +67,118 @@ class ExecutionReceipt:
         return asdict(self)
 
 
+@dataclass(frozen=True)
+class MarketQuote:
+    """Best-effort quote used for paper simulation and slippage math."""
+
+    symbol: str
+    bid: float
+    ask: float
+    last: float
+    timestamp_utc: str
+    source: str
+
+    @property
+    def mid(self) -> float:
+        return round((self.bid + self.ask) / 2.0, 6)
+
+    def to_dict(self) -> dict[str, object]:
+        payload = asdict(self)
+        payload["mid"] = self.mid
+        return payload
+
+
+@dataclass(frozen=True)
+class FillEvent:
+    """Paper fill detail for lifecycle audit."""
+
+    quantity: float
+    price: float
+    slippage_bps: float
+    timestamp_utc: str
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class OrderLifecycle:
+    """State machine output for simulated or broker-backed order flow."""
+
+    order_id: str
+    states: list[str]
+    fills: list[FillEvent]
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "order_id": self.order_id,
+            "states": list(self.states),
+            "fills": [fill.to_dict() for fill in self.fills],
+        }
+
+
+@dataclass(frozen=True)
+class PositionSnapshot:
+    """Current position and realized/unrealized PnL for the symbol."""
+
+    symbol: str
+    quantity: float
+    avg_price: float
+    market_price: float
+    market_value: float
+    unrealized_pnl: float
+    realized_pnl: float
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+@dataclass
+class PaperLedger:
+    """In-memory paper account ledger for deterministic tests and smoke runs."""
+
+    cash_usd: float = 1_000_000.0
+    realized_pnl: dict[str, float] = field(default_factory=dict)
+    positions: dict[str, tuple[float, float]] = field(default_factory=dict)
+
+    def apply_fill(self, symbol: str, side: str, quantity: float, price: float) -> PositionSnapshot:
+        old_qty, old_avg = self.positions.get(symbol, (0.0, 0.0))
+        realized = self.realized_pnl.get(symbol, 0.0)
+
+        if side.upper() == "BUY":
+            total_cost = (old_qty * old_avg) + (quantity * price)
+            new_qty = old_qty + quantity
+            new_avg = 0.0 if new_qty == 0 else total_cost / new_qty
+            self.cash_usd -= quantity * price
+        else:
+            new_qty = old_qty - quantity
+            new_avg = old_avg if new_qty != 0 else 0.0
+            realized += quantity * (price - old_avg)
+            self.cash_usd += quantity * price
+
+        self.positions[symbol] = (new_qty, new_avg)
+        self.realized_pnl[symbol] = realized
+
+        market_value = new_qty * price
+        unrealized = (price - new_avg) * new_qty
+        return PositionSnapshot(
+            symbol=symbol,
+            quantity=round(new_qty, 6),
+            avg_price=round(new_avg, 6),
+            market_price=round(price, 6),
+            market_value=round(market_value, 2),
+            unrealized_pnl=round(unrealized, 2),
+            realized_pnl=round(realized, 2),
+        )
+
+
 class BrokerAdapter(Protocol):
     """Minimal adapter protocol implemented by each broker connector."""
 
     def place_order(self, plan: TradePlan, mode: str) -> ExecutionReceipt:
+        ...
+
+    def get_quote(self, symbol: str) -> MarketQuote:
         ...
 
 
@@ -91,8 +201,12 @@ class IBKRAdapter:
         self.client = client
         self.allow_simulated_fallback = allow_simulated_fallback
 
+    @staticmethod
+    def _utc_now() -> str:
+        return datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
     def _simulated_receipt(self, plan: TradePlan, mode: str, reason: str) -> ExecutionReceipt:
-        timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        timestamp = self._utc_now()
         material = f"ibkr|{plan.symbol}|{plan.side}|{plan.quantity:.8f}|{mode}|{reason}|{timestamp}"
         order_id = sha256(material.encode("utf-8")).hexdigest()[:16]
         return ExecutionReceipt(
@@ -106,10 +220,85 @@ class IBKRAdapter:
             broker_order_id=f"sim-{order_id}",
         )
 
+    def _simulated_quote(self, symbol: str, reason: str) -> MarketQuote:
+        basis = int(sha256(f"{symbol}:{reason}".encode("utf-8")).hexdigest()[:6], 16)
+        last = 40.0 + ((basis % 10000) / 100.0)
+        spread = max(0.01, round(last * 0.0005, 4))
+        return MarketQuote(
+            symbol=symbol,
+            bid=round(last - spread, 4),
+            ask=round(last + spread, 4),
+            last=round(last, 4),
+            timestamp_utc=self._utc_now(),
+            source=f"simulated-ibkr:{reason}",
+        )
+
+    def _build_contract(self, plan: TradePlan) -> Any:
+        from ib_insync import Future, Option, Stock
+
+        instrument = plan.instrument_type.upper()
+        if instrument == "STOCK":
+            return Stock(plan.symbol, "SMART", "USD")
+        if instrument == "OPTION":
+            parts = plan.symbol.split(":")
+            if len(parts) != 5:
+                raise ValueError("option symbol must be SYMBOL:YYYYMMDD:STRIKE:RIGHT:EXCHANGE")
+            symbol, expiry, strike, right, exchange = parts
+            return Option(symbol, expiry, float(strike), right.upper(), exchange)
+        if instrument == "FUTURE":
+            parts = plan.symbol.split(":")
+            if len(parts) != 3:
+                raise ValueError("future symbol must be SYMBOL:YYYYMM:EXCHANGE")
+            symbol, expiry, exchange = parts
+            return Future(symbol, expiry, exchange)
+        raise ValueError(f"unsupported IBKR instrument_type={plan.instrument_type}")
+
+    def get_quote(self, symbol: str) -> MarketQuote:
+        if self.client is not None and hasattr(self.client, "get_quote"):
+            payload = self.client.get_quote(symbol)
+            return MarketQuote(
+                symbol=symbol,
+                bid=float(payload["bid"]),
+                ask=float(payload["ask"]),
+                last=float(payload["last"]),
+                timestamp_utc=str(payload.get("timestamp_utc") or self._utc_now()),
+                source=str(payload.get("source") or "client-ibkr"),
+            )
+
+        try:
+            from ib_insync import IB, Stock
+        except Exception as exc:  # pragma: no cover
+            return self._simulated_quote(symbol, reason=f"ib_insync-unavailable:{exc.__class__.__name__}")
+
+        ib = IB()
+        try:
+            ib.connect(self.host, self.port, clientId=self.client_id, readonly=True, timeout=6.0)
+            contract = Stock(symbol, "SMART", "USD")
+            ticker = ib.reqMktData(contract, "", False, False)
+            ib.sleep(0.5)
+            bid = float(ticker.bid or ticker.last or 0.0)
+            ask = float(ticker.ask or ticker.last or bid)
+            last = float(ticker.last or (bid + ask) / 2.0)
+            if bid <= 0 or ask <= 0 or last <= 0:
+                return self._simulated_quote(symbol, reason="empty-market-data")
+            return MarketQuote(
+                symbol=symbol,
+                bid=bid,
+                ask=ask,
+                last=last,
+                timestamp_utc=self._utc_now(),
+                source="ibkr-market-data",
+            )
+        except Exception as exc:  # pragma: no cover
+            return self._simulated_quote(symbol, reason=f"ibkr-market-data-error:{exc.__class__.__name__}")
+        finally:
+            if ib.isConnected():
+                ib.disconnect()
+
     def place_order(self, plan: TradePlan, mode: str) -> ExecutionReceipt:
         if self.client is not None:
             broker_order_id = str(self.client.place_order(plan.symbol, plan.side, plan.quantity, mode=mode))
-            timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            timestamp = self._utc_now()
             return ExecutionReceipt(
                 order_id=sha256(f"ibkr|{broker_order_id}|{timestamp}".encode("utf-8")).hexdigest()[:16],
                 venue="ibkr",
@@ -122,22 +311,25 @@ class IBKRAdapter:
             )
 
         try:
-            from ib_insync import IB, MarketOrder, Stock
+            from ib_insync import IB, LimitOrder, MarketOrder
         except Exception as exc:  # pragma: no cover - covered by fallback path tests.
             if self.allow_simulated_fallback:
                 return self._simulated_receipt(plan, mode, reason=f"ib_insync-unavailable:{exc.__class__.__name__}")
-            raise RuntimeError("ib_insync not available for IBKR live order execution") from exc
+            raise RuntimeError("ib_insync not available for IBKR order execution") from exc
 
         ib = IB()
         try:
             ib.connect(self.host, self.port, clientId=self.client_id, readonly=False, timeout=6.0)
-            contract = Stock(plan.symbol, "SMART", "USD")
-            order = MarketOrder(plan.side.upper(), float(plan.quantity), tif=plan.time_in_force)
+            contract = self._build_contract(plan)
+            if plan.order_type.upper() == "LMT" and plan.limit_price is not None:
+                order = LimitOrder(plan.side.upper(), float(plan.quantity), float(plan.limit_price), tif=plan.time_in_force)
+            else:
+                order = MarketOrder(plan.side.upper(), float(plan.quantity), tif=plan.time_in_force)
             trade = ib.placeOrder(contract, order)
             ib.sleep(0.5)
             broker_order_id = str(trade.order.permId or trade.order.orderId)
             status = trade.orderStatus.status.lower() if trade.orderStatus and trade.orderStatus.status else "submitted"
-            timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            timestamp = self._utc_now()
             return ExecutionReceipt(
                 order_id=sha256(f"ibkr|{broker_order_id}|{timestamp}".encode("utf-8")).hexdigest()[:16],
                 venue="ibkr",
@@ -170,8 +362,12 @@ class CoinbaseAdvancedAdapter:
         self.client = client
         self.allow_simulated_fallback = allow_simulated_fallback
 
+    @staticmethod
+    def _utc_now() -> str:
+        return datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
     def _simulated_receipt(self, plan: TradePlan, mode: str, reason: str) -> ExecutionReceipt:
-        timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        timestamp = self._utc_now()
         material = f"coinbase|{plan.symbol}|{plan.side}|{plan.quantity:.8f}|{mode}|{reason}|{timestamp}"
         order_id = sha256(material.encode("utf-8")).hexdigest()[:16]
         return ExecutionReceipt(
@@ -185,6 +381,19 @@ class CoinbaseAdvancedAdapter:
             broker_order_id=f"sim-{order_id}",
         )
 
+    def _simulated_quote(self, symbol: str, reason: str) -> MarketQuote:
+        basis = int(sha256(f"{symbol}:{reason}".encode("utf-8")).hexdigest()[:6], 16)
+        last = 900.0 + ((basis % 100000) / 100.0)
+        spread = max(0.01, round(last * 0.001, 4))
+        return MarketQuote(
+            symbol=symbol,
+            bid=round(last - spread, 4),
+            ask=round(last + spread, 4),
+            last=round(last, 4),
+            timestamp_utc=self._utc_now(),
+            source=f"simulated-coinbase:{reason}",
+        )
+
     def _product_id(self, symbol: str) -> str:
         if "-" in symbol:
             return symbol
@@ -192,10 +401,53 @@ class CoinbaseAdvancedAdapter:
             return f"{symbol[:-3]}-USD"
         return f"{symbol}-USD"
 
-    def place_order(self, plan: TradePlan, mode: str) -> ExecutionReceipt:
+    def _client(self) -> Any | None:
         if self.client is not None:
+            return self.client
+        try:
+            from coinbase.rest import RESTClient
+        except Exception:
+            return None
+        if not self.api_key or not self.api_secret:
+            return None
+
+        kwargs = {"api_key": self.api_key, "api_secret": self.api_secret}
+        if self.sandbox:
+            kwargs["base_url"] = "https://api-public.sandbox.exchange.coinbase.com"
+        try:
+            return RESTClient(**kwargs)
+        except TypeError:
+            return RESTClient(api_key=self.api_key, api_secret=self.api_secret)
+
+    def get_quote(self, symbol: str) -> MarketQuote:
+        client = self._client()
+        if client is None:
+            return self._simulated_quote(symbol, reason="coinbase-client-unavailable")
+
+        product_id = self._product_id(symbol)
+        try:
+            product = client.get_product(product_id)
+            payload = product.to_dict() if hasattr(product, "to_dict") else dict(product)
+            bid = float(payload.get("bid") or payload.get("best_bid") or payload.get("price") or 0.0)
+            ask = float(payload.get("ask") or payload.get("best_ask") or payload.get("price") or bid)
+            last = float(payload.get("price") or ((bid + ask) / 2.0))
+            if bid <= 0 or ask <= 0 or last <= 0:
+                return self._simulated_quote(symbol, reason="coinbase-empty-product")
+            return MarketQuote(
+                symbol=symbol,
+                bid=bid,
+                ask=ask,
+                last=last,
+                timestamp_utc=self._utc_now(),
+                source="coinbase-product",
+            )
+        except Exception as exc:  # pragma: no cover
+            return self._simulated_quote(symbol, reason=f"coinbase-quote-error:{exc.__class__.__name__}")
+
+    def place_order(self, plan: TradePlan, mode: str) -> ExecutionReceipt:
+        if self.client is not None and hasattr(self.client, "place_order"):
             broker_order_id = str(self.client.place_order(plan.symbol, plan.side, plan.quantity, mode=mode))
-            timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            timestamp = self._utc_now()
             return ExecutionReceipt(
                 order_id=sha256(f"coinbase|{broker_order_id}|{timestamp}".encode("utf-8")).hexdigest()[:16],
                 venue="coinbase",
@@ -207,47 +459,44 @@ class CoinbaseAdvancedAdapter:
                 broker_order_id=broker_order_id,
             )
 
-        try:
-            from coinbase.rest import RESTClient
-        except Exception as exc:  # pragma: no cover - covered by fallback path tests.
+        client = self._client()
+        if client is None:
             if self.allow_simulated_fallback:
-                return self._simulated_receipt(plan, mode, reason=f"coinbase-sdk-unavailable:{exc.__class__.__name__}")
-            raise RuntimeError("coinbase SDK not available for live order execution") from exc
-
-        if not self.api_key or not self.api_secret:
-            if self.allow_simulated_fallback:
-                return self._simulated_receipt(plan, mode, reason="missing-coinbase-credentials")
-            raise RuntimeError("COINBASE_API_KEY and COINBASE_API_SECRET are required for live mode")
+                return self._simulated_receipt(plan, mode, reason="coinbase-client-unavailable")
+            raise RuntimeError("Coinbase SDK not available for order execution")
 
         product_id = self._product_id(plan.symbol)
-        init_kwargs = {"api_key": self.api_key, "api_secret": self.api_secret}
-        if self.sandbox:
-            init_kwargs["is_sandbox"] = True
-            init_kwargs["base_url"] = "https://api-public.sandbox.exchange.coinbase.com"
+        client_order_id = sha256(f"{product_id}:{plan.side}:{plan.quantity}".encode("utf-8")).hexdigest()[:16]
         try:
-            client = RESTClient(**init_kwargs)
-        except TypeError:
-            # Older SDK versions do not expose sandbox kwargs consistently.
-            client = RESTClient(api_key=self.api_key, api_secret=self.api_secret)
-
-        if plan.side.upper() == "BUY":
-            response = client.market_order_buy(client_order_id=str(sha256(product_id.encode("utf-8")).hexdigest()[:16]), product_id=product_id, quote_size=str(plan.quantity))
-        else:
-            response = client.market_order_sell(client_order_id=str(sha256((product_id + "-sell").encode("utf-8")).hexdigest()[:16]), product_id=product_id, base_size=str(plan.quantity))
-
-        response_dict = response.to_dict() if hasattr(response, "to_dict") else dict(response)
-        broker_order_id = str(response_dict.get("order_id") or response_dict.get("success_response", {}).get("order_id") or "unknown")
-        timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-        return ExecutionReceipt(
-            order_id=sha256(f"coinbase|{broker_order_id}|{timestamp}".encode("utf-8")).hexdigest()[:16],
-            venue="coinbase",
-            symbol=plan.symbol,
-            status="accepted",
-            filled_quantity=plan.quantity,
-            timestamp_utc=timestamp,
-            mode=mode,
-            broker_order_id=broker_order_id,
-        )
+            if plan.side.upper() == "BUY":
+                response = client.market_order_buy(
+                    client_order_id=client_order_id,
+                    product_id=product_id,
+                    quote_size=str(plan.quantity),
+                )
+            else:
+                response = client.market_order_sell(
+                    client_order_id=client_order_id,
+                    product_id=product_id,
+                    base_size=str(plan.quantity),
+                )
+            payload = response.to_dict() if hasattr(response, "to_dict") else dict(response)
+            broker_order_id = str(payload.get("order_id") or payload.get("success_response", {}).get("order_id") or "unknown")
+            timestamp = self._utc_now()
+            return ExecutionReceipt(
+                order_id=sha256(f"coinbase|{broker_order_id}|{timestamp}".encode("utf-8")).hexdigest()[:16],
+                venue="coinbase",
+                symbol=plan.symbol,
+                status="accepted",
+                filled_quantity=plan.quantity,
+                timestamp_utc=timestamp,
+                mode=mode,
+                broker_order_id=broker_order_id,
+            )
+        except Exception as exc:  # pragma: no cover
+            if self.allow_simulated_fallback:
+                return self._simulated_receipt(plan, mode, reason=f"coinbase-order-error:{exc.__class__.__name__}")
+            raise
 
 
 class SignalFusion:
@@ -280,6 +529,59 @@ class SignalFusion:
         )
 
 
+class PaperExecutionEngine:
+    """Paper execution lifecycle engine with slippage and position tracking."""
+
+    def __init__(self, ledger: PaperLedger | None = None) -> None:
+        self.ledger = ledger or PaperLedger()
+
+    @staticmethod
+    def _slippage_bps(plan: TradePlan, quote: MarketQuote) -> float:
+        spread_bps = 0.0 if quote.mid == 0 else ((quote.ask - quote.bid) / quote.mid) * 10_000
+        thesis_adjustment = max(0.0, (1.0 - min(1.0, plan.thesis_score)) * 4.0)
+        return round(min(plan.max_slippage_bps, spread_bps + thesis_adjustment), 4)
+
+    @staticmethod
+    def _fill_price(plan: TradePlan, quote: MarketQuote, slippage_bps: float) -> float:
+        base = quote.ask if plan.side.upper() == "BUY" else quote.bid
+        slip_factor = slippage_bps / 10_000.0
+        if plan.side.upper() == "BUY":
+            return round(base * (1.0 + slip_factor), 6)
+        return round(base * (1.0 - slip_factor), 6)
+
+    def execute(self, plan: TradePlan, quote: MarketQuote, mode: str) -> tuple[ExecutionReceipt, OrderLifecycle, PositionSnapshot]:
+        timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        material = f"paper|{plan.symbol}|{plan.side}|{plan.quantity:.6f}|{mode}|{timestamp}"
+        order_id = sha256(material.encode("utf-8")).hexdigest()[:16]
+
+        slippage = self._slippage_bps(plan, quote)
+        fill_price = self._fill_price(plan, quote, slippage)
+        fill = FillEvent(
+            quantity=plan.quantity,
+            price=fill_price,
+            slippage_bps=slippage,
+            timestamp_utc=timestamp,
+        )
+        position = self.ledger.apply_fill(plan.symbol, plan.side, plan.quantity, fill_price)
+
+        lifecycle = OrderLifecycle(
+            order_id=order_id,
+            states=["VALIDATED", "QUEUED", "ACKNOWLEDGED", "FILLED", "SETTLED"],
+            fills=[fill],
+        )
+        receipt = ExecutionReceipt(
+            order_id=order_id,
+            venue=plan.venue.lower(),
+            symbol=plan.symbol,
+            status="filled",
+            filled_quantity=plan.quantity,
+            timestamp_utc=timestamp,
+            mode=mode,
+            broker_order_id=f"paper-{order_id}",
+        )
+        return receipt, lifecycle, position
+
+
 class BrokerExecutionGateway:
     """Execution gateway that enforces venue policy and decision-trace discipline."""
 
@@ -294,12 +596,20 @@ class BrokerExecutionGateway:
         ibkr_paper_port: int = 7497,
         coinbase_sandbox: bool = True,
         require_vault_evidence: bool = True,
+        simulate_paper_lifecycle: bool = False,
+        paper_engine: PaperExecutionEngine | None = None,
     ) -> None:
         normalized_mode = mode.lower()
         if normalized_mode not in self.ALLOWED_MODES:
             raise ValueError(f"unsupported execution mode: {mode}")
         self.mode = normalized_mode
         self.require_vault_evidence = require_vault_evidence
+        self.simulate_paper_lifecycle = simulate_paper_lifecycle
+        self.paper_engine = paper_engine or PaperExecutionEngine()
+        self.last_lifecycle: OrderLifecycle | None = None
+        self.last_position: PositionSnapshot | None = None
+        self.last_quote: MarketQuote | None = None
+
         self.adapters: dict[str, BrokerAdapter] = {
             "ibkr": ibkr_adapter
             or IBKRAdapter(
@@ -311,8 +621,28 @@ class BrokerExecutionGateway:
             "coinbase": coinbase_adapter or CoinbaseAdvancedAdapter(sandbox=coinbase_sandbox),
         }
 
+    @staticmethod
+    def _utc_now() -> str:
+        return datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+    def dry_run_validate(self, plan: TradePlan) -> dict[str, object]:
+        """Run deterministic validation checks without placing orders."""
+        checks = {
+            "valid_quantity": plan.quantity > 0,
+            "allowlisted_venue": plan.venue.lower() in self.ALLOWED_BROKERS,
+            "valid_side": plan.side.upper() in {"BUY", "SELL"},
+            "max_slippage_positive": plan.max_slippage_bps > 0,
+            "thesis_nonzero": plan.thesis_score > 0,
+        }
+        return {
+            "passed": all(checks.values()),
+            "checks": checks,
+            "plan": asdict(plan),
+            "timestamp_utc": self._utc_now(),
+        }
+
     def _dry_run_receipt(self, plan: TradePlan) -> ExecutionReceipt:
-        timestamp = datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        timestamp = self._utc_now()
         material = f"{plan.symbol}|{plan.side}|{plan.quantity:.6f}|{plan.venue}|{self.mode}|{timestamp}"
         order_id = sha256(material.encode("utf-8")).hexdigest()[:16]
         return ExecutionReceipt(
@@ -326,12 +656,7 @@ class BrokerExecutionGateway:
             broker_order_id=f"dry-{order_id}",
         )
 
-    def submit(
-        self,
-        plan: TradePlan,
-        decision_id: str | None = None,
-        decision_evidence: list[str] | None = None,
-    ) -> ExecutionReceipt:
+    def _validate_preconditions(self, plan: TradePlan, decision_id: str | None, decision_evidence: list[str] | None) -> str:
         venue = plan.venue.lower()
         if venue not in self.ALLOWED_BROKERS:
             raise ValueError(f"unsupported broker venue: {plan.venue}")
@@ -340,12 +665,46 @@ class BrokerExecutionGateway:
         if self.require_vault_evidence:
             if not decision_id or not decision_evidence:
                 raise ValueError("vault evidence is required before submitting execution")
+        return venue
+
+    def submit_with_lifecycle(
+        self,
+        plan: TradePlan,
+        decision_id: str | None = None,
+        decision_evidence: list[str] | None = None,
+    ) -> tuple[ExecutionReceipt, OrderLifecycle | None, PositionSnapshot | None, MarketQuote | None]:
+        venue = self._validate_preconditions(plan, decision_id, decision_evidence)
 
         if self.mode == "dry-run":
-            return self._dry_run_receipt(plan)
+            return self._dry_run_receipt(plan), None, None, None
 
         adapter = self.adapters[venue]
-        return adapter.place_order(plan, mode=self.mode)
+        if self.mode == "paper" and self.simulate_paper_lifecycle:
+            quote = adapter.get_quote(plan.symbol)
+            receipt, lifecycle, position = self.paper_engine.execute(plan, quote=quote, mode=self.mode)
+            self.last_lifecycle = lifecycle
+            self.last_position = position
+            self.last_quote = quote
+            return receipt, lifecycle, position, quote
+
+        receipt = adapter.place_order(plan, mode=self.mode)
+        self.last_lifecycle = None
+        self.last_position = None
+        self.last_quote = None
+        return receipt, None, None, None
+
+    def submit(
+        self,
+        plan: TradePlan,
+        decision_id: str | None = None,
+        decision_evidence: list[str] | None = None,
+    ) -> ExecutionReceipt:
+        receipt, _, _, _ = self.submit_with_lifecycle(
+            plan,
+            decision_id=decision_id,
+            decision_evidence=decision_evidence,
+        )
+        return receipt
 
 
 class ExecutionEngine:
@@ -356,6 +715,7 @@ class ExecutionEngine:
             raise ValueError("signal score below actionable threshold")
         venue = "coinbase" if "-" in signal.symbol or signal.symbol.endswith("USD") else "ibkr"
         quantity = max(1.0, round(signal.score * 10, 2))
+        instrument = "CRYPTO" if venue == "coinbase" else "STOCK"
         return TradePlan(
             symbol=signal.symbol,
             side=signal.side,
@@ -363,4 +723,5 @@ class ExecutionEngine:
             venue=venue,
             max_slippage_bps=12.0,
             thesis_score=signal.score,
+            instrument_type=instrument,
         )

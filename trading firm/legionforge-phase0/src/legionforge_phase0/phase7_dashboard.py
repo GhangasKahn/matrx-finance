@@ -34,7 +34,7 @@ def render_dashboard_html(snapshot: DashboardSnapshot) -> str:
         "<head>\n"
         "  <meta charset='utf-8'/>\n"
         "  <meta name='viewport' content='width=device-width, initial-scale=1'/>\n"
-        "  <title>LegionForge v6.3 Dashboard</title>\n"
+        "  <title>LegionForge v6.7 Dashboard</title>\n"
         "  <style>\n"
         "    :root{--bg:#0f172a;--card:#111827;--text:#e5e7eb;--accent:#10b981;--warn:#f59e0b;}\n"
         "    body{margin:0;background:radial-gradient(circle at top,#1f2937,#020617);color:var(--text);font-family:'IBM Plex Sans',sans-serif;}\n"
@@ -45,7 +45,7 @@ def render_dashboard_html(snapshot: DashboardSnapshot) -> str:
         "</head>\n"
         "<body>\n"
         "  <div class='wrap'>\n"
-        "    <h1>LegionForge v6.3 Dashboard</h1>\n"
+        "    <h1>LegionForge v6.7 Dashboard</h1>\n"
         f"    <p>Cycle {snapshot.cycle} generated at {snapshot.generated_at_utc}</p>\n"
         "    <div class='card'><h2>Leaderboard</h2><ul>"
         f"{board_items}</ul></div>\n"
@@ -79,3 +79,34 @@ def write_obsidian_index(output_dir: Path, notes: list[Path]) -> Path:
     index_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return index_path
 
+
+def query_obsidian_index(index_path: Path, query: str, max_results: int = 20) -> list[str]:
+    """Search exported Obsidian index paths by substring query."""
+    payload = json.loads(index_path.read_text(encoding="utf-8"))
+    notes = payload.get("notes", [])
+    normalized = query.lower().strip()
+    if not normalized:
+        return notes[:max_results]
+    matches = [note for note in notes if normalized in note.lower()]
+    return matches[:max_results]
+
+
+def write_query_interface(output_dir: Path, index_path: Path) -> Path:
+    """Write small static query interface metadata for dashboard integrations."""
+    interface_path = output_dir / "obsidian_query_interface.json"
+    payload = {
+        "index_path": str(index_path),
+        "examples": [
+            "AAPL",
+            "Decision Traces",
+            "Failure Autopsy",
+            "Risk Ledger",
+            "black-swan",
+        ],
+        "query_contract": {
+            "input": "substring query over exported note paths",
+            "output": "list of matching note paths",
+        },
+    }
+    interface_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return interface_path

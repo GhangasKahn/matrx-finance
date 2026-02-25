@@ -48,22 +48,32 @@ local_models = [
 allowed_brokers = ["ibkr", "coinbase"]
 execution_mode = "paper"
 require_obsidian_evidence = true
+simulate_paper_lifecycle = true
 ibkr_host = "127.0.0.1"
 ibkr_port = 7497
 ibkr_client_id = 2201
 coinbase_sandbox = true
 
+[phase6]
+ny_475_mtm_elected = true
+tts_trading_days = 220
+tts_avg_holding_days = 8.4
+tts_trades_per_day = 5.6
+qbi_enabled = true
+generate_draft_1040 = true
+generate_draft_1065 = true
+
 [phase8]
 deployment_path = "deploy"
-gpu_target = "RTX 5090"
+gpu_target = "Apple M1 8GB (RTX 5090 upgrade-ready)"
 state_encryption_required = true
 gpu_profile_loaded = true
 paper_execution_ready = true
 
 [state_store]
-db_path = "artifacts/v66/phase1/model_state.db"
+db_path = "artifacts/v67/phase1/model_state.db"
 env_key = "LEGIONFORGE_STATE_KEY"
 
 [upgrade]
 target_profile = "rtx5090"
-swap_command = "LEGIONFORGE_PROFILE=rtx5090 legionforge-v66-build --cycle 1"
+swap_command = "LEGIONFORGE_PROFILE=rtx5090 legionforge-v67-build --cycle 1"

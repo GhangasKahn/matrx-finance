@@ -1,16 +1,16 @@
 {
   "phase": 6,
-  "cycle": 2,
-  "generated_at_utc": "2026-02-24T21:26:59Z",
+  "cycle": 4,
+  "generated_at_utc": "2026-02-25T04:27:51Z",
   "artifacts": [
     {
-      "path": "artifacts/v66/phase6/tax_summary.json",
-      "sha256": "ed57435ef0ff71248d034e747655e9de92793055a1aa9cf350d3a5f149443fe6"
+      "path": "artifacts/v67/phase6/tax_summary.json",
+      "sha256": "141adc86e54bba1e1e32334d634ddd67383f6c180814ba67ef467699062b8d8c"
     },
     {
-      "path": "artifacts/v66/phase6/tax_update.md",
-      "sha256": "8414cd307551e470a6bc11dcf2ff15ec9259d36fefb5ab00be987bb5e752bcf4"
+      "path": "artifacts/v67/phase6/tax_update.md",
+      "sha256": "0374249b72394c541eb3efcdc799cecbc219dbf168ba4bb5c49131e40ae7d1de"
     }
   ],
-  "total_tax": 2508.0
+  "total_tax": 2874.9
 }

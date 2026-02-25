@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from difflib import SequenceMatcher
 from pathlib import Path
+from typing import Any
 
 TERMINAL_GOAL = (
     "MAKE AS MUCH LEGAL MONEY AS POSSIBLE to fund cancer treatment for Kyle's mom, "
@@ -101,9 +103,28 @@ class WarriorProfile:
         return asdict(self)
 
 
-def ensure_unique_names(names: list[str]) -> None:
+def ensure_unique_names(names: list[str], similarity_threshold: float = 0.72) -> None:
     if len(names) != len(set(names)):
         raise ValueError("warrior names must be globally unique")
+    for idx, left in enumerate(names):
+        for right in names[idx + 1 :]:
+            ratio = SequenceMatcher(a=left.lower(), b=right.lower()).ratio()
+            if ratio >= similarity_threshold:
+                raise ValueError(f"names too similar ({ratio:.2f}): '{left}' vs '{right}'")
+
+
+def build_uniqueness_audit(names: list[str]) -> dict[str, Any]:
+    """Return explicit uniqueness metrics for manifest-level audit evidence."""
+    ensure_unique_names(names)
+    max_ratio = 0.0
+    for idx, left in enumerate(names):
+        for right in names[idx + 1 :]:
+            max_ratio = max(max_ratio, SequenceMatcher(a=left.lower(), b=right.lower()).ratio())
+    return {
+        "count": len(names),
+        "unique_count": len(set(names)),
+        "max_pair_similarity": round(max_ratio, 4),
+    }
 
 
 def build_warrior_roster(count: int = 55, cycle: int = 0) -> list[WarriorProfile]:
@@ -162,3 +183,34 @@ def export_warrior_prompts(
         written.append(path)
     return written
 
+
+def render_agent_naming_section(roster: list[WarriorProfile], constitution_excerpt: str) -> str:
+    """Render full naming section with role assignment and complete prompts."""
+    lines = ["# Phase 2 Agent Naming Section", ""]
+    for idx, warrior in enumerate(roster, start=1):
+        prompt = render_killer_prompt(warrior, constitution_excerpt).strip()
+        lines.extend(
+            [
+                f"## {idx:02d}. {warrior.name}",
+                f"- Agent ID: `{warrior.agent_id}`",
+                f"- Role: `{warrior.role}`",
+                f"- Specialty: `{warrior.specialty}`",
+                "",
+                "```text",
+                prompt,
+                "```",
+                "",
+            ]
+        )
+    return "\n".join(lines).strip() + "\n"
+
+
+def export_agent_naming_section(
+    roster: list[WarriorProfile],
+    constitution_excerpt: str,
+    output_path: Path,
+) -> Path:
+    """Write Phase 2 naming section artifact for review and governance checks."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(render_agent_naming_section(roster, constitution_excerpt), encoding="utf-8")
+    return output_path

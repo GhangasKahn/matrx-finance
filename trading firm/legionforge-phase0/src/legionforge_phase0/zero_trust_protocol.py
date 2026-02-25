@@ -1,4 +1,4 @@
-"""Multi-step zero-trust protocol report for v6.5 execution."""
+"""Multi-step zero-trust protocol report for v6.7 execution."""
 
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def run_zero_trust_protocol(
     memory_throttle_ok: bool = True,
     paper_sandbox_ready: bool = True,
     hardware_profile: str = "generic",
-    protocol_version: str = "v6.5",
+    protocol_version: str = "v6.7",
 ) -> ZeroTrustReport:
     """Execute the multi-step protocol and return an auditable report."""
     steps: list[ZeroTrustStep] = []
