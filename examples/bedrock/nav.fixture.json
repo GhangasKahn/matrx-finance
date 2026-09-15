@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2024-01-01T00:00:00Z",
+    "nav_usd": "100",
+    "btc_usd": "50",
+    "external_flow_usd": "0"
+  },
+  {
+    "at": "2024-01-02T00:00:00Z",
+    "nav_usd": "160",
+    "btc_usd": "55",
+    "external_flow_usd": "50"
+  }
+]

@@ -13,10 +13,8 @@ class IBKRAdapter(BrokerAdapter):
         self.account_id = account_id
 
     def place_order(self, order: OrderIntent, stage: ExecutionStage) -> OrderResult:
-        if stage == ExecutionStage.LIVE and not self.gateway_host:
-            return OrderResult(False, self.name, "", "missing IBKR gateway host")
-        if stage == ExecutionStage.LIVE and not self.account_id:
-            return OrderResult(False, self.name, "", "missing IBKR account id")
+        if stage == ExecutionStage.LIVE:
+            return OrderResult(False, self.name, "", "live execution unavailable: adapter is a stub")
         oid = f"ibkr-{uuid.uuid4()}"
-        detail = f"{stage} order accepted via {self.gateway_host or 'sim'} account={self.account_id or 'paper'}"
+        detail = f"{stage} contract simulation; no order sent"
         return OrderResult(True, self.name, oid, detail)

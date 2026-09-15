@@ -13,7 +13,7 @@ class AlpacaAdapter(BrokerAdapter):
         self.api_secret = api_secret
 
     def place_order(self, order: OrderIntent, stage: ExecutionStage) -> OrderResult:
-        if stage == ExecutionStage.LIVE and (not self.api_key or not self.api_secret):
-            return OrderResult(False, self.name, "", "missing Alpaca credentials")
+        if stage == ExecutionStage.LIVE:
+            return OrderResult(False, self.name, "", "live execution unavailable: adapter is a stub")
         oid = f"alpaca-{uuid.uuid4()}"
-        return OrderResult(True, self.name, oid, f"{stage} order accepted")
+        return OrderResult(True, self.name, oid, f"{stage} contract simulation; no order sent")

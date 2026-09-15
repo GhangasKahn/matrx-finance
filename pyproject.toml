@@ -44,6 +44,7 @@ dev = [
 
 [project.scripts]
 legionforge = "legionforge.main:app"
+bedrock = "legionforge.bedrock.__main__:main"
 
 [tool.ruff]
 line-length = 100

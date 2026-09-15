@@ -1,5 +1,17 @@
 # LEGIONFORGE
 
+## BEDROCK accounting and research foundation
+
+Start with [the BEDROCK guide](docs/bedrock/README.md) for the implemented Decimal
+journal, cash-flow-neutral USD/BTC reporting, public candle capture and historical
+paper replay. Run `python3 scripts/check_bedrock.py` and open
+`bedrock.code-workspace` in Cursor. [Cursor/Grok Build setup](docs/bedrock/DEVELOPMENT.md)
+shares one development protocol across tools.
+
+This is a development foundation. Legacy broker adapters are contract simulations
+and reject live execution. The [repository audit](docs/bedrock/REPOSITORY_AUDIT.md)
+documents the gap between existing scaffolding and verified production capability.
+
 ## LEGIONFORGE v2 PHASE 0 - ZERO-TRUST ENCLAVE + ANTI-ROGUE + PHYSICAL KEY SKELETON
 
 LegionForge is a multi-agent quant architecture with a strict 3-layer model:

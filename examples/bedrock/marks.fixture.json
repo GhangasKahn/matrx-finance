@@ -1,0 +1,9 @@
+[
+  {
+    "instrument_id": "crypto:bitcoin",
+    "event_time": "2024-01-01T00:00:00Z",
+    "available_at": "2024-01-01T00:00:00Z",
+    "price_usd": "50000",
+    "source_ref": "test:synthetic-mark"
+  }
+]
