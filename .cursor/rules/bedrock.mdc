@@ -1,0 +1,8 @@
+---
+description: BEDROCK accounting and quantitative research invariants
+alwaysApply: true
+---
+
+Read and follow the repository-root AGENTS.md. Use docs/bedrock/README.md for
+commands and docs/bedrock/NEXT_TASK.md for the next acceptance-tested milestone.
+Run python3 scripts/check_bedrock.py after changing BEDROCK or broker adapters.

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "data_mode": "contract_fixture",
+  "source_ref": "test:synthetic-journal",
+  "accounts": [
+    {
+      "account_id": "bank",
+      "in_scope": true
+    },
+    {
+      "account_id": "broker",
+      "in_scope": true
+    },
+    {
+      "account_id": "outside",
+      "in_scope": false
+    }
+  ],
+  "coverage": [
+    {
+      "account_id": "bank",
+      "as_of": "2024-01-01T00:00:00Z",
+      "available_at": "2024-01-01T00:00:00Z",
+      "status": "complete"
+    },
+    {
+      "account_id": "broker",
+      "as_of": "2024-01-01T00:00:00Z",
+      "available_at": "2024-01-01T00:00:00Z",
+      "status": "complete"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "open",
+      "kind": "opening",
+      "event_time": "2024-01-01T00:00:00Z",
+      "available_at": "2024-01-01T00:00:00Z",
+      "postings": [
+        {
+          "account_id": "bank",
+          "instrument_id": "cash:USD",
+          "quantity": "1000"
+        },
+        {
+          "account_id": "outside",
+          "instrument_id": "cash:USD",
+          "quantity": "-1000"
+        },
+        {
+          "account_id": "broker",
+          "instrument_id": "crypto:bitcoin",
+          "quantity": "0.01"
+        },
+        {
+          "account_id": "outside",
+          "instrument_id": "crypto:bitcoin",
+          "quantity": "-0.01"
+        }
+      ]
+    }
+  ]
+}

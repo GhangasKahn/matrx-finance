@@ -1,0 +1,26 @@
+{
+  "folders": [{"path": "."}],
+  "settings": {"python.analysis.extraPaths": ["./src"]},
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "BEDROCK: tests",
+        "type": "process",
+        "command": "python3",
+        "args": ["scripts/check_bedrock.py"],
+        "options": {"cwd": "${workspaceFolder}"},
+        "group": {"kind": "test", "isDefault": true},
+        "problemMatcher": []
+      },
+      {
+        "label": "BEDROCK: doctor",
+        "type": "process",
+        "command": "python3",
+        "args": ["bin/bedrock", "doctor"],
+        "options": {"cwd": "${workspaceFolder}"},
+        "problemMatcher": []
+      }
+    ]
+  }
+}

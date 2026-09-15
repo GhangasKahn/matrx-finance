@@ -1,0 +1,28 @@
+name: BEDROCK foundation
+
+on:
+  pull_request:
+  push:
+    branches: [main, "codex/bedrock-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  financial-invariants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run financial and research invariants
+        run: python3 scripts/check_bedrock.py
+      - name: Verify CLI loads without optional dependencies
+        run: python3 bin/bedrock doctor
