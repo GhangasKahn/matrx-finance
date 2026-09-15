@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "format": "bedrock_activity_csv_v1",
+  "data_mode": "contract_fixture",
+  "source_ref": "test:synthetic-monthly-statements",
+  "period_start": "2024-01-01T00:00:00Z",
+  "period_end": "2024-01-31T23:59:59Z",
+  "available_at": "2024-02-01T00:00:00Z",
+  "coverage": "complete",
+  "files": [
+    {
+      "name": "activity.csv",
+      "sha256": "7a48fa002eda9441f00dc0bf42be7be786a9e0e0177f9e3d42c1af986dd19e9f",
+      "rows": 8
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "bank",
+      "provider_scope": "synthetic checking only",
+      "opening": {
+        "cash:USD": "1000"
+      },
+      "closing": {
+        "cash:USD": "898"
+      },
+      "settled_cash_usd": "898",
+      "cash_holds_usd": "0"
+    },
+    {
+      "account_id": "broker",
+      "provider_scope": "synthetic crypto account only",
+      "opening": {
+        "cash:USD": "0",
+        "crypto:bitcoin": "0"
+      },
+      "closing": {
+        "cash:USD": "103",
+        "crypto:bitcoin": "0.004"
+      },
+      "settled_cash_usd": "83",
+      "cash_holds_usd": "51"
+    },
+    {
+      "account_id": "card",
+      "provider_scope": "synthetic card liability only",
+      "opening": {
+        "cash:USD": "-100"
+      },
+      "closing": {
+        "cash:USD": "-100"
+      },
+      "settled_cash_usd": "0",
+      "cash_holds_usd": "0"
+    }
+  ],
+  "instruments": [
+    {
+      "symbol": "BTC",
+      "instrument_id": "crypto:bitcoin",
+      "valid_from": "2020-01-01T00:00:00Z",
+      "valid_to": null,
+      "source_ref": "test:explicit-identity-fixture"
+    }
+  ]
+}

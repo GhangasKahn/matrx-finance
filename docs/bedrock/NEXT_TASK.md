@@ -1,36 +1,45 @@
-# Next task: normalized statement adapters and reconciliation
+# Next task: verify the first native account export
 
-Goal: move from the working canonical journal to trustworthy account truth, using
-an actual redacted export format chosen by the principal. Until that format is
-provided, implement against explicitly synthetic examples of the documented
-format; do not guess the user's account schema or current holdings.
+The [phase-one build](PHASE_ONE.md) implements BEDROCK's explicit CSV contract,
+balance reconciliation, the timed journal/valuation bridge and a capital report.
+It is validated with synthetic fixtures. A real provider mapping and actual
+custody reconciliation remain outstanding.
 
-Deliver one adapter, a reconciliation report, and a CLI flow. Keep the adapter
-read-only and separate from the ledger's accounting rules.
+Goal: map one redacted Coinbase export into the contract and establish exactly
+what service, account and period its evidence covers. Do not infer the native
+schema or current holdings from the synthetic fixtures.
+
+Required evidence: actual headers and representative rows with stable IDs,
+opening/closing cash and positions, period, settlement/hold definitions and provider
+scope. Keep identifying data and original exports in ignored local storage. Commit
+only synthetic fixtures reproducing the verified format. No credentials are needed
+for a file adapter.
 
 Acceptance criteria:
 
-1. Preserve original statement bytes, source hashes and all external transaction
-   IDs. Normalize columns using the provider's real documentation or export.
-2. Explicitly record statement account, period, currency, source coverage and
-   broker scope. Crypto coverage cannot silently stand in for an equities account.
-3. Reconcile opening balance plus activity to ending cash and positions. Display
-   unresolved differences; no unmatched row disappears or becomes zero.
-4. Handle pending versus settled items and internal transfers without counting a
-   second deposit or granting spendable cash from an expected contribution.
-5. Require date-effective security identity. Ambiguous/reused symbols remain
-   unresolved. Do not use ticker-only history joins for corporate securities.
-6. Test duplicates, corrections, missing pages, transfer pairs, precision, fees,
-   dividends, split adjustments and unsupported event types using explicit fixtures.
-7. Link the output to a coverage assertion only after reconciliation. A malformed
-   or incomplete source cannot overwrite an earlier source or mark the book complete.
-8. Build the return-series bridge only when NAV/BTC observations exist at external
-   flow timestamps. Fail incomplete instead of assigning intraday flows to an
-   arbitrary daily close.
+1. Document native columns, cash/fee signs, IDs, posting/settlement timing, statuses,
+   pagination and the authoritative source/export used.
+2. Preserve original native bytes and hashes alongside the mapped package. Link
+   source rows to events; do not silently drop unsupported activity.
+3. Map crypto and securities services separately. Unknown inventory or settlement
+   stays unknown. Resolve instruments against date-effective identity evidence.
+4. Reconcile independently supplied openings, activity and closings against the
+   journal. Report unresolved differences and missing evidence.
+5. Exercise native duplicates, pending-to-posted transitions, cancelled/rejected
+   rows, fees and transfers. Define support for any transfer crossing a statement
+   boundary before importing that case.
+6. Validate the private account result locally. Publish only de-identified method
+   and test evidence in the PR, without account balances or transaction history.
+7. Generate the capital report with explicit policy and actual required valuations.
+   Missing flow-time NAV/BTC observations remain incomplete; daily prices cannot
+   silently substitute for them.
 
-Do not add live keys, execute a daily orchestrator, retrain a model or promote
-capital as part of this task. Submit a bounded branch/PR with tests and evidence.
+Without an export, refine the contract only where a specific evidence-backed gap
+exists; do not claim native integration is complete. Submit a bounded branch/PR
+from the current reviewed baseline.
 
 Later milestones: real forward market capture; paper OMS and deterministic risk;
 reconciled broker read APIs; bounded research-agent jobs; independent validation;
-only then a separately authorized, limited live pilot.
+backup/recovery and monitoring; a separately authorized limited live pilot after
+those gates. No live keys, orders or automatic capital promotion belong in the
+file-adapter task.

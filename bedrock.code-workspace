@@ -5,6 +5,14 @@
     "version": "2.0.0",
     "tasks": [
       {
+        "label": "BEDROCK: phase-one fixture report",
+        "type": "process",
+        "command": "python3",
+        "args": ["scripts/phase_one_example.py"],
+        "options": {"cwd": "${workspaceFolder}"},
+        "problemMatcher": []
+      },
+      {
         "label": "BEDROCK: tests",
         "type": "process",
         "command": "python3",

@@ -1,0 +1,38 @@
+[
+  {
+    "at": "2024-01-01T00:00:00Z",
+    "marks": [
+      {
+        "instrument_id": "crypto:bitcoin",
+        "event_time": "2024-01-01T00:00:00Z",
+        "available_at": "2024-01-01T00:00:00Z",
+        "price_usd": "50000",
+        "source_ref": "test:synthetic-price"
+      }
+    ]
+  },
+  {
+    "at": "2024-01-03T12:00:00Z",
+    "marks": [
+      {
+        "instrument_id": "crypto:bitcoin",
+        "event_time": "2024-01-03T12:00:00Z",
+        "available_at": "2024-01-03T12:00:00Z",
+        "price_usd": "51000",
+        "source_ref": "test:synthetic-price"
+      }
+    ]
+  },
+  {
+    "at": "2024-01-31T23:59:59Z",
+    "marks": [
+      {
+        "instrument_id": "crypto:bitcoin",
+        "event_time": "2024-01-31T23:59:59Z",
+        "available_at": "2024-01-31T23:59:59Z",
+        "price_usd": "55000",
+        "source_ref": "test:synthetic-price"
+      }
+    ]
+  }
+]
