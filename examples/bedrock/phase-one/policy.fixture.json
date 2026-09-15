@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "as_of": "2024-01-31T23:59:59Z",
+  "planning_month": "2024-02",
+  "reserve_usd": "600",
+  "bills_usd": "200",
+  "research_usd": "30",
+  "max_new_capital_usd": "80",
+  "expected_income_usd": "5000",
+  "allocation_weights": {
+    "core": "0.75",
+    "tactical": "0.25"
+  }
+}

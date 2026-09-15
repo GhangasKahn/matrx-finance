@@ -10,14 +10,16 @@ tests without provisioning the legacy inference infrastructure.
 ```bash
 git clone https://github.com/GhangasKahn/matrx-finance.git
 cd matrx-finance
-git switch codex/bedrock-foundation
+git switch codex/bedrock-phase-one
 python3 scripts/check_bedrock.py
+python3 scripts/phase_one_example.py
 ```
 
 For an existing clone, fetch first and preserve any local changes before switching
 branches. For another task, create a new branch/worktree from the reviewed baseline.
 Open `bedrock.code-workspace` in Cursor. Its Tasks menu includes BEDROCK tests and
-tool diagnostics. If the editor's shell command is installed:
+tool diagnostics and a synthetic phase-one report. This branch is stacked on the
+foundation branch while PR #13 awaits review. If the editor's shell command is installed:
 
 ```bash
 cursor bedrock.code-workspace
@@ -60,7 +62,7 @@ the vendor; supply credentials locally, never through a checked-in file.
 Use this first development prompt in either tool:
 
 > Read AGENTS.md and docs/bedrock/NEXT_TASK.md. Run the existing BEDROCK tests,
-> implement the normalized statement adapter milestone in a task branch, add
+> implement the native account-export milestone in a task branch, add
 > tests for the stated financial invariants, and prepare a pull request with
 > reproducible evidence and any remaining limitations.
 

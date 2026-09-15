@@ -1,0 +1,9 @@
+transaction_id,account_id,event_time,available_at,status,kind,symbol,quantity,cash_delta_usd,fee_usd,transfer_id,reverses_id
+income,bank,2024-01-03T12:00:00Z,2024-01-03T12:00:00Z,settled,deposit,,0,200,0,,
+move-out,bank,2024-01-05T00:00:00Z,2024-01-05T00:00:00Z,settled,transfer,,0,-300,0,move-1,
+move-in,broker,2024-01-06T00:00:00Z,2024-01-06T00:00:00Z,settled,transfer,,0,300,0,move-1,
+fee,bank,2024-01-09T00:00:00Z,2024-01-09T00:00:00Z,settled,fee,,0,-2,2,,
+buy,broker,2024-01-10T00:00:00Z,2024-01-10T00:00:00Z,settled,trade,BTC,0.004,-202,2,,
+dividend,broker,2024-01-12T00:00:00Z,2024-01-12T00:00:00Z,settled,dividend,,0,5,0,,
+pending-buy,broker,2024-01-20T00:00:00Z,2024-01-20T00:00:00Z,pending,trade,BTC,0.001,-51,1,,
+expected-deposit,bank,2024-01-25T00:00:00Z,2024-01-25T00:00:00Z,pending,deposit,,0,5000,0,,

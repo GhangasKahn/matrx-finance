@@ -4,7 +4,10 @@
 
 Start with [the BEDROCK guide](docs/bedrock/README.md) for the implemented Decimal
 journal, cash-flow-neutral USD/BTC reporting, public candle capture and historical
-paper replay. Run `python3 scripts/check_bedrock.py` and open
+paper replay. [Phase one](docs/bedrock/PHASE_ONE.md) adds reconciled statement
+packages, a timed return-series bridge, capital planning and an offline report.
+Run `python3 scripts/phase_one_example.py` for the synthetic end-to-end example.
+Run `python3 scripts/check_bedrock.py` and open
 `bedrock.code-workspace` in Cursor. [Cursor/Grok Build setup](docs/bedrock/DEVELOPMENT.md)
 shares one development protocol across tools.
 

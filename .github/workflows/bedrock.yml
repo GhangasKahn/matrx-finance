@@ -26,3 +26,5 @@ jobs:
         run: python3 scripts/check_bedrock.py
       - name: Verify CLI loads without optional dependencies
         run: python3 bin/bedrock doctor
+      - name: Generate the phase-one fixture report
+        run: python3 scripts/phase_one_example.py

@@ -1,7 +1,8 @@
-# BEDROCK foundation
+# BEDROCK accounting and research
 
 Working code for a balanced statement journal, USD/BTC accounting and a causal
 BTC historical replay, inside the existing LegionForge Python package.
+Phase one adds reconciled CSV packages, timed journal returns and a capital report.
 
 **Status:** development foundation; live execution unavailable. No broker account
 connection, forward-paper service, validated alpha or trained ML model is included.
@@ -13,12 +14,16 @@ Python 3.12+ is sufficient. These commands do not install the legacy ML stack.
 ```bash
 python3 bin/bedrock doctor
 python3 scripts/check_bedrock.py
+python3 scripts/phase_one_example.py
 ```
 
 Use [the editor/CLI guide](DEVELOPMENT.md) for Cursor and Grok Build and
 [the source audit](REPOSITORY_AUDIT.md) to distinguish existing implementations
 from scaffolding. The focused test gate covers the new package and the modified
 legacy broker stubs, not the whole legacy application.
+
+Start with [the phase-one guide](PHASE_ONE.md) for the complete package import,
+capital-planning and offline HTML flow. Its committed examples are synthetic.
 
 ## Import an account journal
 
@@ -31,8 +36,10 @@ python3 bin/bedrock benchmark --input examples/bedrock/nav.fixture.json
 These files are synthetic contract examples. They are not user balances or market
 observations. A database rejects mixing `contract_fixture` and `statement` imports.
 Keep actual statements and their normalized imports under ignored `artifacts/`,
-in a separate database. The current importer accepts normalized JSON; bank and
-broker CSV normalization is the next task, not an already implemented integration.
+in a separate database. `import-statement` accepts normalized JSON. The phase-one
+`import-package` command accepts our explicit CSV interchange contract and requires
+opening/activity/closing reconciliation. Native bank/broker CSV mapping still needs
+an actual provider export; the fixtures do not establish a Coinbase native schema.
 
 The journal stores original bytes and SHA-256, records availability separately
 from event time, and imports each source atomically. Re-importing the same source
@@ -50,9 +57,11 @@ currently support USD deposits and withdrawals. Fees and dividends change NAV
 without becoming external contributions. Split events are quantity corrections
 supplied by the importer; this is not an automated corporate-action feed or tax ledger.
 
-Coverage must be asserted for **every in-scope account at the exact valuation
-timestamp**. A complete assertion is an input from the importer, not independent
-custody reconciliation. Missing or partial coverage leaves total NAV null and
+Coverage is required for **every in-scope account at the valuation timestamp**.
+The JSON contract provides exact-time assertions. Reconciled phase-one packages
+provide coverage windows, visible only after the complete package was available.
+Both depend on the importer's declared inventory and source evidence. Missing or
+partial coverage leaves total NAV null and
 shows only a clearly named known-positions subtotal. Negative balances remain
 negative; they are not clipped into fictitious assets. Available historical facts
 can be selected with `--known-at`; the default is the valuation timestamp itself.
@@ -76,9 +85,10 @@ same BTC observations. The shadow is frictionless. If withdrawals exhaust it,
 its later values are null instead of pretending it can borrow Bitcoin. A zero NAV
 ends the unitized series; begin a new series for a later recapitalization.
 
-The benchmark currently consumes an explicit observation file. The CLI does not
-silently turn cumulative journal flows into a correctly timed return series.
-Automating that bridge requires valuation observations at each flow timestamp.
+The standalone benchmark consumes an explicit observation file. Phase one's
+`phase-one-report` builds the bridge from posted journal flows and timestamped
+marks. It refuses to calculate returns when any flow lacks contemporaneous NAV/BTC
+observations. It does not assign intraday flows to an arbitrary daily close.
 
 ## Capture actual public market data
 
@@ -121,8 +131,9 @@ net-of-configured-cost return. All reports explicitly say historical simulation.
 
 This is not a forward-paper runner, live OMS, capacity model, holdout experiment or
 model-training system. No risk mandate can be enabled through this CLI. The next
-tasks add reconciled account normalization, a flow/valuation bridge, genuine
-forward observations, deterministic risk/OMS and bounded research workers in that order.
+task verifies a native account export against the phase-one reconciliation path.
+Genuine forward observations, deterministic risk/OMS and bounded research workers
+follow that account-data work.
 
 ## Input and storage limits
 
